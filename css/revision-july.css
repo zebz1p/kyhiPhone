@@ -7107,3 +7107,9 @@
 .guide-content { flex:1; min-height:0; overflow:auto; padding:24px 28px 42px; color:#909090; font-size:18px; line-height:1.65; white-space:pre-wrap; overflow-wrap:anywhere; scrollbar-width:none; }
 .guide-content::-webkit-scrollbar { display:none; }
 .settings-guide > .homebar { background:#fff; flex:none; }
+
+/* Keep the lock wallpaper visible while entering the passcode. */
+#app.passcode { position:fixed; inset:0; isolation:isolate; }
+#app.passcode > .lock-wallpaper { position:fixed; inset:0; width:100%; height:100%; object-fit:cover; object-position:center; pointer-events:none; z-index:0; }
+#app.passcode::before { content:""; position:fixed; inset:0; z-index:1; background:rgba(0,0,0,.27); pointer-events:none; }
+#app.passcode > :not(.lock-wallpaper) { position:relative; z-index:2; }

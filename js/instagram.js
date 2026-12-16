@@ -575,6 +575,7 @@
         session.seen[storyOwner] = true;
       }
     });
+    syncFeedStoryRings();
   }
   function renderStory() {
     cancelAnimationFrame(storyFrame);
@@ -716,17 +717,25 @@
   function feedActions(p, i) {
     return `<button class="ig-action ${p.liked ? "ig-liked" : ""}" data-feed-like="${i}" aria-label="좋아요" aria-pressed="${p.liked}">${ico("heart")}<span class="action-count" ${binding(p,"likes")}>${p.likes.toLocaleString()}</span></button><button class="ig-action" data-feed-comments="${i}" aria-label="댓글">${ico("comment")}<span class="action-count" ${binding(p,"commentCount")}>${countComments(p)}</span></button>`;
   }
+  function syncFeedStoryRings() {
+    app.querySelectorAll('.ig-post-header > .ig-ring[data-story-owner]').forEach(ring=>{
+      const owner=ring.dataset.storyOwner;
+      ring.classList.toggle('ig-story-seen',owner!=='me'&&!!session.seen[owner]);
+    });
+  }
   function renderFeed() {
     get("feed-posts").innerHTML = feedPosts.map((p,i)=>{
       const owner=account(p.owner),own=p.owner==='me';
-      return `<article class="ig-post" data-pe-context="instagram-post:${esc(p.id)}"><div class="ig-post-header"><button class="ig-ring ${own?'ig-no-story':''}" ${own?'data-route="profile"':'data-yh-profile'} aria-label="${esc(owner.name)} 프로필 보기"><span class="ig-feed-face">${face(owner.photo)}</span></button><div class="ig-author"><div class="ig-name-row">${profileLink(p.owner,owner.username)}</div>${p.song?`<div class="ig-song">${esc(p.song)}</div>`:''}</div><span class="ig-more" aria-hidden="true">···</span></div><div class="ig-photo carousel-host">${carousel(p)}</div><div class="ig-post-footer"><div class="ig-actions">${feedActions(p,i)}</div><span class="ig-likes-text"><b>${esc(account(own?'peer':'me').username)}</b>님 외 <b>여러 명</b>이 좋아합니다</span><div class="ig-caption">${profileLink(p.owner,owner.username)} <span ${binding(p,'caption')}>${esc(p.caption)}</span></div><div class="muted-time" data-instagram-post-date="${esc(p.id)}" ${binding(p,'time')}>${esc(ago(p.time))}</div></div></article>`;
+      return `<article class="ig-post" data-pe-context="instagram-post:${esc(p.id)}"><div class="ig-post-header"><button class="ig-ring ${own?'ig-no-story':''}" data-story-owner="${esc(p.owner)}" ${own?'data-route="profile"':'data-yh-profile'} aria-label="${esc(owner.name)} 프로필 보기"><span class="ig-feed-face">${face(owner.photo)}</span></button><div class="ig-author"><div class="ig-name-row">${profileLink(p.owner,owner.username)}</div>${p.song?`<div class="ig-song">${esc(p.song)}</div>`:''}</div><span class="ig-more" aria-hidden="true">···</span></div><div class="ig-photo carousel-host">${carousel(p)}</div><div class="ig-post-footer"><div class="ig-actions">${feedActions(p,i)}</div><span class="ig-likes-text"><b>${esc(account(own?'peer':'me').username)}</b>님 외 <b>여러 명</b>이 좋아합니다</span><div class="ig-caption">${profileLink(p.owner,owner.username)} <span ${binding(p,'caption')}>${esc(p.caption)}</span></div><div class="muted-time" data-instagram-post-date="${esc(p.id)}" ${binding(p,'time')}>${esc(ago(p.time))}</div></div></article>`;
     }).join("");
+    syncFeedStoryRings();
   }
   function refreshFeed() {
     app.querySelectorAll(".ig-post").forEach((article, i) => {
       const p = feedPosts[i];
       if (p) article.querySelector(".ig-actions").innerHTML = feedActions(p, i);
     });
+    syncFeedStoryRings();
   }
   app.addEventListener("click", (e) => {
     const like = e.target.closest("[data-feed-like]"),

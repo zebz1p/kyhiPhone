@@ -2460,7 +2460,7 @@ window.CHAPTER = {
               "id": "blog-c5",
               "author": "영현",
               "text": "별걸 다 기억하네 진짜",
-              "date": "2027. 1. 24. 28:09",
+              "date": "2027. 1. 24. 23:09",
               "reply": true,
               "owner": true,
               "secret": true

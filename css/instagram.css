@@ -1657,3 +1657,5 @@ body {
 #ig-app .dm-blocked-footer button { height:34px; background:#f0f1f4; border-radius:7px; font-weight:600; font-size:13px; opacity:1; }
 #ig-app .dm-blocked-footer .blocked-delete { background:transparent; color:#ef2222; }
 
+
+#ig-app .ig-post-header > .ig-ring.ig-story-seen { background:#c9cbce; }

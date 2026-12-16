@@ -578,7 +578,7 @@
     digits = "";
     base(
       "passcode",
-      `${icon("lock")}<h2>암호 입력</h2><p class="personal-pin-hint">&lt;생일&gt;</p><div class="dots">${"<i></i>".repeat(4)}</div><div class="keypad">${[1, 2, 3, 4, 5, 6, 7, 8, 9, "", 0].map((n, i) => (n === "" ? "<span></span>" : `<button class="key" ${act("digit", String(n))}><b>${n}</b><small>${["", "ABC", "DEF", "GHI", "JKL", "MNO", "PQRS", "TUV", "WXYZ"][i] || "&nbsp;"}</small></button>`)).join("")}</div><div class="pass-actions"><button ${act("lock")}>취소</button><button ${act("delete")}>지우기</button></div>`,
+      `${C.media.wallpaper?.lock ? `<img class="lock-wallpaper" src="${esc(C.media.wallpaper.lock)}" alt="" aria-hidden="true" onerror="this.remove()">` : ""}${icon("lock")}<h2>암호 입력</h2><div class="dots">${"<i></i>".repeat(4)}</div><div class="keypad">${[1, 2, 3, 4, 5, 6, 7, 8, 9, "", 0].map((n, i) => (n === "" ? "<span></span>" : `<button class="key" ${act("digit", String(n))}><b>${n}</b><small>${["", "ABC", "DEF", "GHI", "JKL", "MNO", "PQRS", "TUV", "WXYZ"][i] || "&nbsp;"}</small></button>`)).join("")}</div><div class="pass-actions"><button ${act("lock")}>취소</button><button ${act("delete")}>지우기</button></div>`,
     );
   }
   function digit(n) {
@@ -599,7 +599,7 @@
   function personalEmergency() {
     base(
       "native-app personal-emergency",
-      `<iframe title="긴급통화" src="emergency-native.html"></iframe>`,
+      `<iframe title="긴급통화" src="emergency-native.html?v=${window.PHONE_BUILD||''}"></iframe>`,
     );
   }
   window.personalEmergencyEnded = () => {

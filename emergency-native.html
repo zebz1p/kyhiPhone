@@ -2,6 +2,7 @@
 <html lang="ko">
   <head>
     <meta charset="UTF-8" />
+    <meta name="format-detection" content="telephone=no" />
     <meta
       name="viewport"
       content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
@@ -477,7 +478,16 @@
         touch-action: manipulation;
       }
 
-      #emergency-app button:focus-visible {
+      #emergency-app:focus, #emergency-app .em-key:focus-visible { outline:none; }
+      #emergency-app .em-contact-number,
+      #emergency-app .em-contact-number a,
+      #emergency-app a[x-apple-data-detectors] {
+        color:#008cff !important;
+        text-decoration:none !important;
+      }
+      #emergency-app .em-contact-number a { pointer-events:none; }
+
+      #emergency-app button:not(.em-key):focus-visible {
         outline: 2px solid #007aff;
         outline-offset: 3px;
       }
@@ -1710,6 +1720,7 @@
         let currentView = "dial";
         let callOrigin = "dial";
         let connectTimer = null;
+        let connectingSound = null;
         let callTimer = null;
         let callSeconds = 0;
         let dialogueTimer = null;
@@ -1754,6 +1765,8 @@
         }
 
         function stopCallTimers() {
+          connectingSound?.stop();
+          connectingSound = null;
           clearTimeout(connectTimer);
           clearInterval(callTimer);
           clearTimeout(dialogueTimer);
@@ -1796,8 +1809,12 @@
           document.getElementById("live-phrase").textContent = "";
           dialogueBox.style.opacity = "0";
           showView("calling");
+          parent.PhoneAudio?.prime();
+          connectingSound = parent.PhoneAudio?.play("callConnecting", {loop:true});
 
           connectTimer = setTimeout(function () {
+            connectingSound?.stop();
+            connectingSound = null;
             if (currentView !== "calling") return;
             callStatus.textContent = "00:00";
             dialogueBox.style.opacity = "1";
@@ -1809,7 +1826,7 @@
                 ":" +
                 String(callSeconds % 60).padStart(2, "0");
             }, 1000);
-          }, 850);
+          }, 5000);
         }
 
         function showCallLine(line) {
@@ -1970,7 +1987,8 @@
         document.addEventListener("emergency:open", function () {
           resetEmergency();
           app.hidden = false;
-          app.querySelector('[data-key="1"]').focus({ preventScroll: true });
+          app.tabIndex = -1;
+          app.focus({ preventScroll: true });
           updateAccessDate();
         });
         renderNumber();
