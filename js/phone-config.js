@@ -2540,6 +2540,8 @@ window.CHAPTER = {
           "category": "일상",
           "date": "2026. 9. 21. 21:19",
           "photo": "imges/찬양팀합주.jpg",
+          "introPhoto": "imges/영현블로그추가1.JPG",
+          "introBody": "주일 예배!\n맛있는 밥 감사합니다",
           "body": "찬양팀 합주 ㅎㅎ\n끝나고 준재형이랑 초밥 먹었다",
           "likes": 2,
           "commentCount": 7,
