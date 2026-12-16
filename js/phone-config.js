@@ -1908,7 +1908,7 @@ window.CHAPTER = {
           "id": "history-2",
           "title": "I Loved You",
           "thumbnail": "imges/알럽듀썸네일.jpeg",
-          "video": "vid/I Loved You.MP4"
+          "video": "vid/알럽듀.mov"
         },
         {
           "id": "history-3",
