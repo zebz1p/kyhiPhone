@@ -2778,11 +2778,14 @@
           if(callMemory.tipShown)return;
           callMemory.tipShown=true;
           hideMessages();
-          messageTimers.push(setTimeout(() => appendMessage("나왔어?"), 280));
+          const delays = parent.CHAPTER.taxiIncoming?.delays || [1000, 4200];
+          const firstDelay = Number(delays[0]) || 1000;
+          const secondDelay = Number(delays[1]) || 4200;
+          messageTimers.push(setTimeout(() => appendMessage("나왔어?"), firstDelay));
           messageTimers.push(
-            setTimeout(() => appendMessage("택시 타면 전화줘"), 900),
+            setTimeout(() => appendMessage("택시 타면 전화줘"), secondDelay),
           );
-          messageTimers.push(setTimeout(hideMessages, 5400));
+          messageTimers.push(setTimeout(hideMessages, secondDelay + 5000));
         }
 
         function go(next, id = null) {

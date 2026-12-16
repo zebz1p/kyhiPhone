@@ -539,7 +539,7 @@
             n.id === "shopping" || !n.seed || NOTES_CONFIG.allowSeedEditing;
         const canOpen = () => false;
         const btn = (action, label, ic, cls = "circle") =>
-          `<button class="${cls}" data-action="${action}" aria-label="${esc(label)}">${ic ? icon(ic) : esc(label)}</button>`;
+          `<button class="${cls}" ${action === "new" ? "disabled" : ""} data-action="${action}" aria-label="${esc(label)}">${ic ? icon(ic) : esc(label)}</button>`;
         // 새 메모 및 작성 중인 메모의 표시 날짜는 고정합니다.
         const now = () => parent.CHAPTER.phone.date + "T12:19:00+09:00";
         function stamp(d, full = false) {
@@ -604,11 +604,6 @@
           $("bottom").innerHTML = searchFooter();
           renderList();
           $("main").scrollTop = 0;
-          if (parent.storyNoteConfig?.().highlight) {
-            $("bottom")
-              .querySelector('[data-action="new"]')
-              ?.classList.add("story-compose-guide");
-          }
           $("search")?.addEventListener("input", (e) => {
             query = e.target.value;
             if (view === "folders" && query) {
@@ -745,32 +740,7 @@
               leave();
               break;
             case "new":
-              if (view === "note") {
-                const old = active();
-                if (old && !old.seed && !old.title.trim() && !old.body.trim()) {
-                  memoSession.notes = notes.filter((x) => x !== old);
-                  notes = memoSession.notes;
-                }
-              }
-              backView = "list";
-              if (folder === "trash") folder = "all";
-              query = "";
-              current =
-                "new-" + Date.now() + "-" + Math.random().toString(36).slice(2);
-              notes.unshift({
-                id: current,
-                folder: folder === "work" ? "work" : "personal",
-                title: "",
-                body: "",
-                date: now(),
-                pinned: false,
-                deleted: false,
-                seed: false,
-              });
-              view = "note";
-              render();
-              $("title").focus();
-              break;
+              return;
             case "done":
               document.activeElement.blur();
               parent.storyMemoPersist?.(notes.filter((n) => !n.seed));
