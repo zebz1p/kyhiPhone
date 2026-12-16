@@ -407,7 +407,6 @@
     giftOrigin?.focus();
   }
   $("favorite-dowoon").addEventListener("click", openProfile);
-  $("updated-profile").addEventListener("click", openProfile);
   $("birthday-dowoon").addEventListener("click", openProfile);
   $("profile-close").addEventListener("click", () => {
     $("dowoon-profile").hidden = true;
