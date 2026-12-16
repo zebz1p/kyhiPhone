@@ -1,6 +1,6 @@
 (async () => {
   "use strict";
-  window.PHONE_BUILD="safari-20261216-6";
+  window.PHONE_BUILD="safari-20261216-7";
   async function loadScript(path) {
     const source=window.PhoneLocalFile?.text(path);
     await new Promise((resolve,reject)=>{
