@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+  <link rel="stylesheet" href="css/mybox.css">
+  <title>강영현의 iPhone</title>
+</head>
+<body>
+  <main class="mybox-viewer">
+    <div class="mybox-media"><video id="memory-video" playsinline preload="metadata" aria-label="추억 영상"></video>
+    <header class="mybox-header">
+      <button id="mybox-back" aria-label="뒤로"><svg viewBox="0 0 28 28"><path d="M24 14H4m8-9-9 9 9 9"/></svg></button>
+      <div class="mybox-date"><span id="memory-date" data-pe-path='["chapter","mybox","date"]'></span><small id="memory-time" data-pe-path='["chapter","mybox","time"]'></small></div>
+      <button id="memory-favorite" aria-label="즐겨찾기" aria-pressed="false"><svg viewBox="0 0 28 28"><path d="m14 2 3.8 7.7 8.5 1.2-6.1 6 1.4 8.4-7.6-4-7.6 4 1.4-8.4-6.1-6 8.5-1.2Z"/></svg></button>
+      <button aria-label="더 보기" disabled><svg viewBox="0 0 28 28" class="solid-dots"><circle cx="5" cy="14" r="2"/><circle cx="14" cy="14" r="2"/><circle cx="23" cy="14" r="2"/></svg></button>
+    </header>
+    <button id="memory-toggle" class="mybox-toggle" aria-label="영상 재생" disabled></button>
+    <div class="mybox-timeline">
+      <time id="memory-current">00:00</time>
+      <input id="memory-seek" type="range" min="0" max="1000" value="0" aria-label="영상 재생 위치" disabled>
+      <time id="memory-duration">00:00</time>
+
+    </div>
+    </div>
+    <footer class="mybox-tools">
+      <button disabled><svg viewBox="0 0 28 28"><path d="M12 7H5v18h18v-8M15 3h10v10M25 3 12 16"/></svg><span>공유</span></button>
+      <button disabled><svg viewBox="0 0 28 28"><path d="M25 12V8H14l-3-4H3v20h10M17 18h10l-3-3m-7 9h10l-3 3"/></svg><span>관리</span></button>
+      <button id="memory-download"><svg viewBox="0 0 28 28"><path d="M14 2v17m-7-7 7 7 7-7M3 21v5h22v-5"/></svg><span>내려받기</span></button>
+      <button disabled><svg viewBox="0 0 28 28"><path d="M4 7h20M10 3h8M7 7v18h14V7"/></svg><span>삭제</span></button>
+    </footer>
+  </main>
+  <script src="js/mybox-player.js"></script>
+  <script src="js/mybox.js"></script>
+</body>
+</html>

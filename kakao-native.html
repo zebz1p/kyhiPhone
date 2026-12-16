@@ -1,0 +1,3971 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta
+      name="format-detection"
+      content="telephone=no, date=no, email=no, address=no"
+    />
+    <title>강영현의 iPhone</title>
+    <style>
+      html,
+      body {
+        margin: 0 !important;
+        padding: 0 !important;
+        width: 100% !important;
+        height: 100% !important;
+        background: #fff !important;
+        overflow: hidden !important;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      button {
+        font: inherit;
+        color: inherit;
+        border: 0;
+        padding: 0;
+        background: none;
+        cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+      }
+      button:disabled {
+        cursor: default;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      .kakao-app-wrapper {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        height: 100dvh;
+        display: flex;
+        flex-direction: column;
+        background: #fff;
+        color: #111;
+        font-family:
+          -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica,
+          Arial, sans-serif;
+        z-index: 9999;
+      }
+      .app-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: calc(12px + env(safe-area-inset-top, 0px)) 16px 8px;
+        background: #fff;
+        z-index: 10;
+        flex: none;
+      }
+      .header-title {
+        font-size: 22px;
+        font-weight: 700;
+        color: #000;
+        margin: 0;
+        letter-spacing: -0.5px;
+      }
+      .header-icons {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+      }
+      .header-icons svg {
+        width: 22px;
+        height: 22px;
+        stroke: #111;
+        stroke-width: 1.5;
+        fill: none;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .main-content {
+        flex: 1;
+        min-height: 0;
+        overflow-y: auto;
+        padding: 0 16px;
+      }
+      .main-content::-webkit-scrollbar {
+        display: none;
+      }
+      .profile-img-default {
+        background: #e5e5ea;
+        border-radius: 40%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        overflow: hidden;
+        flex-shrink: 0;
+      }
+      .profile-img-default svg {
+        fill: #fff;
+        width: 70%;
+        height: 70%;
+        display: block;
+      }
+      .profile-img-default img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .my-profile {
+        display: flex;
+        align-items: center;
+        padding: 12px 0 20px;
+        border-bottom: 1px solid #f2f2f7;
+      }
+      .my-profile .profile-img-default {
+        width: 56px;
+        height: 56px;
+      }
+      .my-name {
+        font-size: 17px;
+        font-weight: 600;
+        margin-left: 14px;
+      }
+      .section-header {
+        font-size: 12px;
+        color: #8e8e93;
+        padding: 16px 0 8px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .section-header svg {
+        width: 12px;
+        height: 12px;
+        stroke: #8e8e93;
+        stroke-width: 2;
+        fill: none;
+        stroke-linecap: round;
+      }
+      .list-profile {
+        display: flex;
+        align-items: center;
+        margin: 0 -16px;
+        padding: 10px 16px;
+      }
+      .list-profile .profile-img-default {
+        width: 44px;
+        height: 44px;
+      }
+      .list-name {
+        font-size: 15px;
+        font-weight: 500;
+        margin-left: 14px;
+      }
+      .bottom-tab-bar {
+        display: flex;
+        justify-content: space-around;
+        align-items: center;
+        background: #fafafa;
+        border-top: 1px solid #ebebeb;
+        height: calc(56px + env(safe-area-inset-bottom, 0px));
+        padding-bottom: env(safe-area-inset-bottom, 0px);
+        flex: none;
+      }
+      .tab-icon {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        width: 25%;
+        height: 100%;
+      }
+      .tab-icon svg {
+        width: 26px;
+        height: 26px;
+        stroke: #111;
+        stroke-width: 1.5;
+        fill: none;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .tab-icon.active svg {
+        fill: #111;
+        stroke: none;
+      }
+      .chat-filter {
+        font-size: 14px;
+        font-weight: 600;
+        padding: 14px 0 8px;
+      }
+      .chat-row {
+        display: flex;
+        align-items: center;
+        gap: 13px;
+        width: calc(100% + 32px);
+        margin: 0 -16px;
+        padding: 14px 16px;
+        text-align: left;
+      }
+      .chat-row:active {
+        background: #f5f5f5;
+      }
+      .chat-row .profile-img-default {
+        width: 54px;
+        height: 54px;
+      }
+      .chat-copy {
+        flex: 1;
+        min-width: 0;
+      }
+      .chat-name {
+        font-size: 16px;
+        font-weight: 500;
+        line-height: 1.4;
+      }
+      .chat-preview {
+        font-size: 14px;
+        color: #8e8e93;
+        margin-top: 5px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .chat-time {
+        align-self: flex-start;
+        margin-top: 4px;
+        flex: none;
+        font-size: 11px;
+        color: #999;
+        white-space: nowrap;
+      }
+      /* 채팅방: 참고 코드의 알약 헤더, 날짜, 양쪽 말풍선 */
+      .room {
+        position: absolute;
+        inset: 0;
+        background: #aebfd1;
+        display: flex;
+        flex-direction: column;
+        z-index: 20;
+      }
+      .room-header {
+        position: relative;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: calc(12px + env(safe-area-inset-top, 0px)) 16px 12px;
+        flex: none;
+      }
+      .room-pill {
+        height: 38px;
+        background: #fff;
+        border-radius: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 1px 2px #0000000d;
+      }
+      .room-back {
+        width: 44px;
+      }
+      .room-pill svg {
+        width: 22px;
+        height: 22px;
+        fill: none;
+        stroke: #111;
+        stroke-width: 1.5;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .room-tools {
+        padding: 0 14px;
+        gap: 16px;
+      }
+      .room-tools svg {
+        width: 20px;
+        height: 20px;
+      }
+      .room-title {
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+        max-width: calc(100% - 220px);
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        font-size: 17px;
+        font-weight: 600;
+        margin: 0;
+        pointer-events: none;
+      }
+      .room-content {
+        flex: 1;
+        min-height: 0;
+        overflow: auto;
+        padding: 12px 16px;
+      }
+      .room-date {
+        display: flex;
+        justify-content: center;
+        margin: 8px 0 16px;
+      }
+      .room-date span {
+        background: rgba(0, 0, 0, 0.08);
+        padding: 6px 16px;
+        border-radius: 20px;
+        font-size: 12px;
+        color: #333;
+      }
+      .room-message {
+        display: flex;
+        gap: 9px;
+        align-items: flex-start;
+        margin-bottom: 16px;
+      }
+      .room-message .profile-img-default {
+        width: 36px;
+        height: 36px;
+      }
+      .room-message .chat-copy {
+        flex: initial;
+        max-width: calc(100% - 45px);
+      }
+      .room-sender {
+        font-size: 12px;
+        color: #364654;
+        margin-bottom: 7px;
+      }
+      .bubble-line {
+        display: flex;
+        align-items: flex-end;
+        gap: 6px;
+      }
+      .bubble {
+        background: #fff;
+        padding: 9px 14px;
+        border-radius: 17px;
+        line-height: 1.4;
+        font-size: 15px;
+        overflow-wrap: anywhere;
+        white-space: pre-wrap;
+        min-width: 0;
+      }
+      .bubble-time {
+        font-size: 11.5px;
+        color: #546473;
+        flex: none;
+        margin-bottom: 2px;
+      }
+      .message-meta {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 2px;
+        flex: none;
+      }
+      .message-unread {
+        font-size: 11px;
+        line-height: 1.2;
+        color: #fee500;
+      }
+      .room-message.me {
+        justify-content: flex-end;
+        align-items: flex-end;
+        gap: 6px;
+      }
+      .room-message.me .bubble {
+        background: #fee500;
+        color: #000;
+        border-radius: 17px;
+        max-width: 72%;
+      }
+      .room-input {
+        padding: 10px 16px calc(14px + env(safe-area-inset-bottom, 0px));
+        flex: none;
+      }
+      .input-pill {
+        background: #fff;
+        border-radius: 24px;
+        min-height: 44px;
+        display: flex;
+        align-items: center;
+        padding: 0 14px;
+        gap: 12px;
+      }
+      .input-pill svg {
+        width: 22px;
+        height: 22px;
+        stroke: #111;
+        stroke-width: 1.5;
+        fill: none;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        flex: none;
+      }
+      .message-input {
+        flex: 1;
+        min-width: 0;
+        width: 0;
+        border: 0;
+        outline: 0;
+        background: transparent;
+        font: inherit;
+        font-size: 16px;
+        padding: 12px 0;
+      }
+      .send-button {
+        font-size: 13px;
+        background: #fee500;
+        border-radius: 12px;
+        padding: 7px 9px;
+        flex: none;
+      }
+      .send-button:disabled {
+        background: #f0f0f0;
+        color: #aaa;
+      }
+
+      .birthday-link {
+        width: 100%;
+        border-bottom: 1px solid #f2f2f7;
+        padding-bottom: 16px;
+        text-align: left;
+      }
+      .list-profile {
+        width: calc(100% + 32px);
+        text-align: left;
+      }
+      .chat-row:disabled:active {
+        background: transparent;
+      }
+      .chat-side {
+        flex: none;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 8px;
+        align-self: flex-start;
+        min-width: 42px;
+      }
+      .unread-badge {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 19px;
+        height: 19px;
+        border-radius: 10px;
+        padding: 0 5px;
+        background: #ff573d;
+        color: #fff;
+        font-size: 11px;
+      }
+      .birthday-page {
+        position: absolute;
+        inset: 0;
+        background: #fff;
+        z-index: 19;
+        display: flex;
+        flex-direction: column;
+      }
+      .birthday-header {
+        display: grid;
+        grid-template-columns: 40px 1fr 40px;
+        align-items: center;
+        padding: calc(12px + env(safe-area-inset-top, 0px)) 16px 12px;
+        border-bottom: 1px solid #f2f2f7;
+        flex: none;
+      }
+      .birthday-header h2 {
+        font-size: 18px;
+        text-align: center;
+        margin: 0;
+      }
+      .birthday-header button {
+        height: 40px;
+        display: grid;
+        place-items: center;
+      }
+      .birthday-header svg,
+      .gift-button svg {
+        width: 22px;
+        height: 22px;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.7;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .birthday-content {
+        flex: 1;
+        overflow: auto;
+        padding: 26px 20px;
+      }
+      .birthday-heading {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 24px;
+      }
+      .birthday-heading h3 {
+        font-size: 16px;
+        margin: 0;
+      }
+      .birthday-heading time {
+        font-size: 13px;
+        color: #8e8e93;
+      }
+      .birthday-person {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .birthday-person .profile-img-default {
+        width: 54px;
+        height: 54px;
+      }
+      .birthday-name {
+        flex: 1;
+        font-size: 16px;
+        font-weight: 600;
+        min-width: 0;
+      }
+      .birthday-name span {
+        display: block;
+        font-size: 12px;
+        color: #8e8e93;
+        font-weight: 400;
+        margin-top: 7px;
+      }
+      .gift-button {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        border: 1px solid #e6e6e6;
+        border-radius: 17px;
+        padding: 7px 9px;
+        font-size: 12px;
+        white-space: nowrap;
+      }
+      .gift-button svg {
+        width: 17px;
+        height: 17px;
+        color: #ef666a;
+      }
+
+      .birthday-inline {
+        padding: 14px 0 18px;
+        border-bottom: 1px solid #f2f2f7;
+      }
+      .birthday-inline .birthday-heading {
+        margin-bottom: 18px;
+      }
+      .birthday-inline .birthday-heading h3 {
+        font-size: 14px;
+      }
+      .birthday-person-link {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        flex: 1;
+        min-width: 0;
+        text-align: left;
+      }
+      .birthday-person-link .birthday-name {
+        font-size: 15px;
+      }
+      .birthday-person-link .profile-img-default {
+        width: 44px;
+        height: 44px;
+      }
+      .room-message {
+        margin-bottom: 14px;
+      }
+      .room-message.group-next {
+        margin-bottom: 6px;
+      }
+      .avatar-spacer {
+        width: 36px;
+        flex: none;
+      }
+      .room-message .bubble-line {
+        min-width: 0;
+      }
+      .dw-profile,
+      .dw-gift {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+      }
+      .dw-profile {
+        background: #7a8289;
+        color: #fff;
+        z-index: 21;
+      }
+      .dw-profile svg,
+      .dw-gift svg {
+        width: 22px;
+        height: 22px;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.5;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .dw-profile-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: calc(20px + env(safe-area-inset-top, 0px)) 20px 20px;
+        flex: none;
+      }
+      .dw-close {
+        width: 36px;
+        height: 36px;
+        display: grid;
+        place-items: center;
+        border-radius: 50%;
+        background: #fff;
+        color: #111;
+      }
+      .dw-menu {
+        display: flex;
+        gap: 14px;
+        align-items: center;
+        background: #fff;
+        color: #111;
+        border-radius: 20px;
+        height: 36px;
+        padding: 0 16px;
+      }
+      .dw-menu button {
+        display: grid;
+        place-items: center;
+      }
+      .dw-menu svg {
+        width: 18px;
+        height: 18px;
+      }
+      .dw-profile-main {
+        flex: 1;
+        min-height: 0;
+        overflow: auto;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        padding: 20px 20px calc(120px + env(safe-area-inset-bottom, 0px));
+      }
+      .dw-profile-block {
+        display: flex;
+        align-items: center;
+        flex-direction: column;
+        align-self: flex-start;
+        margin-bottom: 24px;
+      }
+      .dw-profile-block .profile-img-default {
+        width: 86px;
+        height: 86px;
+        margin-bottom: 12px;
+      }
+      .dw-profile-block h2 {
+        font-size: 24px;
+        font-weight: 600;
+        margin: 0;
+      }
+      .dw-chat {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        min-height: 48px;
+        width: 100%;
+        border: 1px solid #aeb3b8;
+        border-radius: 10px;
+        color: #fff;
+        font-size: 14px;
+      }
+      .dw-chat svg {
+        width: 16px;
+        height: 16px;
+      }
+      .dw-bottom-text {
+        position: absolute;
+        bottom: calc(40px + env(safe-area-inset-bottom, 0px));
+        width: 100%;
+        text-align: center;
+        font-size: 13px;
+        color: #e3e5e7;
+      }
+      .dw-gift {
+        background: #f4f5f7;
+        z-index: 23;
+      }
+      .dw-gift-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background: #fff;
+        padding: calc(12px + env(safe-area-inset-top, 0px)) 16px 12px;
+        border-bottom: 1px solid #f0f0f0;
+        flex: none;
+      }
+      .dw-gift-header h2 {
+        font-size: 17px;
+        margin: 0;
+      }
+      .dw-header-icons {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+      .dw-header-icons button {
+        display: grid;
+        place-items: center;
+        min-height: 32px;
+      }
+      .dw-gift-scroll {
+        flex: 1;
+        min-height: 0;
+        overflow: auto;
+        padding-bottom: 16px;
+      }
+      .dw-gift-person {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 16px 20px;
+      }
+      .dw-gift-person .profile-img-default {
+        width: 44px;
+        height: 44px;
+      }
+      .dw-gift-person strong {
+        font-size: 18px;
+        flex: 1;
+      }
+      .dw-memory {
+        font-size: 12px;
+        color: #555;
+        background: #fff;
+        border: 1px solid #e0e0e0;
+        border-radius: 20px;
+        padding: 6px 12px;
+        white-space: nowrap;
+      }
+      .dw-message-card {
+        background: #fff;
+        border-radius: 12px;
+        margin: 0 20px 16px;
+        padding: 20px;
+      }
+      .dw-message-card p {
+        font-size: 15px;
+        color: #333;
+        margin: 0 0 20px;
+        line-height: 1.4;
+      }
+      .dw-message-card button {
+        width: 100%;
+        background: #f4f6fa;
+        padding: 14px 0;
+        border-radius: 8px;
+        font-size: 14px;
+      }
+      .dw-gift-card {
+        background: #fff;
+        border-radius: 12px;
+        margin: 0 20px 24px;
+        padding: 30px 20px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+      .dw-gift-image {
+        width: min(200px, 100%);
+        aspect-ratio: 1;
+        background: #d8d8d8;
+        border-radius: 16px;
+        margin-bottom: 20px;
+        filter: blur(8px);
+      }
+      .dw-gift-brand {
+        font-size: 13px;
+        color: #888;
+        margin-bottom: 6px;
+      }
+      .dw-gift-card h3 {
+        font-size: 18px;
+        line-height: 1.5;
+        text-align: center;
+        margin: 0 0 30px;
+      }
+      .dw-gift-card h3 span {
+        font-size: 16px;
+      }
+      .dw-barcode {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        width: 100%;
+        filter: blur(4px);
+      }
+      .dw-gift .dw-bars {
+        width: 65%;
+        height: 45px;
+        margin-bottom: 10px;
+        fill: #111;
+        stroke: none;
+        filter: none;
+      }
+      .dw-barcode-number {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .dw-barcode-number span {
+        font-size: 17px;
+        font-weight: 700;
+        color: #222;
+        letter-spacing: 1px;
+      }
+      .dw-gift .dw-copy-icon {
+        width: 14px;
+        height: 14px;
+        stroke: #888;
+        stroke-width: 2;
+        fill: none;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .dw-gift-footer {
+        flex: none;
+        background: #fff;
+        border-top: 1px solid #eee;
+        padding: 10px 20px calc(10px + env(safe-area-inset-bottom, 0px));
+        display: flex;
+        gap: 12px;
+      }
+      .dw-gift-footer button {
+        flex: 1;
+        background: #f2f2f2;
+        color: #333;
+        font-size: 15px;
+        padding: 16px 0;
+        border-radius: 8px;
+      }
+
+      .dw-gift-message {
+        display: flex;
+        align-items: flex-start;
+        gap: 8px;
+      }
+      .dw-gift .dw-camera-icon {
+        width: 18px;
+        height: 18px;
+        flex: none;
+        fill: #b0b0b0;
+        stroke: none;
+        margin-top: 2px;
+      }
+      .room-message .bubble {
+        position: relative;
+      }
+      .room-message:not(.group-prev) .bubble::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: -4px;
+        width: 12px;
+        height: 12px;
+        background: #fff;
+        clip-path: path("M 0 0 C 5 0 9 2 12 6 L 12 12 L 4 12 C 4 7 3 3 0 0 Z");
+        pointer-events: none;
+      }
+      .room-message.me:not(.group-prev) .bubble::before {
+        left: auto;
+        right: -4px;
+        background: #fee500;
+        transform: scaleX(-1);
+      }
+
+      /* 스크롤 동작은 유지하고 모든 내부 화면의 스크롤바만 숨깁니다. */
+      .kakao-app-wrapper .main-content,
+      .kakao-app-wrapper .room-content,
+      .kakao-app-wrapper .birthday-content,
+      .kakao-app-wrapper .dw-profile-main,
+      .kakao-app-wrapper .dw-gift-scroll {
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+      }
+      .kakao-app-wrapper .main-content::-webkit-scrollbar,
+      .kakao-app-wrapper .room-content::-webkit-scrollbar,
+      .kakao-app-wrapper .birthday-content::-webkit-scrollbar,
+      .kakao-app-wrapper .dw-profile-main::-webkit-scrollbar,
+      .kakao-app-wrapper .dw-gift-scroll::-webkit-scrollbar {
+        display: none;
+        width: 0;
+        height: 0;
+      }
+      /* 윤도운 프로필 게시물: 사진 아래 빈 공간을 두고 프로필 본문에서 스크롤 */
+      .dw-profile .dw-profile-main {
+        display: block;
+        padding: 0;
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+      }
+      .dw-profile-scroll-content {
+        min-height: calc(100% + 100px);
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        padding: 20px 20px calc(180px + env(safe-area-inset-bottom, 0px));
+      }
+      .dw-profile-gallery {
+        position: static;
+        flex: none;
+        margin: 24px -20px 0;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 2px;
+        background: #7a8289;
+      }
+      .dw-profile-gallery-item {
+        aspect-ratio: 4/5;
+        overflow: hidden;
+        min-width: 0;
+      }
+      .dw-profile-gallery-item img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+    </style>
+    <style>
+      /* 프로필의 채팅 · 통화 */
+      .dw-contact-actions {
+        display: flex;
+        align-items: center;
+        border: 1px solid #aeb3b8;
+        border-radius: 10px;
+        width: 100%;
+      }
+      .dw-contact-actions .dw-chat {
+        flex: 1;
+        min-width: 0;
+        border: 0;
+        border-radius: 0;
+        position: relative;
+      }
+      .dw-contact-actions .dw-chat + .dw-chat:before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 14px;
+        bottom: 14px;
+        width: 1px;
+        background: #aeb3b8;
+      }
+      #vt-screen {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        height: 100dvh;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        background: #2a2b2d;
+        color: #fff;
+        box-sizing: border-box;
+        padding: calc(40px + env(safe-area-inset-top, 0px)) 20px
+          calc(80px + env(safe-area-inset-bottom, 0px));
+        font-family:
+          -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica,
+          Arial, sans-serif;
+        z-index: 10000;
+        overflow: hidden;
+      }
+      #vt-screen .vt-top-half,
+      #vt-screen .vt-center,
+      #vt-screen .vt-bottom-half {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+      #vt-screen .vt-header {
+        text-align: center;
+        margin-bottom: 50px;
+      }
+      #vt-screen .vt-title {
+        font-size: 15px;
+        color: #999;
+        font-weight: 500;
+        letter-spacing: -0.5px;
+      }
+      #vt-screen .vt-profile-img {
+        background: #e5e5ea;
+        border-radius: 40%;
+        width: 110px;
+        height: 110px;
+        overflow: hidden;
+        margin-bottom: 20px;
+      }
+      #vt-screen .vt-profile-img img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      #vt-screen .vt-name {
+        font-size: 28px;
+        font-weight: 600;
+        color: #fff;
+        margin-bottom: 12px;
+        letter-spacing: -0.5px;
+      }
+      #vt-screen .vt-status {
+        font-size: 16px;
+        color: #aaa;
+        font-weight: 400;
+        font-variant-numeric: tabular-nums;
+      }
+      #vt-screen .vt-bottom-half {
+        width: 100%;
+      }
+      #vt-screen .vt-utilities {
+        display: flex;
+        justify-content: center;
+        gap: 20px;
+        width: 100%;
+        margin-bottom: 50px;
+      }
+      #vt-screen .util-item {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+      }
+      #vt-screen .util-icon {
+        width: 58px;
+        height: 58px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.1);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+      #vt-screen .util-icon svg {
+        width: 24px;
+        height: 24px;
+        stroke: #fff;
+        stroke-width: 1.5;
+        fill: none;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      #vt-screen .util-text {
+        font-size: 12px;
+        color: #999;
+      }
+      #vt-screen .end-call-btn {
+        width: 72px;
+        height: 72px;
+        background: #ff3b30;
+        border-radius: 50%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+      }
+      #vt-screen .end-call-btn:active {
+        background: #d63026;
+      }
+      #vt-screen .end-call-btn svg {
+        width: 34px;
+        height: 34px;
+        fill: #fff;
+        transform: rotate(135deg);
+      }
+      #vt-screen .vt-retry {
+        font-size: 14px;
+        color: #fff;
+        border: 1px solid #777;
+        border-radius: 8px;
+        padding: 9px 14px;
+        margin-top: 14px;
+      }
+      @media (max-height: 690px) {
+        #vt-screen {
+          padding-top: calc(24px + env(safe-area-inset-top, 0px));
+          padding-bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+        }
+        #vt-screen .vt-header {
+          margin-bottom: 26px;
+        }
+        #vt-screen .vt-profile-img {
+          width: 90px;
+          height: 90px;
+        }
+        #vt-screen .vt-utilities {
+          margin-bottom: 24px;
+        }
+      }
+      @media (max-width: 360px) {
+        #vt-screen .vt-utilities {
+          gap: 14px;
+        }
+        #vt-screen .util-icon {
+          width: 54px;
+          height: 54px;
+        }
+      }
+    </style>
+    <style>
+      /* 요청 화면: 고정된 프레임 안의 콘텐츠만 스크롤 */
+      .app-header {
+        padding: calc(16px + env(safe-area-inset-top, 0px)) 16px 10px;
+        gap: 12px;
+      }
+      .header-title {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        font-size: 21px;
+        white-space: nowrap;
+      }
+      .header-title .profile-img-default {
+        width: 34px;
+        height: 34px;
+      }
+      .header-icons {
+        gap: 17px;
+      }
+      .header-icons svg {
+        width: 23px;
+        height: 23px;
+        stroke-width: 1.8;
+      }
+      .header-icons button {
+        display: grid;
+        place-items: center;
+      }
+      .main-content,
+      .room-content {
+        overscroll-behavior: contain;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+      }
+      .self-profile::-webkit-scrollbar {
+        display: none;
+        width: 0;
+        height: 0;
+      }
+      .view-filters {
+        display: flex;
+        gap: 7px;
+        padding: 10px 0 16px;
+        font-size: 14px;
+        font-weight: 600;
+      }
+      .view-filters > span {
+        border-radius: 24px;
+        background: #f3f3f3;
+        color: #666;
+        padding: 10px 17px;
+      }
+      .view-filters .selected {
+        background: #191919;
+        color: white;
+      }
+      .view-filters b {
+        font-weight: 500;
+        margin-left: 3px;
+      }
+      .friend-section {
+        border-bottom: 1px solid #f2f2f2;
+        padding: 4px 0 12px;
+      }
+      .friend-section summary {
+        list-style: none;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 17px 0;
+        font-size: 14px;
+        font-weight: 650;
+        cursor: pointer;
+      }
+      .friend-section summary::-webkit-details-marker {
+        display: none;
+      }
+      .friend-section summary:after {
+        content: "";
+        width: 8px;
+        height: 8px;
+        border-right: 1.8px solid #999;
+        border-bottom: 1.8px solid #999;
+        transform: rotate(45deg);
+        margin-right: 3px;
+        margin-top: -4px;
+      }
+      .friend-section[open] summary:after {
+        transform: rotate(225deg);
+        margin-top: 4px;
+      }
+      .special-row {
+        display: flex;
+        gap: 10px;
+        padding: 5px 0 10px;
+      }
+      .special-row .profile-img-default {
+        width: 48px;
+        height: 48px;
+      }
+      .birthday-name span {
+        font-size: 12px;
+        margin-top: 6px;
+      }
+      .gift-button {
+        background: #f5f5f5;
+        border: 0;
+        font-size: 12px;
+        padding: 9px 12px;
+        align-self: center;
+      }
+      .list-profile {
+        padding-top: 10px;
+        padding-bottom: 10px;
+      }
+      .list-profile .profile-img-default {
+        width: 48px;
+        height: 48px;
+      }
+      .profile-img-default {
+        position: relative;
+        border-radius: 39%;
+        border: 1px solid #00000009;
+      }
+      .profile-img-default svg {
+        width: 66%;
+        height: 66%;
+        fill: #ffffffb5;
+      }
+      .partner-avatar {
+        background: #abd8dc;
+      }
+      .profile-img-default img {
+        position: absolute;
+        inset: 0;
+      }
+      .friends-heading {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 14px 0 6px;
+        font-size: 14px;
+        font-weight: 650;
+      }
+      .friends-heading > button {
+        margin-right: auto;
+      }
+      .sort-labels {
+        display: flex;
+        padding: 3px;
+        background: #f5f5f5;
+        border-radius: 20px;
+        font-size: 10px;
+        font-weight: 400;
+        color: #555;
+        gap: 2px;
+        white-space: nowrap;
+      }
+      .sort-labels span {
+        padding: 5px 7px;
+      }
+      .sort-labels span:first-child {
+        background: #fff;
+        border-radius: 16px;
+        color: #111;
+      }
+      .muted {
+        color: #888;
+      }
+      .recommend-avatar {
+        width: 48px;
+        height: 48px;
+        display: grid;
+        place-items: center;
+        border-radius: 39%;
+        background: #fff0ba;
+        font-size: 29px;
+      }
+      .empty-note {
+        font-size: 12px;
+        color: #999;
+        margin: 4px 0 15px;
+      }
+      .initial-label {
+        font-size: 11px;
+        color: #999;
+        padding-top: 12px;
+      }
+      .person-row {
+        padding-right: 28px;
+      }
+      #alphabet-nav {
+        position: absolute;
+        right: 2px;
+        top: 24%;
+        bottom: calc(70px + env(safe-area-inset-bottom, 0px));
+        width: 19px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 2px;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.18s;
+        z-index: 12;
+        touch-action: none;
+      }
+      #alphabet-nav.visible {
+        opacity: 1;
+        pointer-events: auto;
+      }
+      #alphabet-nav button {
+        font-size: 10px;
+        color: #777;
+        min-height: 19px;
+        width: 19px;
+      }
+      #alphabet-nav button:active {
+        background: #eee;
+        border-radius: 10px;
+      }
+      .pin {
+        display: inline-block;
+        margin-left: 5px;
+        vertical-align: middle;
+        color: #aaa;
+      }
+      .pin svg {
+        width: 12px;
+        height: 12px;
+        fill: currentColor;
+      }
+      .room-header {
+        gap: 10px;
+        z-index: 2;
+      }
+      .room-back {
+        width: auto;
+        min-width: 58px;
+        gap: 2px;
+        padding: 0 9px;
+      }
+      .room-title {
+        position: static;
+        transform: none;
+        flex: 1;
+        max-width: none;
+        text-align: center;
+        font-size: 16px;
+      }
+      .room-tools {
+        gap: 13px;
+        padding: 0 12px;
+      }
+      .room-tools button {
+        display: grid;
+        place-items: center;
+      }
+      .room-search {
+        flex: none;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 16px;
+        background: #e5edf3;
+      }
+      .room-search input {
+        width: 0;
+        min-width: 0;
+        flex: 1;
+        padding: 8px;
+        border: 0;
+        border-radius: 7px;
+        font: inherit;
+        font-size: 14px;
+      }
+      .room-search button {
+        font-size: 20px;
+      }
+      .room-search span {
+        font-size: 10px;
+        white-space: nowrap;
+      }
+      .search-match {
+        outline: 2px solid #e9a12b;
+      }
+      .search-current {
+        outline: 3px solid #e8752b;
+      }
+      .room-input {
+        padding: 8px 12px calc(10px + env(safe-area-inset-bottom, 0px));
+      }
+      .input-pill {
+        border: 1px solid #8b9aa559;
+        gap: 11px;
+        padding: 0 14px;
+      }
+      .input-pill button {
+        display: grid;
+        place-items: center;
+      }
+      .input-pill #tag-button {
+        font-size: 25px;
+        font-weight: 650;
+      }
+      .input-pill .send-button:disabled {
+        display: none;
+      }
+      .input-pill:has(.send-button:not(:disabled)) #tag-button {
+        display: none;
+      }
+      #photo-overlay {
+        position: absolute;
+        inset: 0;
+        z-index: 10;
+      }
+      .photo-backdrop {
+        position: absolute;
+        inset: 0;
+        background: #0008;
+        width: 100%;
+        height: 100%;
+      }
+      .photo-sheet {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        background: white;
+        border-radius: 26px 26px 0 0;
+        padding: 8px 0 calc(24px + env(safe-area-inset-bottom, 0px));
+      }
+      .sheet-handle {
+        margin: 0 auto;
+        width: 34px;
+        height: 4px;
+        background: #aaa;
+        border-radius: 4px;
+      }
+      .photo-heading {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 13px 18px;
+      }
+      .photo-heading h3 {
+        font-size: 16px;
+        margin: 0;
+      }
+      .photo-heading button {
+        padding: 7px 11px;
+        background: #fee500;
+        border-radius: 20px;
+        font-size: 13px;
+      }
+      .photo-heading button:disabled {
+        background: #f2f2f2;
+        color: #aaa;
+      }
+      #photo-strip {
+        display: flex;
+        gap: 8px;
+        overflow-x: auto;
+        padding: 0 16px;
+        scrollbar-width: none;
+      }
+      .photo-tile {
+        position: relative;
+        flex: 0 0 104px;
+        height: 104px;
+        background: #eee;
+        border-radius: 12px;
+        overflow: hidden;
+        display: grid;
+        place-items: center;
+      }
+      .photo-tile img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .photo-tile small {
+        color: #bbb;
+        font-size: 11px;
+      }
+      .photo-tile svg {
+        width: 35px;
+        height: 35px;
+        fill: none;
+        stroke: white;
+        stroke-width: 2;
+      }
+      .photo-tile.camera {
+        background: #999;
+      }
+      .photo-tile .check {
+        position: absolute;
+        top: 6px;
+        right: 6px;
+        border: 1.5px solid #aaa;
+        border-radius: 50%;
+        width: 20px;
+        height: 20px;
+        font-size: 12px;
+      }
+      .photo-tile[aria-pressed="true"] .check {
+        background: #fee500;
+        border-color: #fee500;
+      }
+      .bubble-photo {
+        display: block;
+        max-width: 200px;
+        max-height: 260px;
+        border-radius: 12px;
+      }
+      .bubble:has(.bubble-photo) {
+        padding: 0;
+        background: transparent;
+      }
+      .room-message:has(.bubble-photo) .bubble:before {
+        display: none;
+      }
+      @media (max-width: 360px) {
+        .header-icons {
+          gap: 12px;
+        }
+        .header-title {
+          font-size: 19px;
+        }
+        .room-tools {
+          gap: 9px;
+          padding: 0 10px;
+        }
+        .room-header {
+          padding-left: 12px;
+          padding-right: 12px;
+        }
+        .sort-labels span {
+          padding: 5px;
+        }
+        .input-pill {
+          gap: 8px;
+        }
+      }
+    </style>
+    <style>
+      .main-content > .app-header {
+        margin: 0 -16px;
+        position: static;
+        flex-shrink: 0;
+      }
+      .header-icons {
+        flex: none;
+      }
+      .header-icons button {
+        flex: 0 0 24px;
+        width: 24px;
+        height: 28px;
+      }
+      .header-icons svg,
+      .room-tools svg {
+        display: block;
+        flex-shrink: 0;
+        aspect-ratio: 1;
+        overflow: visible;
+      }
+      .header-icons svg {
+        width: 24px;
+        height: 24px;
+      }
+      .header-title {
+        min-width: 0;
+      }
+      .room-tools {
+        flex-shrink: 0;
+      }
+      .room-tools button {
+        width: 22px;
+        height: 28px;
+        flex-shrink: 0;
+      }
+      .partner-avatar,
+      .profile-img-default:has(img[src]) {
+        border: 0 !important;
+        outline: 0 !important;
+        box-shadow: none !important;
+      }
+      #alphabet-nav {
+        top: calc(16px + env(safe-area-inset-top, 0px));
+        bottom: calc(72px + env(safe-area-inset-bottom, 0px));
+        justify-content: space-between;
+        gap: 0;
+        padding: 6px 0;
+      }
+      #alphabet-nav button {
+        flex: 1;
+        min-height: 0;
+        width: 19px;
+        display: grid;
+        place-items: center;
+      }
+      .view-filters > span {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+      }
+      .view-filters #unread-count {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        margin-left: 0;
+        min-width: 18px;
+        height: 18px;
+        padding: 0 5px;
+        border-radius: 999px;
+        background: #ff543c;
+        color: white;
+        font-size: 11px;
+        font-weight: 500;
+        line-height: 1;
+      }
+      .view-filters #unread-count:empty {
+        display: none;
+      }
+      .room.searching > .room-header,
+      .room.searching > .room-input {
+        display: none;
+      }
+      .room-search {
+        padding: calc(12px + env(safe-area-inset-top, 0px)) 16px 12px;
+        background: transparent;
+        gap: 12px;
+        min-height: 64px;
+      }
+      .search-field {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex: 1;
+        min-width: 0;
+        background: #00000014;
+        border-radius: 7px;
+        padding: 0 12px;
+        height: 42px;
+      }
+      .search-field > svg {
+        width: 20px;
+        height: 20px;
+        fill: none;
+        stroke: #20272c;
+        stroke-width: 1.8;
+        stroke-linecap: round;
+        flex: none;
+      }
+      .room-search .search-field input {
+        padding: 8px 0;
+        background: transparent;
+        font-size: 17px;
+        outline: none;
+        color: #111;
+      }
+      .search-field #search-clear {
+        display: grid;
+        place-items: center;
+        width: 24px;
+        height: 28px;
+        flex: none;
+        color: #526573;
+      }
+      .search-field #search-clear svg {
+        width: 20px;
+        height: 20px;
+      }
+      .room-search #search-close {
+        font-size: 16px;
+        white-space: nowrap;
+        flex: none;
+        padding: 8px 0;
+      }
+      #search-footer {
+        flex: none;
+        padding: 8px 12px calc(10px + env(safe-area-inset-bottom, 0px));
+      }
+      .search-footer-pill {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        position: relative;
+        min-height: 48px;
+        background: #fff;
+        border: 1px solid #8b9aa559;
+        border-radius: 26px;
+        padding: 4px 10px;
+        gap: 7px;
+      }
+      .search-footer-pill #search-count {
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+        font-size: 15px;
+        font-weight: 600;
+        color: #888;
+      }
+      .search-footer-pill #search-count strong {
+        color: #222;
+        font-weight: 600;
+      }
+      .search-footer-pill button {
+        display: grid;
+        place-items: center;
+        width: 36px;
+        height: 36px;
+        color: #222;
+      }
+      .search-footer-pill button:disabled {
+        color: #aaa;
+      }
+      .search-footer-pill svg {
+        width: 21px;
+        height: 21px;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 2.8;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      @media (max-width: 360px) {
+        .header-icons {
+          gap: 12px;
+        }
+        .header-icons button {
+          width: 23px;
+          flex-basis: 23px;
+        }
+        .header-icons svg {
+          width: 23px;
+          height: 23px;
+        }
+        .header-title {
+          gap: 7px;
+          font-size: 19px;
+        }
+        .search-footer-pill button {
+          width: 32px;
+        }
+        .search-footer-pill {
+          gap: 2px;
+        }
+      }
+    </style>
+    <style>
+      /* 공통 아이콘의 비율·획을 고정합니다. */
+      .kakao-app-wrapper .ui-icon {
+        display: block;
+        width: 24px;
+        height: 24px;
+        min-width: 24px;
+        max-width: 24px;
+        flex: 0 0 24px;
+        aspect-ratio: 1;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.7;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        overflow: visible;
+      }
+      .kakao-app-wrapper .header-icons button {
+        width: 24px;
+        height: 28px;
+        flex: 0 0 24px;
+      }
+      .kakao-app-wrapper .room-tools button {
+        width: 24px;
+        flex: 0 0 24px;
+      }
+      .room-tools {
+        gap: 12px;
+      }
+      .static-summary {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 17px 0;
+        font-size: 14px;
+        font-weight: 650;
+      }
+      .static-summary span {
+        width: 8px;
+        height: 8px;
+        border-right: 1.8px solid #999;
+        border-bottom: 1.8px solid #999;
+        transform: rotate(45deg);
+        margin: 0 3px 4px 0;
+      }
+      .room-search {
+        min-height: 0;
+        padding: calc(8px + env(safe-area-inset-top, 0px)) 16px 8px;
+        gap: 12px;
+      }
+      .search-field {
+        height: 36px;
+        padding: 0 11px;
+        gap: 9px;
+      }
+      .room-search .search-field input {
+        font-size: 16px;
+        padding: 6px 0;
+        line-height: 24px;
+      }
+      .search-field .ui-icon {
+        width: 20px;
+        height: 20px;
+        min-width: 20px;
+        max-width: 20px;
+        flex-basis: 20px;
+      }
+      .room-search #search-close {
+        font-size: 15px;
+        padding: 6px 0;
+      }
+      .friend-switch > button {
+        border-radius: 24px;
+        background: #f3f3f3;
+        color: #666;
+        padding: 10px 17px;
+        font-size: 14px;
+        font-weight: 600;
+      }
+      .friend-switch > button.selected {
+        background: #191919;
+        color: #fff;
+      }
+      .news-head {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 12px 0;
+      }
+      .news-head .profile-img-default {
+        width: 42px;
+        height: 42px;
+      }
+      .news-copy {
+        flex: 1;
+        min-width: 0;
+      }
+      .news-copy strong {
+        font-size: 15px;
+        font-weight: 600;
+      }
+      .news-date {
+        color: #888;
+        font-size: 12px;
+        margin-top: 5px;
+      }
+      .news-more {
+        color: #888;
+        flex: none;
+      }
+      .news-photo {
+        display: block;
+        width: 100%;
+        height: auto;
+        aspect-ratio: 1;
+        object-fit: cover;
+        border-radius: 14px;
+        background: #f3f3f3;
+      }
+      .news-reactions {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        padding: 13px 1px 19px;
+      }
+      .news-like {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        font-size: 15px;
+      }
+      .news-post {
+        margin-bottom: 8px;
+      }
+    </style>
+    <style>
+      /* 아이콘을 용도별 동일한 크기로 맞춥니다. */
+      .kakao-app-wrapper .header-title {
+        font-size: 18px;
+        font-weight: 600;
+        letter-spacing: -0.4px;
+      }
+      .header-title .profile-img-default {
+        width: 31px;
+        height: 31px;
+      }
+      .kakao-app-wrapper .header-icons .ui-icon {
+        width: 21px;
+        height: 21px;
+        min-width: 21px;
+        max-width: 21px;
+        flex-basis: 21px;
+        stroke-width: 1.6;
+      }
+      .kakao-app-wrapper .header-icons button {
+        width: 24px;
+        height: 28px;
+        flex-basis: 24px;
+      }
+      .room-header {
+        display: grid;
+        grid-template-columns: 1fr auto 1fr;
+        column-gap: 8px;
+        padding-left: 12px;
+        padding-right: 12px;
+      }
+      .room-title {
+        grid-column: 2;
+        grid-row: 1;
+        font-size: 16px;
+        font-weight: 600;
+        max-width: min(38vw, 240px);
+        text-align: center;
+        justify-self: center;
+      }
+      .room-back {
+        grid-column: 1;
+        grid-row: 1;
+        justify-self: start;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 68px;
+        min-width: 68px;
+        height: 36px;
+        padding: 0 10px;
+        gap: 5px;
+      }
+      .room-back svg {
+        width: 18px;
+        height: 18px;
+        flex: none;
+      }
+      .room-back span {
+        font-size: 15px;
+        line-height: 1;
+      }
+      .room-tools {
+        grid-column: 3;
+        grid-row: 1;
+        justify-self: end;
+        gap: 9px;
+        padding: 0 11px;
+        height: 36px;
+      }
+      .kakao-app-wrapper .room-tools button {
+        width: 18px;
+        height: 28px;
+        flex-basis: 18px;
+      }
+      .kakao-app-wrapper .room-tools .ui-icon {
+        width: 18px;
+        height: 18px;
+        min-width: 18px;
+        max-width: 18px;
+        flex-basis: 18px;
+        stroke-width: 1.7;
+      }
+      .dw-profile {
+        background: #7a8289 none center/cover no-repeat;
+      }
+      .dw-profile:before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(transparent 30%, #0005);
+        pointer-events: none;
+      }
+      .dw-profile-header,
+      .dw-profile-main {
+        position: relative;
+      }
+      .dw-profile-gallery {
+        background: transparent;
+      }
+      .dw-menu {
+        gap: 14px;
+        padding: 0 14px;
+      }
+      .kakao-app-wrapper .dw-menu svg,
+      .kakao-app-wrapper .dw-menu .ui-icon {
+        width: 18px;
+        height: 18px;
+        min-width: 18px;
+        max-width: 18px;
+        flex: 0 0 18px;
+        stroke-width: 1.6;
+      }
+      .dw-menu button {
+        width: 18px;
+        height: 22px;
+      }
+      .dw-profile-header .dw-close svg {
+        width: 18px;
+        height: 18px;
+      }
+      .dw-profile-gallery-item:last-child {
+        background: transparent;
+      }
+      .bubble.search-match,
+      .bubble.search-current {
+        outline: none;
+      }
+      .search-word {
+        color: inherit;
+        background: #c3dbee;
+        padding: 0;
+        border: 0;
+        border-radius: 0;
+        outline: none;
+      }
+      .search-word.search-current {
+        background: #9ec8ed;
+        outline: none;
+      }
+      .news-like.liked {
+        color: #f04b60;
+      }
+      .kakao-app-wrapper .news-like.liked .ui-icon {
+        fill: #f04b60;
+        stroke: #f04b60;
+      }
+      .news-comment {
+        display: flex;
+        align-items: center;
+      }
+      .news-comments {
+        padding: 0 0 16px;
+      }
+      .comment-form {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+      }
+      .comment-input {
+        flex: 1;
+        min-width: 0;
+        border: 1px solid #e8e8e8;
+        border-radius: 18px;
+        background: #f7f7f7;
+        font: inherit;
+        font-size: 14px;
+        padding: 9px 12px;
+        outline: none;
+      }
+      .comment-submit {
+        font-size: 13px;
+        padding: 8px 11px;
+        border-radius: 16px;
+        background: #fee500;
+      }
+      .comment-submit:disabled {
+        background: #f1f1f1;
+        color: #aaa;
+      }
+      .post-comment {
+        display: flex;
+        gap: 9px;
+        font-size: 13px;
+        line-height: 1.6;
+        margin: 0 0 10px;
+        overflow-wrap: anywhere;
+      }
+      .post-comment strong {
+        flex: none;
+      }
+      .typing-bubble {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        height: 36px;
+        width: 57px;
+        min-width: 57px;
+        padding: 10px 13px;
+      }
+      .typing-dot {
+        display: block;
+        width: 5px;
+        height: 5px;
+        border-radius: 50%;
+        background: #999;
+        animation: typing-pulse 1.1s infinite ease-in-out;
+      }
+      .typing-dot:nth-child(2) {
+        animation-delay: 0.15s;
+      }
+      .typing-dot:nth-child(3) {
+        animation-delay: 0.3s;
+      }
+      @keyframes typing-pulse {
+        0%,
+        60%,
+        100% {
+          transform: translateY(0);
+          opacity: 0.4;
+        }
+        30% {
+          transform: translateY(-3px);
+          opacity: 1;
+        }
+      }
+      @media (max-width: 360px) {
+        .room-header {
+          column-gap: 5px;
+          padding-left: 10px;
+          padding-right: 10px;
+        }
+        .room-tools {
+          gap: 7px;
+          padding: 0 9px;
+        }
+        .room-back {
+          width: 62px;
+          min-width: 62px;
+        }
+        .room-title {
+          font-size: 15px;
+          max-width: 34vw;
+        }
+      }
+    </style>
+    <style>
+      /* 하단바 26px와 동일한 상단 아이콘 기준 */
+      .kakao-app-wrapper .header-title {
+        font-size: 26px;
+        font-weight: 600;
+      }
+      .kakao-app-wrapper .header-icons .ui-icon,
+      .kakao-app-wrapper .room-tools .ui-icon,
+      .kakao-app-wrapper .dw-menu svg,
+      .kakao-app-wrapper .dw-menu .ui-icon {
+        width: 26px;
+        height: 26px;
+        min-width: 26px;
+        max-width: 26px;
+        flex-basis: 26px;
+        stroke-width: 1.5;
+      }
+      .kakao-app-wrapper .header-icons button,
+      .kakao-app-wrapper .room-tools button,
+      .dw-menu button {
+        width: 26px;
+        flex-basis: 26px;
+        height: 30px;
+      }
+      .room-title {
+        font-size: 26px;
+        max-width: 40vw;
+      }
+      .room-header {
+        grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+        gap: 6px;
+      }
+      .room-tools {
+        gap: 7px;
+        padding: 0 9px;
+        height: 40px;
+      }
+      .room-back {
+        height: 40px;
+        width: 72px;
+        min-width: 72px;
+      }
+      .room-back svg {
+        width: 26px;
+        height: 26px;
+      }
+      .room-back span {
+        font-size: 18px;
+      }
+      .dw-close svg {
+        width: 26px !important;
+        height: 26px !important;
+      }
+      .dw-profile {
+        background: #aaa;
+      }
+      .dw-profile:before {
+        display: none;
+      }
+      .dw-profile .dw-profile-main {
+        flex: 1;
+        min-height: 0;
+        overflow-y: auto;
+      }
+      .dw-profile-scroll-content {
+        display: block;
+        min-height: 100%;
+        padding: 0 0 calc(100px + env(safe-area-inset-bottom, 0px));
+        background: #aaa;
+      }
+      .profile-hero {
+        min-height: calc(100dvh - 180px);
+        display: flex;
+        flex-direction: column;
+        background:
+          linear-gradient(to bottom, transparent 42%, #aaaaaa66 68%, #aaa 100%),
+          none center/cover no-repeat;
+      }
+      .profile-hero .dw-profile-header {
+        width: 100%;
+      }
+      .profile-hero-details {
+        margin-top: auto;
+        padding: 100px 20px 34px;
+      }
+      .dw-profile-gallery {
+        margin: 0;
+        gap: 2px;
+        background: #aaa;
+      }
+      .dw-profile-gallery-item {
+        background: #aaa;
+      }
+      .dw-profile-gallery-item:last-child {
+        background: #aaa;
+      }
+      .settings-header {
+        position: relative !important;
+        justify-content: center;
+        padding-bottom: 16px;
+      }
+      .settings-header .header-title {
+        font-size: 20px;
+      }
+      .settings-header .header-icons {
+        position: absolute;
+        right: 16px;
+      }
+      .settings-profile {
+        display: flex;
+        align-items: center;
+        gap: 13px;
+        padding: 18px 0 26px;
+      }
+      .settings-profile .profile-img-default {
+        width: 58px;
+        height: 58px;
+      }
+      .settings-self {
+        flex: 1;
+        min-width: 0;
+      }
+      .settings-self strong {
+        display: block;
+        font-size: 18px;
+      }
+      .settings-number {
+        display: block;
+        font-size: 13px;
+        color: #777;
+        margin-top: 8px;
+        white-space: nowrap;
+        pointer-events: none;
+        -webkit-user-select: none;
+        user-select: none;
+      }
+      .settings-number a,
+      a[x-apple-data-detectors] {
+        color: inherit !important;
+        text-decoration: none !important;
+        pointer-events: none !important;
+      }
+      .settings-manage {
+        border: 1px solid #ddd;
+        border-radius: 18px;
+        padding: 7px 12px;
+        font-size: 13px;
+      }
+      .settings-group {
+        border-top: 1px solid #eee;
+        padding: 12px 0;
+      }
+      .settings-row {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        min-height: 57px;
+        border-bottom: 1px solid #f7f7f7;
+      }
+      .settings-row:last-child {
+        border-bottom: 0;
+      }
+      .settings-icon {
+        display: grid;
+        place-items: center;
+        flex: 0 0 26px;
+      }
+      .settings-icon svg {
+        width: 24px;
+        height: 24px;
+      }
+      .settings-label {
+        font-size: 16px;
+        white-space: nowrap;
+      }
+      .settings-value {
+        margin-left: auto;
+        color: #777;
+        font-size: 13px;
+        text-align: right;
+        overflow-wrap: anywhere;
+      }
+      .group-avatar {
+        display: grid !important;
+        grid-template-columns: repeat(2, 1fr);
+        grid-template-rows: repeat(2, 1fr);
+        gap: 2px;
+        background: transparent !important;
+        border: 0;
+        border-radius: 0;
+        padding: 1px;
+      }
+      .group-person {
+        display: grid;
+        place-items: center;
+        min-width: 0;
+        min-height: 0;
+        border-radius: 38%;
+        overflow: hidden;
+      }
+      .group-person svg {
+        width: 72%;
+        height: 72%;
+        fill: #ffffffb5;
+      }
+      .chat-name {
+        overflow-wrap: anywhere;
+      }
+      .chat-muted {
+        display: inline-block;
+        vertical-align: middle;
+        margin-left: 5px;
+        color: #aaa;
+      }
+      .kakao-app-wrapper .chat-muted .ui-icon {
+        width: 13px;
+        height: 13px;
+        min-width: 13px;
+        max-width: 13px;
+        stroke-width: 1.6;
+      }
+      @media (max-width: 375px) {
+        .header-icons {
+          gap: 12px;
+        }
+        .room-title {
+          font-size: 22px;
+        }
+        .room-tools {
+          gap: 4px;
+          padding: 0 6px;
+        }
+        .room-back {
+          width: 62px;
+          min-width: 62px;
+          padding: 0 5px;
+          gap: 2px;
+        }
+        .settings-row {
+          gap: 12px;
+        }
+        .settings-value {
+          font-size: 12px;
+        }
+      }
+    </style>
+    <style>
+      /* 최종 크기 기준: 텍스트와 아이콘, 흰색 알약 높이를 각각 분리 */
+      .kakao-app-wrapper {
+        --bar-pill-height: 44px;
+        --toolbar-icon-size: 22px;
+      }
+      .kakao-app-wrapper .header-title {
+        font-size: 18px;
+        font-weight: 600;
+      }
+      .kakao-app-wrapper .settings-header .header-title {
+        font-size: 18px;
+      }
+      .header-title .profile-img-default {
+        width: 31px;
+        height: 31px;
+      }
+      .room-title {
+        font-size: 16px !important;
+        font-weight: 600;
+        max-width: 40vw;
+      }
+      .room-header {
+        padding-top: calc(10px + env(safe-area-inset-top, 0px));
+        padding-bottom: 10px;
+        column-gap: 8px;
+      }
+      .room-pill,
+      .input-pill {
+        height: var(--bar-pill-height);
+        min-height: var(--bar-pill-height);
+        border-radius: 24px;
+      }
+      .input-pill {
+        box-sizing: border-box;
+      }
+      .room-back {
+        height: var(--bar-pill-height);
+        width: 68px;
+        min-width: 68px;
+        gap: 5px;
+        padding: 0 9px;
+      }
+      .room-back span {
+        font-size: 15px;
+      }
+      .room-back svg {
+        width: 22px;
+        height: 22px;
+      }
+      .room-tools {
+        height: var(--bar-pill-height);
+        gap: 10px;
+        padding: 0 12px;
+      }
+      .kakao-app-wrapper .room-tools button {
+        width: 22px;
+        height: 30px;
+        flex: 0 0 22px;
+      }
+      .kakao-app-wrapper .header-icons .ui-icon,
+      .kakao-app-wrapper .room-tools .ui-icon,
+      .kakao-app-wrapper .dw-menu .ui-icon,
+      .kakao-app-wrapper .dw-menu > svg,
+      .input-pill > svg,
+      .input-pill button > svg {
+        width: var(--toolbar-icon-size);
+        height: var(--toolbar-icon-size);
+        min-width: var(--toolbar-icon-size);
+        max-width: var(--toolbar-icon-size);
+        flex: 0 0 var(--toolbar-icon-size);
+        stroke-width: 1.5;
+      }
+      .kakao-app-wrapper .header-icons button,
+      .dw-menu button {
+        width: 22px;
+        height: 30px;
+        flex: 0 0 22px;
+      }
+      .dw-menu {
+        height: var(--bar-pill-height);
+        border-radius: 24px;
+        gap: 14px;
+      }
+      .dw-close {
+        height: var(--bar-pill-height);
+        width: var(--bar-pill-height);
+      }
+      .dw-close svg {
+        width: 22px !important;
+        height: 22px !important;
+      }
+      .dw-profile-block {
+        display: flex;
+        width: max-content;
+        max-width: 100%;
+        align-items: flex-start;
+        text-align: left;
+        margin-right: auto;
+        margin-left: 0;
+      }
+      .dw-profile-block .profile-img-default {
+        margin-left: 0;
+        margin-right: 0;
+      }
+      .dw-profile-block h2 {
+        font-size: 24px;
+      }
+      .kakao-app-wrapper .group-avatar {
+        display: grid !important;
+        width: 54px !important;
+        height: 54px !important;
+        min-width: 54px;
+        max-width: 54px;
+        flex: 0 0 54px;
+        grid-template-columns: 25px 25px;
+        grid-template-rows: 25px 25px;
+        gap: 2px;
+        padding: 1px;
+        align-items: stretch;
+        justify-items: stretch;
+        overflow: hidden;
+        aspect-ratio: 1;
+      }
+      .kakao-app-wrapper .group-avatar .group-person {
+        width: 25px;
+        height: 25px;
+        min-width: 25px;
+        min-height: 25px;
+        aspect-ratio: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 38%;
+      }
+      .kakao-app-wrapper .group-avatar .group-person svg {
+        display: block;
+        width: 18px;
+        height: 18px;
+        min-width: 18px;
+        max-width: 18px;
+        flex: 0 0 18px;
+        aspect-ratio: 1;
+        fill: #ffffffb5;
+        stroke: none;
+      }
+      .kakao-app-wrapper .room-message .group-avatar {
+        width: 36px !important;
+        height: 36px !important;
+        min-width: 36px;
+        max-width: 36px;
+        flex-basis: 36px;
+        grid-template-columns: 16px 16px;
+        grid-template-rows: 16px 16px;
+      }
+      .kakao-app-wrapper .room-message .group-person {
+        width: 16px;
+        height: 16px;
+        min-width: 16px;
+        min-height: 16px;
+      }
+      .kakao-app-wrapper .room-message .group-person svg {
+        width: 12px;
+        height: 12px;
+        min-width: 12px;
+        max-width: 12px;
+        flex-basis: 12px;
+      }
+      .settings-icon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 26px;
+        height: 26px;
+        min-width: 26px;
+        flex: 0 0 26px;
+      }
+      .settings-icon svg {
+        display: block;
+        width: 24px;
+        height: 24px;
+        min-width: 24px;
+        max-width: 24px;
+        flex: 0 0 24px;
+        aspect-ratio: 1;
+        overflow: visible;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.5;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .pin,
+      .chat-muted {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        vertical-align: -2px;
+        width: 14px;
+        height: 14px;
+        margin-left: 5px;
+        color: #999;
+      }
+      .pin svg,
+      .kakao-app-wrapper .chat-muted .ui-icon {
+        width: 14px;
+        height: 14px;
+        min-width: 14px;
+        max-width: 14px;
+        flex: 0 0 14px;
+        aspect-ratio: 1;
+      }
+      .pin svg {
+        fill: currentColor;
+        stroke: none;
+      }
+      @media (max-width: 360px) {
+        .room-tools {
+          gap: 8px;
+          padding: 0 9px;
+        }
+        .room-back {
+          width: 62px;
+          min-width: 62px;
+        }
+        .room-title {
+          font-size: 16px !important;
+        }
+        .header-icons {
+          gap: 14px;
+        }
+      }
+    </style>
+    <style>
+      /* 화살표와 숫자의 실제 도형 영역을 한 묶음으로 중앙 정렬 */
+      .kakao-app-wrapper #room-back {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0;
+        padding: 0 12px;
+        width: max-content;
+        min-width: 68px;
+      }
+      .kakao-app-wrapper #room-back .back-content {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 9px;
+        width: max-content;
+        height: 22px;
+        line-height: 22px;
+      }
+      .kakao-app-wrapper #room-back .back-content svg {
+        display: block;
+        width: 10px;
+        height: 18px;
+        min-width: 10px;
+        max-width: 10px;
+        flex: 0 0 10px;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.6;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .kakao-app-wrapper #room-back .back-count {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 10px;
+        height: 22px;
+        font-size: 15px;
+        line-height: 22px;
+        font-weight: 500;
+        font-variant-numeric: tabular-nums;
+      }
+      .kakao-app-wrapper .room-title {
+        font-size: 18px !important;
+      }
+      .chat-row:disabled {
+        opacity: 1;
+        cursor: default;
+      }
+    </style>
+    <style>
+      /* 선물 추억: 상단 고정, 선물 카드 끝까지 내부 스크롤 */
+      .gift-memories {
+        background: #e8ebf0;
+        color: #111;
+      }
+      .gift-memories .dw-gift-header {
+        height: calc(56px + env(safe-area-inset-top, 0px));
+        padding: env(safe-area-inset-top, 0px) 18px 0;
+        border: 0;
+        background: #fff;
+        flex: none;
+      }
+      .gift-memories .dw-header-icons {
+        gap: 22px;
+      }
+      .gift-memories .dw-gift-header button {
+        display: grid;
+        place-items: center;
+        width: 28px;
+        height: 36px;
+      }
+      .gift-memories .dw-gift-header svg {
+        display: block;
+        width: 24px;
+        height: 24px;
+        fill: none;
+        stroke: #111;
+        stroke-width: 1.6;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        flex: none;
+      }
+      .gift-memories .dw-gift-scroll {
+        padding: 0;
+        min-height: 0;
+        overscroll-behavior: contain;
+      }
+      .gift-memory-intro {
+        background: #fff;
+        text-align: center;
+        padding: 8px 16px 16px;
+      }
+      .gift-memory-avatars {
+        display: flex;
+        justify-content: center;
+        margin: 0 auto 10px;
+      }
+      .gift-memory-avatars .profile-img-default {
+        width: 66px;
+        height: 66px;
+        border: 2px solid white;
+        background: #a2d9d6;
+        position: relative;
+      }
+      .gift-memory-avatars .profile-img-default:first-child {
+        z-index: 1;
+        margin-right: -8px;
+      }
+      .gift-memory-intro h2 {
+        font-size: 21px;
+        line-height: 1.4;
+        font-weight: 400;
+        margin: 0 0 20px;
+        letter-spacing: -0.5px;
+      }
+      .gift-memory-intro h2 strong {
+        font-weight: 650;
+      }
+      .gift-memory-filters {
+        display: flex;
+        justify-content: center;
+        gap: 7px;
+      }
+      .gift-memory-filters span {
+        font-size: 14px;
+        border: 1px solid #e7e7eb;
+        border-radius: 24px;
+        padding: 9px 16px;
+        white-space: nowrap;
+        line-height: 1.2;
+      }
+      .gift-memory-filters .selected {
+        background: #3b3d3e;
+        border-color: #3b3d3e;
+        color: white;
+        font-weight: 600;
+      }
+      .gift-memory-timeline {
+        padding: 36px 10px calc(18px + env(safe-area-inset-bottom, 0px));
+        background: #e8ebf0;
+      }
+      .gift-memory-date {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        color: #929292;
+        font-size: 12px;
+        margin: 0 0 34px;
+        text-align: center;
+        white-space: nowrap;
+      }
+      .gift-memory-date:before,
+      .gift-memory-date:after {
+        content: "";
+        height: 1px;
+        background: #cfd3d9;
+        flex: 1;
+      }
+      .gift-memory-entry {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+      }
+      .gift-memory-entry > .gift-sender-avatar {
+        width: 46px;
+        height: 46px;
+        flex: 0 0 46px;
+      }
+      .gift-entry-body {
+        flex: 1;
+        min-width: 0;
+        padding-top: 4px;
+      }
+      .gift-sender-name {
+        display: block;
+        font-size: 14px;
+        font-weight: 650;
+        line-height: 1.3;
+      }
+      .gift-entry-body > time {
+        display: block;
+        font-size: 12px;
+        color: #929292;
+        margin-top: 3px;
+      }
+      .gift-announcement {
+        position: relative;
+        background: #fff;
+        border-radius: 15px;
+        padding: 10px 12px;
+        font-size: 13px;
+        line-height: 1.45;
+        margin: 7px 0 9px;
+        width: fit-content;
+        max-width: 100%;
+        overflow-wrap: anywhere;
+      }
+      .gift-announcement:before {
+        content: "";
+        position: absolute;
+        left: -4px;
+        top: 0;
+        width: 10px;
+        height: 9px;
+        background: white;
+        clip-path: polygon(0 0, 100% 20%, 100% 100%);
+      }
+      .gift-announcement span {
+        white-space: nowrap;
+      }
+      .gift-memory-card {
+        width: 100%;
+        max-width: 340px;
+        overflow: hidden;
+        border-radius: 12px;
+        background: #fff;
+        box-shadow: 0 8px 12px -12px #0006;
+      }
+      .gift-black-art {
+        background: #555;
+        aspect-ratio: 1.5;
+        width: 100%;
+      }
+      .gift-card-message {
+        font-size: 14px;
+        line-height: 1.55;
+        padding: 0;
+        margin: 16px 15px 22px;
+        overflow-wrap: anywhere;
+      }
+      .gift-product {
+        display: flex;
+        gap: 8px;
+        padding: 0 12px 12px;
+        align-items: center;
+      }
+      .gift-product-placeholder {
+        width: 42px;
+        height: 42px;
+        flex: 0 0 42px;
+        border-radius: 2px;
+        background: #555;
+      }
+      .gift-product-info {
+        flex: 1;
+        min-width: 0;
+      }
+      .gift-product-brand {
+        display: block;
+        color: #888;
+        font-size: 12px;
+        margin-bottom: 5px;
+      }
+      .gift-product-name {
+        font-size: 13px;
+        line-height: 1.4;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      @media (max-width: 350px) {
+        .gift-memory-intro h2 {
+          font-size: 20px;
+        }
+        .gift-memory-filters span {
+          padding: 9px 12px;
+        }
+        .gift-memory-entry {
+          gap: 8px;
+        }
+        .gift-memory-entry > .gift-sender-avatar {
+          width: 40px;
+          height: 40px;
+          flex-basis: 40px;
+        }
+        .gift-announcement {
+          font-size: 12px;
+          padding: 9px 10px;
+        }
+      }
+    </style>
+    <style>
+      /* 선물 화면의 일반 SVG 선 스타일이 기본 프사에 적용되지 않도록 분리 */
+      #gift-self-avatar {
+        background: #a2d9d6;
+      }
+      #gift-self-avatar svg {
+        display: block;
+        width: 66%;
+        height: 66%;
+        fill: #ffffffb5;
+        stroke: none;
+        stroke-width: 0;
+      }
+    </style>
+    <style>
+      .kakao-app-wrapper .header-title.chat-category-title {
+        font-size: 24px;
+        font-weight: 700;
+        letter-spacing: -0.5px;
+      }
+    </style>
+    <style>
+      #chat-notice {
+        position: fixed;
+        top: calc(12px + env(safe-area-inset-top, 0px));
+        left: 12px;
+        right: 12px;
+        max-width: 480px;
+        margin: auto;
+        z-index: 11000;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        border-radius: 16px;
+        background: #fff;
+        color: #111;
+        padding: 13px 14px;
+        box-shadow: 0 5px 24px #0003;
+        font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+      }
+      #notice-open {
+        flex: 1;
+        min-width: 0;
+        text-align: left;
+      }
+      #notice-open strong {
+        display: block;
+        font-size: 14px;
+        margin-bottom: 5px;
+      }
+      #notice-text {
+        display: block;
+        font-size: 14px;
+        line-height: 1.4;
+      }
+      #notice-close {
+        width: 24px;
+        height: 30px;
+        align-self: flex-start;
+        font-size: 23px;
+        color: #777;
+      }
+      #vt-screen .vt-dialogue {
+        width: 100%;
+        max-width: 460px;
+        margin: 12px auto;
+        flex: 1;
+        min-height: 90px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: auto;
+      }
+      #vt-screen .vt-dialogue .room-message {
+        width: 100%;
+        margin: 0;
+      }
+      #vt-screen .vt-dialogue .chat-copy {
+        max-width: 90%;
+        flex: initial;
+      }
+      #vt-screen .vt-dialogue .room-sender {
+        color: #ccc;
+      }
+      #vt-screen .vt-dialogue .bubble {
+        color: #111;
+        max-width: 100%;
+      }
+      #vt-screen .vt-dialogue .me .room-sender {
+        text-align: right;
+      }
+      #vt-screen .vt-dialogue .me .bubble {
+        background: #fee500;
+      }
+      #vt-screen:has(.vt-dialogue:not([hidden])) .vt-header {
+        margin-bottom: 16px;
+      }
+      #vt-screen:has(.vt-dialogue:not([hidden])) .vt-profile-img {
+        width: 76px;
+        height: 76px;
+        margin-bottom: 12px;
+      }
+      #vt-screen:has(.vt-dialogue:not([hidden])) .vt-utilities {
+        margin-bottom: 20px;
+      }
+    </style>
+    <style>
+      #chat-notice {
+        padding: 0;
+        background: rgba(250, 250, 250, 0.97);
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+        touch-action: pan-x;
+        border: 1px solid #ffffff66;
+        overflow: hidden;
+      }
+      #notice-open {
+        display: flex;
+        align-items: center;
+        gap: 11px;
+        width: 100%;
+        padding: 13px 14px;
+        text-align: left;
+      }
+      #notice-avatar {
+        width: 42px;
+        height: 42px;
+        flex: 0 0 42px;
+        border: 0;
+        background: #a2d9d6;
+      }
+      #notice-avatar svg {
+        fill: #ffffffb5;
+        stroke: none;
+        width: 66%;
+        height: 66%;
+      }
+      .notice-copy {
+        display: block;
+        flex: 1;
+        min-width: 0;
+      }
+      #notice-open strong {
+        font-size: 14px;
+        margin: 0 0 4px;
+      }
+      #notice-text {
+        font-size: 14px;
+        line-height: 1.4;
+      }
+      #notice-open .notice-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        margin-bottom: 4px;
+      }
+      #notice-open .notice-head strong {
+        margin: 0;
+      }
+      #notice-open .notice-now {
+        font-size: 11px;
+        color: #777;
+        font-weight: 400;
+        flex: none;
+      }
+      /* 알림 프로필 사진 오른쪽 아래 카카오톡 앱 배지 */
+      #notice-open .notice-avatar-wrap {
+        position: relative;
+        display: block;
+        width: 42px;
+        height: 42px;
+        flex: 0 0 42px;
+      }
+      #notice-open .notice-app-badge {
+        position: absolute;
+        right: -5px;
+        bottom: -4px;
+        width: 17px;
+        height: 17px;
+        border: 0;
+        border-radius: 50%;
+        background: #fae100;
+        overflow: hidden;
+        display: grid;
+        place-items: center;
+        z-index: 1;
+      }
+      #notice-open .notice-app-badge img {
+        display: block;
+        width: 82%;
+        height: 82%;
+        object-fit: contain;
+      }
+      #vt-screen .vt-dialogue {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        gap: 10px;
+        padding: 10px 16px;
+        overflow: auto;
+      }
+      #vt-screen .vt-line-speaker {
+        font-size: 13px;
+        font-weight: 400;
+        color: #aaa;
+      }
+      #vt-screen .vt-line-text {
+        font-size: 18px;
+        font-weight: 400;
+        line-height: 1.55;
+        color: #fff;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+        max-width: 380px;
+      }
+      /* 말풍선과 꼬리가 만나는 코너를 평평하게 연결해 끊긴 테두리를 없앱니다. */
+      .room-message:not(.me):not(.group-prev) .bubble {
+        border-top-left-radius: 0;
+      }
+      .room-message.me:not(.group-prev) .bubble {
+        border-top-right-radius: 0;
+      }
+      .room-message:not(.group-prev) .bubble::before {
+        top: 0;
+        left: -6px;
+        width: 10px;
+        height: 12px;
+        clip-path: path("M0 0 H10 V12 C5 10 4 4 0 0 Z");
+        background: #fff;
+        transform: none;
+      }
+      .room-message.me:not(.group-prev) .bubble::before {
+        left: auto;
+        right: -6px;
+        background: #fee500;
+        transform: scaleX(-1);
+      }
+      .room-message:has(.bubble-photo) .bubble {
+        border-radius: 12px;
+      }
+      .fixed-comment {
+        margin-bottom: 12px;
+      }
+    </style>
+    <style>
+      /* 둥근 말풍선을 유지하며 짧은 곡선 꼬리를 본문 안쪽으로 겹쳐 연결 */
+      .room-message:not(.me):not(.group-prev) .bubble {
+        border-top-left-radius: 17px;
+      }
+      .room-message.me:not(.group-prev) .bubble {
+        border-top-right-radius: 17px;
+      }
+      .room-message:not(.group-prev) .bubble::before {
+        top: 1px;
+        left: -4px;
+        width: 16px;
+        height: 17px;
+        clip-path: path("M0 0 C6 0 12 4 16 9 L16 17 H6 C6 9 4 3 0 0 Z");
+        background: #fff;
+        transform: none;
+      }
+      .room-message.me:not(.group-prev) .bubble::before {
+        left: auto;
+        right: -4px;
+        background: #fee500;
+        transform: scaleX(-1);
+      }
+      .room-message:has(.bubble-photo) .bubble {
+        border-radius: 12px;
+      }
+    </style>
+    <style>
+      /* 윤도운 본인 프로필 */
+      .self-profile {
+        position: absolute;
+        inset: 0;
+        z-index: 25;
+        background: #788590;
+        color: #fff;
+        display: block;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+      }
+      .self-profile::-webkit-scrollbar {
+        display: none;
+        width: 0;
+        height: 0;
+      }
+      .self-profile-hero {
+        position: relative;
+        min-height: calc(100dvh - 180px);
+        display: flex;
+        flex-direction: column;
+      }
+      .self-profile-empty {
+        min-height: calc(
+          (100vw - 4px) * 5 / 12 + 100px + env(safe-area-inset-bottom, 0px)
+        );
+        padding: 24px 20px calc(28px + env(safe-area-inset-bottom, 0px));
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 20px;
+        text-align: center;
+      }
+      .self-profile .self-empty-art {
+        width: 52px;
+        height: 52px;
+        fill: none;
+        stroke: none;
+        overflow: visible;
+      }
+      .self-profile-empty p {
+        margin: 0;
+        font-size: 16px;
+        line-height: 1.5;
+        font-weight: 400;
+      }
+      .self-profile-empty button {
+        padding: 10px 18px;
+        border-radius: 9px;
+        color: #fff;
+        background: #ffffff14;
+        font-size: 16px;
+        opacity: 1;
+      }
+      .self-profile-header {
+        display: flex;
+        align-items: center;
+        gap: 11px;
+        padding: calc(11px + env(safe-area-inset-top, 0px)) 16px 10px;
+        border-bottom: 1px solid #00000008;
+        flex: none;
+      }
+      .self-profile-header button {
+        height: 44px;
+        border-radius: 24px;
+        background: #f6fafc;
+        color: #2c3033;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        opacity: 1;
+        font-size: 16px;
+        font-weight: 500;
+      }
+      .self-profile-header .self-round {
+        width: 44px;
+        flex: 0 0 44px;
+      }
+      .self-edit {
+        margin-left: auto;
+        padding: 0 18px;
+      }
+      .self-profile svg {
+        width: 24px;
+        height: 24px;
+        flex: none;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.6;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .self-profile-details {
+        margin-top: auto;
+        padding: 70px 16px calc(20px + env(safe-area-inset-bottom, 0px));
+      }
+      .self-profile-row {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 16px;
+      }
+      .self-profile #self-profile-avatar {
+        width: 64px;
+        height: 64px;
+        min-width: 64px;
+        border-radius: 25px;
+        background: #a2d9d6;
+      }
+      .self-profile #self-profile-avatar svg {
+        width: 38px;
+        height: 38px;
+        fill: #ffffffb5;
+        stroke: none;
+      }
+      .self-music {
+        position: absolute;
+        right: 20px;
+        top: calc(33.5dvh - 20px);
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        padding: 9px 12px;
+        max-width: calc(100% - 80px);
+        border: 1px solid #ffffff20;
+        border-radius: 24px;
+        background: #ffffff0c;
+        color: white;
+        text-decoration: none;
+        font-size: 13px;
+        line-height: 1.4;
+      }
+      .self-music-copy {
+        min-width: 0;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .self-music-artist {
+        color: #ffffffa6;
+        margin-left: 5px;
+      }
+      .self-music svg {
+        width: 14px;
+        height: 14px;
+        fill: currentColor;
+        stroke: none;
+      }
+      .self-profile h2 {
+        font-size: 26px;
+        line-height: 1.3;
+        margin: 12px 0 26px;
+        font-weight: 700;
+      }
+      .self-profile-actions {
+        display: flex;
+        align-items: center;
+        border: 1px solid #ffffff70;
+        border-radius: 9px;
+        min-height: 48px;
+        background: #ffffff08;
+      }
+      .self-profile-actions button {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 7px;
+        flex: 1;
+        min-width: 0;
+        color: white;
+        font-size: 15px;
+        opacity: 1;
+        padding: 10px 6px;
+      }
+      .self-profile-actions button + button {
+        border-left: 1px solid #ffffff70;
+      }
+      .self-profile-actions svg {
+        width: 22px;
+        height: 22px;
+      }
+      .self-profile-trigger {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        font: inherit;
+        color: inherit;
+        text-align: left;
+      }
+    </style>
+    <link rel="stylesheet" href="css/system-controls.css" />
+    <style>
+      img:not([src]),
+      img[src=""] {
+        visibility: hidden;
+      }
+      .profile-img-default > svg {
+        fill: #ffffffb5 !important;
+        stroke: none !important;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="kakao-app-wrapper">
+      <main class="main-content">
+        <header class="app-header">
+          <h1 class="header-title" id="page-title">친구</h1>
+          <div class="header-icons" id="header-icons" aria-hidden="true"></div>
+        </header>
+        <section id="friends-view">
+          <div
+            class="view-filters friend-switch"
+            role="tablist"
+            aria-label="친구와 소식"
+          >
+            <button
+              type="button"
+              id="friend-mode"
+              class="selected"
+              role="tab"
+              aria-selected="true"
+            >
+              친구</button
+            ><button
+              type="button"
+              id="news-mode"
+              role="tab"
+              aria-selected="false"
+            >
+              소식
+            </button>
+          </div>
+          <div id="friend-panels">
+            <details class="friend-section">
+              <summary>업데이트 프로필 1</summary>
+              <button type="button" id="updated-profile" class="list-profile">
+                <div class="profile-img-default partner-avatar"></div>
+                <span class="list-name">윤도운이</span>
+              </button>
+            </details>
+            <details class="friend-section" open>
+              <summary>생일인 친구 1</summary>
+              <div class="special-row">
+                <button id="birthday-dowoon" class="birthday-person-link">
+                  <div class="profile-img-default partner-avatar"></div>
+                  <div class="birthday-name">
+                    윤도운이<span>어제 선물하려던 친구</span>
+                  </div></button
+                ><button class="gift-button" id="birthday-gift">
+                  선물하기
+                </button>
+              </div>
+            </details>
+
+            <details class="friend-section" open>
+              <summary>즐겨찾는 친구 1</summary>
+              <button id="favorite-dowoon" class="list-profile">
+                <div class="profile-img-default partner-avatar"></div>
+                <span class="list-name">윤도운이</span>
+              </button>
+            </details>
+            <div class="friend-section">
+              <div class="friends-heading">
+                <button id="friends-toggle" aria-expanded="true">
+                  친구 825
+                </button>
+                <div class="sort-labels">
+                  <span>가나다순</span><span>친구추가순</span>
+                </div>
+                <span id="friends-chevron">⌃</span>
+              </div>
+              <div id="all-friends">
+                <div class="list-profile">
+                  <div class="recommend-avatar">🙂</div>
+                  <span class="list-name"
+                    >추천친구 <span class="muted">95</span></span
+                  >
+                </div>
+                <div id="friend-list"></div>
+              </div>
+            </div>
+          </div>
+          <div id="news-feed" hidden></div>
+        </section>
+        <section id="chats-view" hidden>
+          <div class="view-filters">
+            <span class="selected">전체</span
+            ><span>안 읽음 <b id="unread-count"></b></span>
+          </div>
+          <div id="chat-list"></div>
+        </section>
+        <section id="settings-view" hidden></section>
+      </main>
+      <nav id="alphabet-nav" aria-label="친구 초성 탐색"></nav>
+      <nav class="bottom-tab-bar" aria-label="하단 메뉴">
+        <button
+          type="button"
+          class="tab-icon active"
+          id="friends-tab"
+          aria-label="친구"
+          aria-current="page"
+        >
+          <svg viewBox="0 0 24 24">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+            <circle cx="12" cy="7" r="4"></circle>
+          </svg>
+        </button>
+        <button type="button" class="tab-icon" id="chats-tab" aria-label="채팅">
+          <svg viewBox="0 0 24 24">
+            <path
+              d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"
+            ></path>
+          </svg>
+        </button>
+        <div class="tab-icon" aria-label="쇼핑">
+          <svg viewBox="0 0 24 24">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <path d="M16 10a4 4 0 0 1-8 0"></path>
+          </svg>
+        </div>
+        <button
+          type="button"
+          class="tab-icon"
+          id="settings-tab"
+          aria-label="설정"
+        >
+          <svg viewBox="0 0 24 24">
+            <circle cx="5" cy="12" r="1.5"></circle>
+            <circle cx="12" cy="12" r="1.5"></circle>
+            <circle cx="19" cy="12" r="1.5"></circle>
+          </svg>
+        </button>
+      </nav>
+      <section class="room" id="room" hidden aria-label="채팅방">
+        <header class="room-header">
+          <button
+            type="button"
+            class="room-pill room-back"
+            id="room-back"
+            aria-label="전체 목록으로"
+          >
+            <span class="back-content"
+              ><svg viewBox="0 0 10 18" aria-hidden="true">
+                <path d="M8 2 2 9l6 7" /></svg
+            ></span>
+          </button>
+          <h2 class="room-title" id="room-title"></h2>
+          <div class="room-pill room-tools">
+            <button
+              type="button"
+              id="room-search-toggle"
+              aria-label="대화 검색"
+            ></button
+            ><button type="button" id="room-call" aria-label="보이스톡" disabled></button
+            ><button
+              type="button"
+              id="room-menu"
+              aria-label="메뉴"
+              disabled
+            ></button>
+          </div>
+        </header>
+        <div class="room-search" id="room-search" hidden>
+          <div class="search-field">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="10.5" cy="10.5" r="7.5" />
+              <path d="m16 16 5 5" /></svg
+            ><input
+              id="search-input"
+              placeholder="대화내용 검색"
+              aria-label="대화 내용 검색"
+              autocomplete="off"
+            /><button
+              type="button"
+              id="search-clear"
+              hidden
+              aria-label="검색어 지우기"
+            >
+              <svg viewBox="0 0 24 24">
+                <circle
+                  cx="12"
+                  cy="12"
+                  r="10"
+                  fill="currentColor"
+                  stroke="none"
+                />
+                <path
+                  d="m8 8 8 8M16 8l-8 8"
+                  stroke="#aebfd1"
+                  stroke-width="2.5"
+                />
+              </svg>
+            </button>
+          </div>
+          <button type="button" id="search-close">취소</button>
+        </div>
+        <div class="room-content" id="room-content"></div>
+        <div id="search-footer" hidden>
+          <div class="search-footer-pill">
+            <span id="search-count" aria-live="polite">0/0</span
+            ><button type="button" id="search-prev" aria-label="이전 검색 결과">
+              <svg viewBox="0 0 24 24"><path d="m6 15 6-6 6 6" /></svg></button
+            ><button type="button" id="search-next" aria-label="다음 검색 결과">
+              <svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" /></svg>
+            </button>
+          </div>
+        </div>
+        <form class="room-input" id="message-form">
+          <div class="input-pill">
+            <button
+              type="button"
+              id="photo-open"
+              aria-label="최근 사진"
+              aria-expanded="false"
+            >
+              <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" /></svg>
+            </button>
+            <input
+              class="message-input"
+              id="message-input"
+              aria-label="메시지"
+              placeholder="메시지 입력"
+              autocomplete="off"
+            />
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"></circle>
+              <path d="M8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01"></path>
+            </svg>
+            <button type="button" id="tag-button" disabled aria-label="태그">
+              #</button
+            ><button
+              type="submit"
+              class="send-button"
+              id="send-button"
+              disabled
+            >
+              전송
+            </button>
+          </div>
+        </form>
+        <div id="photo-overlay" hidden>
+          <button
+            type="button"
+            class="photo-backdrop"
+            id="photo-dismiss"
+            aria-label="사진 선택 닫기"
+          ></button>
+          <section
+            class="photo-sheet"
+            role="dialog"
+            aria-modal="true"
+            aria-label="최근 사진"
+          >
+            <div class="sheet-handle"></div>
+            <div class="photo-heading">
+              <h3>최근 사진</h3>
+              <button type="button" id="photo-send" disabled>전송</button>
+            </div>
+            <div id="photo-strip"></div>
+          </section>
+        </div>
+      </section>
+      <section
+        id="self-profile"
+        class="self-profile"
+        hidden
+        aria-label="윤도운 프로필"
+      >
+        <div class="self-profile-hero">
+          <header class="self-profile-header">
+            <button
+              type="button"
+              id="self-profile-close"
+              class="self-round"
+              aria-label="프로필 닫기"
+            >
+              <svg viewBox="0 0 24 24">
+                <path d="m6 6 12 12M18 6 6 18" />
+              </svg></button
+            ><button type="button" class="self-edit" disabled>
+              프로필 편집</button
+            ><button
+              type="button"
+              class="self-round"
+              disabled
+              aria-label="더보기"
+            >
+              <svg viewBox="0 0 24 24" style="fill: currentColor; stroke: none">
+                <circle cx="5" cy="12" r="1.6" />
+                <circle cx="12" cy="12" r="1.6" />
+                <circle cx="19" cy="12" r="1.6" />
+              </svg>
+            </button>
+          </header>
+          <div class="self-profile-details">
+            <div class="self-profile-row">
+              <div id="self-profile-avatar" class="profile-img-default"></div><a id="self-profile-music" class="self-music" href="https://youtu.be/RvFaVJ_IfNA?si=2T2x9lpsy_TgqIS_" target="_blank" rel="noopener noreferrer" aria-label="친구 되는 멋진 방법 - 이로아(아기싱어), YouTube에서 재생"><span class="self-music-copy"><span id="self-music-title">친구 되는 멋진 방법</span><span id="self-music-artist" class="self-music-artist">이로아(아기싱어)</span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3 21 12 7 21Z"/></svg></a>
+            </div>
+            <h2>윤도운</h2>
+            <div class="self-profile-actions">
+              <button type="button" disabled>
+                <svg viewBox="0 0 24 24">
+                  <path
+                    d="M21 11a9 8 0 0 1-9 8 10 10 0 0 1-3-.5L4 22l.8-6A7.5 7.5 0 0 1 3 11a9 8 0 0 1 18 0Z"
+                  /></svg
+                >나와의 채팅</button
+              ><button type="button" disabled>
+                <svg viewBox="0 0 24 24">
+                  <rect x="3" y="3" width="18" height="18" rx="4" />
+                  <path d="M12 7v10M7 12h10" /></svg
+                >새 게시물
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="self-profile-empty" aria-label="게시물 없음">
+          <svg class="self-empty-art" viewBox="0 0 64 64" aria-hidden="true">
+            <defs>
+              <linearGradient id="self-sky" x2="0" y2="1">
+                <stop stop-color="#a6f1ff" />
+                <stop offset="1" stop-color="#49d5ed" />
+              </linearGradient>
+              <linearGradient id="self-hills" x2="0" y2="1">
+                <stop stop-color="#24d77f" />
+                <stop offset="1" stop-color="#00ba91" />
+              </linearGradient>
+            </defs>
+            <rect
+              x="7"
+              y="8"
+              width="48"
+              height="49"
+              rx="10"
+              fill="#53bdd5"
+              transform="rotate(-12 31 32)"
+            />
+            <rect
+              x="11"
+              y="7"
+              width="48"
+              height="49"
+              rx="10"
+              fill="url(#self-sky)"
+              transform="rotate(5 35 31)"
+            />
+            <circle cx="46" cy="21" r="6" fill="#ffe568" />
+            <path
+              d="m12 39 12-12q4-4 8 0l10 13 5-5q3-3 6 0l5 6-1 9q-1 8-10 8l-27-2q-9-1-9-9Z"
+              fill="url(#self-hills)"
+            />
+          </svg>
+          <p>첫 번째 게시물을 올려보세요.</p>
+          <button type="button" disabled>게시물 올리기</button>
+        </div>
+      </section>
+      <section
+        class="dw-profile"
+        id="dowoon-profile"
+        hidden
+        aria-label="윤도운이 프로필"
+      >
+        <div class="dw-profile-main">
+          <div class="dw-profile-scroll-content">
+            <div class="profile-hero">
+              <header class="dw-profile-header">
+                <button
+                  class="dw-close"
+                  id="profile-close"
+                  aria-label="프로필 닫기"
+                >
+                  <svg viewBox="0 0 24 24">
+                    <path d="m6 6 12 12M18 6 6 18" />
+                  </svg>
+                </button>
+                <div class="dw-menu">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <circle cx="12" cy="12" r="9" />
+                    <path d="m7 8 3 8 2-6 2 6 3-8M7 12h10" /></svg
+                  ><svg viewBox="0 0 24 24" aria-hidden="true">
+                    <circle cx="5" cy="12" r="1" />
+                    <circle cx="12" cy="12" r="1" />
+                    <circle cx="19" cy="12" r="1" />
+                  </svg>
+                </div>
+              </header>
+              <div class="profile-hero-details">
+                <div class="dw-profile-block">
+                  <div class="profile-img-default"><img alt="윤도운이" /></div>
+                  <h2>윤도운이</h2>
+                </div>
+                <div class="dw-contact-actions">
+                  <button id="profile-chat" class="dw-chat">
+                    <svg viewBox="0 0 24 24">
+                      <path
+                        d="M21 11a9 9 0 0 1-9 9c-1.5 0-3-.4-4-1l-5 2 1-5a9 9 0 1 1 17-5Z"
+                      /></svg
+                    >1:1 채팅</button
+                  ><button type="button" id="profile-call" class="dw-chat" disabled>
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path
+                        d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"
+                      /></svg
+                    >통화
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div class="dw-profile-gallery" aria-label="윤도운이의 게시물 사진">
+              <div class="dw-profile-gallery-item">
+                <img alt="윤도운이 게시물 사진 1" />
+              </div>
+              <div class="dw-profile-gallery-item">
+                <img alt="윤도운이 게시물 사진 2" />
+              </div>
+              <div class="dw-profile-gallery-item" aria-hidden="true"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section
+        class="dw-gift gift-memories"
+        id="gift-page"
+        hidden
+        aria-label="윤도운님과 주고받은 선물 추억"
+      >
+        <header class="dw-gift-header">
+          <div class="dw-header-icons">
+            <button type="button" id="gift-back" aria-label="뒤로">
+              <svg viewBox="0 0 24 24"><path d="m15 4-8 8 8 8" /></svg></button
+            ><svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 7h16l1 14H3L4 7ZM8 8V5a4 4 0 0 1 8 0v3" />
+            </svg>
+          </div>
+          <button type="button" id="gift-close" aria-label="선물 창 닫기">
+            <svg viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19" /></svg>
+          </button>
+        </header>
+        <div class="dw-gift-scroll">
+          <div class="gift-memory-intro">
+            <div class="gift-memory-avatars">
+              <div id="gift-self-avatar" class="profile-img-default"></div>
+              <div class="profile-img-default partner-avatar"></div>
+            </div>
+            <h2>나와 <strong>강영현</strong>님과<br />주고받은 선물 추억</h2>
+            <div class="gift-memory-filters" aria-label="선물 분류">
+              <span>전체보기</span
+              ><span class="selected" aria-current="true">받은선물</span
+              ><span>보낸선물</span>
+            </div>
+          </div>
+          <div class="gift-memory-timeline">
+            <div class="gift-memory-date">
+              <span id="gift-date-label"></span>
+            </div>
+            <div class="gift-memory-entry">
+              <div
+                class="profile-img-default partner-avatar gift-sender-avatar"
+              ></div>
+              <div class="gift-entry-body">
+                <strong class="gift-sender-name">윤도운이</strong
+                ><time id="gift-sent-at"></time>
+                <div class="gift-announcement">
+                  1개의 선물과 메시지 카드를 보냈어요.
+                  <span aria-label="하트 편지">💌</span>
+                </div>
+                <article class="gift-memory-card">
+                  <div
+                    class="gift-black-art"
+                    aria-label="진회색 메시지 카드 이미지"
+                  ></div>
+                  <p class="gift-card-message">
+                    못 가서 미안 ㅠㅠ 공연 잘 해 우리 도우니 짱
+                  </p>
+                  <div class="gift-product">
+                    <div
+                      class="gift-product-placeholder"
+                      aria-label="진회색 선물 이미지"
+                    ></div>
+                    <div class="gift-product-info">
+                      <span class="gift-product-brand">독앤캣플레이스</span>
+                      <div class="gift-product-name">
+                        응원한다냥! 생각을 비워주는 행운 멍...
+                      </div>
+                    </div>
+                  </div>
+                </article>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <section
+      id="vt-screen"
+      hidden
+      role="dialog"
+      aria-modal="true"
+      aria-label="윤도운이와 보이스톡"
+    >
+      <div class="vt-top-half">
+        <div class="vt-header"><div class="vt-title">보이스톡</div></div>
+        <div class="vt-center">
+          <div class="vt-profile-img"><img alt="윤도운이" /></div>
+          <div class="vt-name">윤도운이</div>
+          <div id="vt-status" class="vt-status">연결 중...</div>
+          <button type="button" class="vt-retry" id="vt-retry" hidden>
+            음성 재생
+          </button>
+        </div>
+      </div>
+      <div class="vt-bottom-half">
+        <div class="vt-utilities">
+          <div class="util-item">
+            <div class="util-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <path
+                  d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3zM19 10v2a7 7 0 0 1-14 0v-2M12 19v4"
+                />
+              </svg>
+            </div>
+            <div class="util-text">음소거</div>
+          </div>
+          <div class="util-item">
+            <div class="util-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <polygon points="23 7 16 12 23 17 23 7" />
+                <rect x="1" y="5" width="15" height="14" rx="2" />
+              </svg>
+            </div>
+            <div class="util-text">카메라</div>
+          </div>
+          <div class="util-item">
+            <div class="util-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+                <path
+                  d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"
+                />
+              </svg>
+            </div>
+            <div class="util-text">스피커</div>
+          </div>
+          <div class="util-item">
+            <div class="util-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <path
+                  d="M21 11.5a8.5 8.5 0 0 1-12.3 7.6L3 21l1.9-5.7A8.5 8.5 0 1 1 21 11.5z"
+                />
+              </svg>
+            </div>
+            <div class="util-text">대화방</div>
+          </div>
+        </div>
+        <button
+          type="button"
+          class="end-call-btn"
+          id="vt-end"
+          aria-label="통화 종료"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"
+            />
+          </svg>
+        </button>
+      </div>
+    </section>
+    <script src="js/kakao-scenes.js"></script>
+    <script src="js/kakao.js"></script>
+    <script src="js/kakao-call.js"></script>
+  </body>
+</html>

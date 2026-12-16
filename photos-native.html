@@ -1,0 +1,1566 @@
+<!doctype html>
+<html lang="ko">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"
+  /><title>강영현의 iPhone</title><style>
+    * {
+      box-sizing: border-box;
+    }
+    html,
+    body {
+      margin: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #000;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      -webkit-user-select: none;
+      user-select: none;
+    }
+    button {
+      font: inherit;
+      color: inherit;
+      background: none;
+      border: 0;
+      padding: 0;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+    button:focus-visible {
+      outline: 2px solid #007aff;
+      outline-offset: 3px;
+    }
+    svg {
+      width: 25px;
+      height: 25px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      display: block;
+    }
+    button:disabled {
+      cursor: default;
+    }
+    [hidden] {
+      display: none !important;
+    }
+    .screen {
+      position: fixed;
+      inset: 0;
+      height: 100%;
+      height: 100dvh;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .camera {
+      background: #000;
+      color: white;
+    }
+    .sensor {
+      flex: none;
+      height: max(42px, env(safe-area-inset-top));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .sensor i {
+      width: 6px;
+      height: 6px;
+      background: #29c655;
+      border-radius: 50%;
+      margin-left: 44px;
+    }
+    .viewfinder {
+      position: relative;
+      flex: 1;
+      min-height: 0;
+      overflow: hidden;
+      background: #1c211e;
+    }
+    .viewfinder video {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .grid {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background:
+        linear-gradient(
+          to right,
+          transparent calc(33.333% - 0.5px),
+          #ffffff4a 33.333%,
+          transparent calc(33.333% + 0.5px),
+          transparent calc(66.666% - 0.5px),
+          #ffffff4a 66.666%,
+          transparent calc(66.666% + 0.5px)
+        ),
+        linear-gradient(
+          to bottom,
+          transparent calc(33.333% - 0.5px),
+          #ffffff4a 33.333%,
+          transparent calc(33.333% + 0.5px),
+          transparent calc(66.666% - 0.5px),
+          #ffffff4a 66.666%,
+          transparent calc(66.666% + 0.5px)
+        );
+    }
+    .level {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 30px;
+      height: 30px;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+    }
+    .level:before,
+    .level:after {
+      content: "";
+      position: absolute;
+      background: #ffe200;
+    }
+    .level:before {
+      left: 14px;
+      width: 1px;
+      height: 30px;
+    }
+    .level:after {
+      top: 14px;
+      width: 30px;
+      height: 1px;
+    }
+    .camera-top {
+      position: absolute;
+      top: 10px;
+      left: 0;
+      right: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 39px;
+    }
+    .timer {
+      font:
+        23px ui-monospace,
+        SFMono-Regular,
+        monospace;
+      background: #ff353c;
+      padding: 5px 9px;
+      border-radius: 5px;
+      font-variant-numeric: tabular-nums;
+    }
+    .ready-settings {
+      display: flex;
+      align-items: flex-start;
+      gap: 25px;
+      text-align: center;
+      font-size: 17px;
+      font-weight: 600;
+    }
+    .ready-settings small {
+      display: block;
+      font-size: 10px;
+      font-weight: 400;
+      margin-top: 2px;
+    }
+    .ready-settings svg {
+      width: 20px;
+      height: 26px;
+    }
+    .capture-area {
+      position: absolute;
+      bottom: 16px;
+      left: 0;
+      right: 0;
+    }
+    .zoom {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 27px;
+      font-size: 15px;
+    }
+    .zoom span {
+      width: 31px;
+      height: 35px;
+      display: grid;
+      place-items: center;
+    }
+    .zoom .chosen {
+      color: #ffe000;
+      background: #30312d9e;
+      border-radius: 50%;
+      width: 40px;
+      height: 40px;
+    }
+    .capture-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      align-items: center;
+      justify-items: center;
+    }
+    .record {
+      width: 82px;
+      height: 82px;
+      border-radius: 50%;
+      border: 1px solid #ffffff26;
+      background: #151515b0;
+      box-shadow: 0 0 0 1px #0009;
+      display: grid;
+      place-items: center;
+    }
+    .record i {
+      display: block;
+      width: 69px;
+      height: 69px;
+      background: #ff353c;
+      border-radius: 50%;
+      transition:
+        width 0.2s,
+        height 0.2s,
+        border-radius 0.2s;
+    }
+    .recording .record i {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+    }
+    .round {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background: #292b27bf;
+      display: grid;
+      place-items: center;
+    }
+    .snapshot {
+      background: white;
+      width: 45px;
+      height: 45px;
+      border-radius: 50%;
+    }
+    .dots {
+      display: grid;
+      grid-template-columns: repeat(3, 4px);
+      gap: 3px;
+    }
+    .dots i {
+      height: 4px;
+      border-radius: 50%;
+      background: white;
+    }
+    .camera-bottom {
+      height: 94px;
+      flex: none;
+      padding: 13px 22px max(15px, env(safe-area-inset-bottom));
+      display: grid;
+      grid-template-columns: 48px minmax(0, 1fr) 48px;
+      gap: 11px;
+      align-items: start;
+    }
+    .thumb {
+      height: 48px;
+      width: 48px;
+      border-radius: 50%;
+      overflow: hidden;
+      background: #252823;
+    }
+    .thumb img {
+      height: 100%;
+      width: 100%;
+      object-fit: cover;
+    }
+    .modes {
+      height: 46px;
+      background: #151515;
+      border-radius: 27px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      overflow: hidden;
+      white-space: nowrap;
+      font-size: 14px;
+    }
+    .modes span {
+      padding: 10px 6px;
+    }
+    .modes .selected {
+      color: #ffe000;
+      border: 1px solid #4d4d4d;
+      border-radius: 24px;
+      background: #222;
+      padding: 10px 14px;
+    }
+    .flip {
+      height: 48px;
+      width: 48px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: #222;
+    }
+    .recording .camera-bottom > * {
+      visibility: hidden;
+    }
+    .photos {
+      background: #fff;
+      color: #111;
+    }
+    .status {
+      height: calc(38px + env(safe-area-inset-top));
+      padding: env(safe-area-inset-top) 28px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 16px;
+      font-weight: 650;
+      flex: none;
+    }
+    .status-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+    }
+    .signal {
+      display: flex;
+      align-items: flex-end;
+      gap: 2px;
+      height: 13px;
+    }
+    .signal i {
+      width: 3px;
+      background: currentColor;
+      border-radius: 1px;
+    }
+    .signal i:nth-child(1) {
+      height: 5px;
+    }
+    .signal i:nth-child(2) {
+      height: 8px;
+    }
+    .signal i:nth-child(3) {
+      height: 11px;
+    }
+    .signal i:nth-child(4) {
+      height: 14px;
+    }
+    .battery {
+      background: #111;
+      color: white;
+      border-radius: 4px;
+      padding: 0 3px;
+      font-size: 12px;
+      position: relative;
+      margin-left: 2px;
+    }
+    .battery:after {
+      content: "";
+      position: absolute;
+      width: 2px;
+      height: 6px;
+      right: -3px;
+      top: 4px;
+      background: #888;
+      border-radius: 2px;
+    }
+    .photo-header {
+      flex: none;
+      padding: 12px 16px 14px;
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid #eee;
+    }
+    .circle {
+      width: 45px;
+      height: 45px;
+      border: 1px solid #e0e0e0;
+      background: #fff;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      flex: none;
+    }
+    .date {
+      border: 1px solid #e6e6e6;
+      border-radius: 30px;
+      padding: 7px 12px;
+      flex: 1;
+      text-align: center;
+      line-height: 1.3;
+      font-size: 13px;
+      font-weight: 600;
+      max-width: 210px;
+    }
+    .date small {
+      display: block;
+      font-size: 12px;
+    }
+    .photo-stage {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      touch-action: none;
+    }
+    .photo-stage img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+    .filmstrip {
+      display: flex;
+      align-items: center;
+      gap: 3px;
+      height: 49px;
+      flex: none;
+      padding: 7px 18px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .filmstrip::-webkit-scrollbar,
+    .library-scroll::-webkit-scrollbar {
+      display: none;
+    }
+    .filmstrip button {
+      flex: none;
+      width: 22px;
+      height: 33px;
+      border-radius: 3px;
+      overflow: hidden;
+      opacity: 0.72;
+    }
+    .filmstrip button.selected {
+      width: 31px;
+      opacity: 1;
+      outline: 2px solid #007aff;
+      outline-offset: 1px;
+      margin: 0 4px;
+    }
+    .filmstrip img {
+      height: 100%;
+      width: 100%;
+      object-fit: cover;
+    }
+    .photo-tools {
+      flex: none;
+      border-top: 1px solid #eee;
+      padding: 10px 20px max(14px, env(safe-area-inset-bottom));
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+    .tool-group {
+      border: 1px solid #e5e5e5;
+      border-radius: 30px;
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      height: 48px;
+      flex: 1;
+      max-width: 185px;
+    }
+    .tool-group button,
+    .tool-group span {
+      display: grid;
+      place-items: center;
+      width: 40px;
+      height: 40px;
+    }
+    .liked {
+      color: #ff3b30;
+    }
+    .liked svg {
+      fill: currentColor;
+    }
+    .library-head {
+      flex: none;
+      padding: 14px 16px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+    }
+    .library-head h1 {
+      font-size: 32px;
+      letter-spacing: -1px;
+      line-height: 1.15;
+      margin: 0 0 5px;
+    }
+    .library-head p {
+      margin: 0;
+      font-weight: 600;
+      font-size: 15px;
+    }
+    .head-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding-top: 1px;
+    }
+    .select-label {
+      border: 1px solid #e5e5e5;
+      border-radius: 25px;
+      padding: 13px 18px;
+      font-size: 15px;
+    }
+    .library-scroll {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      scrollbar-width: none;
+    }
+    .photo-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 2px;
+    }
+    .photo-grid button {
+      aspect-ratio: 1;
+      overflow: hidden;
+      border-radius: 2px;
+      background: #eee;
+      position: relative;
+    }
+    .photo-grid img {
+      height: 100%;
+      width: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .library-footer {
+      flex: none;
+      display: flex;
+      justify-content: center;
+      padding: 10px 20px max(15px, env(safe-area-inset-bottom));
+      border-top: 1px solid #eee;
+      background: #fff;
+    }
+    .tabs {
+      display: flex;
+      border: 1px solid #e5e5e5;
+      border-radius: 33px;
+      padding: 4px;
+      gap: 4px;
+      width: 210px;
+    }
+    .tabs button {
+      width: 100%;
+      height: 53px;
+      border-radius: 28px;
+      font-size: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .tabs .active {
+      background: #f0f0f0;
+      color: #0087ff;
+    }
+    .tabs svg {
+      width: 25px;
+      height: 25px;
+    }
+    .off {
+      background: #000;
+      z-index: 10;
+    }
+    .notice {
+      position: fixed;
+      bottom: 100px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #202020ed;
+      color: white;
+      padding: 12px 18px;
+      border-radius: 20px;
+      z-index: 20;
+      font-size: 13px;
+      max-width: 90%;
+      white-space: nowrap;
+    }
+    @media (max-height: 600px) {
+      .sensor {
+        height: max(24px, env(safe-area-inset-top));
+      }
+      .camera-bottom {
+        height: 70px;
+      }
+      .record {
+        width: 64px;
+        height: 64px;
+      }
+      .record i {
+        width: 54px;
+        height: 54px;
+      }
+      .capture-area {
+        bottom: 10px;
+      }
+      .zoom {
+        margin-bottom: 10px;
+      }
+      .status {
+        height: calc(26px + env(safe-area-inset-top));
+      }
+      .photo-header {
+        padding-top: 6px;
+        padding-bottom: 6px;
+      }
+    }
+    @media (min-width: 700px) {
+      .camera-bottom {
+        grid-template-columns: 50px 280px 50px;
+        justify-content: center;
+      }
+      .photo-grid {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+      }
+      .photo-grid button {
+        max-height: 220px;
+      }
+      .photo-stage {
+        padding: 8px;
+      }
+      .library-head {
+        padding-left: 28px;
+        padding-right: 28px;
+      }
+    }
+
+    /* Compact, edge-to-edge camera and photo controls. */
+    .camera-top-space {
+      height: max(30px, env(safe-area-inset-top));
+      flex: none;
+      background: #000;
+    }
+    .camera-top {
+      top: 10px;
+      height: 30px;
+    }
+    .timer {
+      font-size: 17px;
+      padding: 4px 8px;
+      border-radius: 6px;
+    }
+    .ready-settings {
+      font-size: 14px;
+      gap: 22px;
+    }
+    .ready-settings small {
+      font-size: 9px;
+    }
+    .ready-settings svg {
+      width: 17px;
+      height: 22px;
+    }
+    .capture-area {
+      bottom: 13px;
+    }
+    .zoom {
+      margin-bottom: 18px;
+      font-size: 13px;
+      gap: 7px;
+    }
+    .zoom .chosen {
+      width: 33px;
+      height: 33px;
+    }
+    .zoom span {
+      width: 28px;
+      height: 30px;
+    }
+    .record {
+      width: 64px;
+      height: 64px;
+    }
+    .record i {
+      width: 53px;
+      height: 53px;
+    }
+    .recording .record i {
+      width: 27px;
+      height: 27px;
+      border-radius: 7px;
+    }
+    .round {
+      width: 42px;
+      height: 42px;
+    }
+    .round svg {
+      width: 19px;
+      height: 19px;
+    }
+    .snapshot {
+      width: 35px;
+      height: 35px;
+    }
+    .camera-bottom {
+      height: auto;
+      min-height: 0;
+      grid-template-columns: 38px minmax(0, 230px) 38px;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 20px max(18px, env(safe-area-inset-bottom));
+    }
+    .recording .camera-bottom {
+      display: grid;
+    }
+    .thumb {
+      width: 38px;
+      height: 38px;
+    }
+    .flip {
+      width: 34px;
+      height: 34px;
+      justify-self: center;
+      background: #222;
+      border: 1px solid #ffffff08;
+    }
+    .flip svg {
+      width: 17px;
+      height: 17px;
+      stroke-width: 1.55;
+    }
+    .modes {
+      height: 36px;
+      font-size: 12px;
+      background: #151515;
+      gap: 3px;
+    }
+    .modes span {
+      padding: 7px 6px;
+    }
+    .modes .selected {
+      padding: 7px 12px;
+      border: 0;
+      background: #292929;
+    }
+    .photo-header {
+      height: calc(46px + env(safe-area-inset-top));
+      padding: env(safe-area-inset-top) 10px 0;
+      border: 0;
+      justify-content: flex-start;
+    }
+    #to-library {
+      width: 38px;
+      height: 38px;
+      border: 0;
+      background: none;
+      display: grid;
+      place-items: center;
+    }
+    #to-library svg {
+      width: 19px;
+      height: 19px;
+      stroke-width: 2;
+      transform: translateX(1px);
+    }
+    .photo-stage {
+      padding: 0;
+    }
+    .filmstrip {
+      height: 43px;
+      padding: 6px 14px;
+      gap: 4px;
+    }
+    .filmstrip button {
+      height: 28px;
+      width: 21px;
+      border-radius: 5px;
+    }
+    .filmstrip button.selected {
+      width: 27px;
+      outline-width: 1.5px;
+    }
+    .photo-tools {
+      border: 0;
+      padding: 6px 22px max(9px, env(safe-area-inset-bottom));
+      gap: 14px;
+      background: #fff;
+    }
+    .photo-tools .circle {
+      width: 37px;
+      height: 37px;
+      border: 0;
+      background: #f5f5f7;
+      border-radius: 50%;
+    }
+    .photo-tools svg {
+      width: 20px;
+      height: 20px;
+      stroke-width: 1.65;
+    }
+    .tool-group {
+      height: 39px;
+      max-width: 164px;
+      border: 0;
+      background: #f5f5f7;
+      border-radius: 24px;
+      padding: 0 7px;
+    }
+    .tool-group button,
+    .tool-group span {
+      width: 36px;
+      height: 36px;
+    }
+    .library-head {
+      padding-top: calc(14px + env(safe-area-inset-top));
+    }
+    .library-head h1 {
+      font-size: 29px;
+    }
+    .library-head p {
+      font-size: 13px;
+    }
+    .head-actions .circle {
+      width: 37px;
+      height: 37px;
+    }
+    .head-actions svg {
+      width: 20px;
+      height: 20px;
+    }
+    .select-label {
+      font-size: 13px;
+      padding: 10px 14px;
+    }
+    .photo-grid button {
+      border-radius: 5px;
+    }
+    .library-footer {
+      padding: 7px 18px max(9px, env(safe-area-inset-bottom));
+      border: 0;
+    }
+    .tabs {
+      width: 184px;
+      border: 0;
+      background: #f6f6f8;
+    }
+    .tabs button {
+      height: 43px;
+      font-size: 9px;
+    }
+    .tabs svg {
+      width: 21px;
+      height: 21px;
+    }
+    @media (min-width: 700px) {
+      .camera-bottom {
+        justify-content: center;
+        gap: 16px;
+      }
+      .photo-tools {
+        justify-content: center;
+        gap: 35px;
+      }
+    }
+
+    .status {
+      display: none !important;
+    }
+    img:not([src]) {
+      visibility: hidden;
+    }
+    .library-head h1 {
+      margin-top: 0;
+    }
+    .photo-stage {
+      background: #fff;
+    }
+    .photo-library-nav {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      flex: none;
+      padding: 14px 16px 12px;
+      background: #fff;
+    }
+    .photo-library-nav .library-head { padding: 0; min-width: 0; }
+    .photo-library-nav .library-head h1 { font-size: 32px; }
+    .photo-library-nav .library-head p { font-size: 15px; }
+    .photo-library-nav .head-actions { flex: none; padding-top: 0; }
+    .photo-library-nav .head-actions .circle {
+      width: 44px;
+      height: 44px;
+      display: grid;
+      place-items: center;
+      border: 1px solid #e5e5e5;
+      border-radius: 50%;
+    }
+    .photo-library-nav .head-actions svg { width: 24px; height: 24px; }
+    .photo-library-nav .select-label {
+      display: grid;
+      place-items: center;
+      height: 44px;
+      padding: 0 19px;
+      font-size: 15px;
+    }
+    .library-footer { justify-content: space-between; align-items: center; gap: 16px; padding: 10px 20px 13px; }
+    .library-footer .tabs { width: 184px; flex: none; padding: 4px; border: 1px solid #e5e5e5; background: #fff; }
+    .library-footer .tabs button { flex: 1; min-width: 0; width: auto; height: 51px; font-size: 10px; }
+    .library-footer .tabs svg { width: 26px; height: 26px; }
+    .library-search { display: grid; place-items: center; width: 60px; height: 60px; flex: none; border: 1px solid #e5e5e5; border-radius: 50%; }
+    .library-search svg { width: 28px; height: 28px; }
+    #full-video-photo { display:block; max-width:100%; max-height:100%; object-fit:cover; pointer-events:none; transform-origin:center; }
+    #full-video-photo[hidden] { display:none; }
+    .photo-grid video,.filmstrip video { display:block; width:100%; height:100%; object-fit:cover; pointer-events:none; }
+  </style>
+  <body>
+    <section id="detail" class="screen photos" hidden aria-label="사진 보기">
+      <header class="photo-header">
+        <button
+          id="to-library"
+          class="circle"
+          aria-label="보관함으로"
+          data-icon="back"
+        ></button>
+      </header>
+      <main id="photo-stage" class="photo-stage">
+        <img id="full-photo" alt="" /><video id="full-video-photo" muted playsinline hidden role="img"></video>
+      </main>
+      <div id="filmstrip" class="filmstrip" aria-label="사진 미리보기"></div>
+      <footer class="photo-tools">
+        <span
+          id="share"
+          class="circle"
+          data-icon="share"
+          aria-hidden="true"
+        ></span>
+        <div class="tool-group">
+          <button
+            id="favorite"
+            aria-label="즐겨찾기"
+            aria-pressed="false"
+            data-icon="heart"
+          ></button
+          ><span data-icon="adjust" aria-hidden="true"></span>
+        </div>
+        <span class="circle" data-icon="trash" aria-hidden="true"></span>
+      </footer>
+    </section>
+    <section id="library" class="screen photos" hidden aria-label="사진 보관함">
+      <header class="photo-library-nav"><div class="library-head"><div><h1>보관함</h1><p id="item-count"></p></div></div><div class="head-actions"><span class="circle" data-icon="filter" aria-hidden="true"></span><span class="select-label">선택</span></div></header>
+      <main class="library-scroll">
+        <div id="photo-grid" class="photo-grid"></div>
+      </main>
+      <footer class="library-footer">
+        <div class="tabs">
+          <button class="active" aria-current="page">
+            <span data-icon="photos"></span>보관함</button
+          ><button disabled aria-label="모음, 추후 추가 예정">
+            <span data-icon="collection"></span>모음
+          </button>
+        </div>
+        <button class="library-search" disabled aria-label="사진 검색"><span data-icon="search"></span></button>
+      </footer>
+    </section>
+    <script src="js/camera-library.js"></script>
+    <script src="js/photo-frame.js"></script>
+    <script>
+      (async () => {
+        const $ = (id) => document.getElementById(id);
+        const paths = {
+          back: '<path d="m15 4-8 8 8 8"/>',
+          flash: '<path d="m13 2-8 12h7l-1 8 8-12h-7zM3 3l18 18"/>',
+          pause: '<path d="M8 5v14M16 5v14" stroke-width="4"/>',
+          play: '<path d="m8 4 12 8-12 8z" fill="currentColor"/>',
+          flip: '<path d="M3 10a9 9 0 0 1 16-5l2 3M21 3v5h-5M21 14a9 9 0 0 1-16 5l-2-3M3 21v-5h5"/>',
+          camera:
+            '<path d="M3 6h4l2-3h6l2 3h4v15H3z"/><circle cx="12" cy="13" r="4"/>',
+          more: '<circle cx="5" cy="12" r="1" fill="currentColor"/><circle cx="12" cy="12" r="1" fill="currentColor"/><circle cx="19" cy="12" r="1" fill="currentColor"/>',
+          share: '<path d="M8 8H4v14h16V8h-4M12 16V2m-4 4 4-4 4 4"/>',
+          heart:
+            '<path d="M20.5 4.5c-2.3-2.2-5.5-1.7-8.5 1.5-3-3.2-6.2-3.7-8.5-1.5C-.5 8.5 3 13.5 12 21c9-7.5 12.5-12.5 8.5-16.5Z"/>',
+          adjust:
+            '<path d="M3 6h9m4 0h5M3 12h3m4 0h11M3 18h12m4 0h2"/><rect x="12" y="4" width="4" height="4" rx="1"/><rect x="6" y="10" width="4" height="4" rx="1"/><rect x="15" y="16" width="4" height="4" rx="1"/>',
+          trash:
+            '<path d="M3 6h18M9 6V2h6v4M5 6l1 16h12l1-16M10 10v8M14 10v8"/>',
+          filter: '<path d="M3 6h18M6 12h12M9 18h6"/>',
+          search: '<circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/>',
+          photos:
+            '<rect x="2" y="2" width="16" height="16" rx="3"/><rect x="6" y="6" width="16" height="16" rx="3" fill="white"/><circle cx="11" cy="11" r="1.5"/><path d="m7 19 5-5 4 3 3-2 3 4"/>',
+          collection:
+            '<path d="M6 2h12M4 5h16"/><rect x="2" y="8" width="20" height="14" rx="3" fill="currentColor"/>',
+        };
+        const icon = (n) =>
+          '<svg viewBox="0 0 24 24" aria-hidden="true">' + paths[n] + "</svg>";
+        document
+          .querySelectorAll("[data-icon]")
+          .forEach((el) => (el.innerHTML = icon(el.dataset.icon)));
+
+        const albumId =
+          parent.storyCameraConfig?.().albumId || "standalone-camera";
+        let captured = [];
+        try {
+          captured = await CameraLibrary.list(albumId);
+        } catch {}
+        const objectURLs = [];
+        const items = PhotoTimeline.merge(
+          parent.storyPhotoData?.() || [],
+          captured.map((photo) => {
+            if(!photo.blob)return photo;
+            const src = URL.createObjectURL(photo.blob);objectURLs.push(src);return {...photo,src};
+          }),
+        );
+        window.addEventListener("pagehide", () =>
+          objectURLs.forEach((url) => URL.revokeObjectURL(url)),
+        );
+        const photoURL = (n) => items[n - 1]?.src || "";
+        const imagePlaceholder = (img) => {
+          img.hidden = true;
+        };
+        let view = "library",
+          selected = 1;
+        const photoSession = parent.PhoneRuntime.get("photos", {
+          favorites: [],
+        });
+        const favorites = new Set(photoSession.favorites);
+        function show(name) {
+          view = name;
+          ["detail", "library"].forEach((id) => ($(id).hidden = id !== name));
+        }
+        function pushView() {}
+        $("item-count").textContent = items.length + "개의 항목";
+        function renderPhoto() {
+          const img = $("full-photo"),record=items[selected-1],framePhoto=$("full-video-photo");
+          framePhoto.hidden=!record?.videoSrc;
+          if(record?.videoSrc){framePhoto.setAttribute("aria-label","사진 "+selected);PhotoFrame.freeze(framePhoto,record);}
+          else{framePhoto.pause();framePhoto.removeAttribute("src");}
+          zoomImage=record?.videoSrc?framePhoto:img;
+          if (img.dataset.zoomPhoto !== String(selected)) {
+            resetPhotoZoom();
+            img.dataset.zoomPhoto = String(selected);
+          }
+          if (photoURL(selected)) {
+            img.src = photoURL(selected);
+            img.hidden = false;
+          } else {
+            img.removeAttribute("src");
+            img.hidden = true;
+          }
+          img.alt = "사진 " + selected;
+          if(record?.videoSrc)requestAnimationFrame(fitPhotoZoom);
+          $("favorite").classList.toggle("liked", favorites.has(selected));
+          $("favorite").setAttribute(
+            "aria-pressed",
+            String(favorites.has(selected)),
+          );
+          document
+            .querySelectorAll("#filmstrip button")
+            .forEach((b) =>
+              b.classList.toggle(
+                "selected",
+                Number(b.dataset.photo) === selected,
+              ),
+            );
+          requestAnimationFrame(() => {
+            const b = $("filmstrip").querySelector(".selected");
+            if (b)
+              $("filmstrip").scrollLeft =
+                b.offsetLeft -
+                $("filmstrip").clientWidth / 2 +
+                b.clientWidth / 2;
+          });
+        }
+        function openPhoto(n, push = true) {
+          selected = n;
+          show("detail");
+          renderPhoto();
+          parent.storyPhotoSeen?.(items[n - 1]?.id);
+          if (push) pushView({ screen: "detail", photo: n }, "#photo-" + n);
+        }
+        function openLibrary(push = true) {
+          show("library");
+          if (push) pushView({ screen: "library" }, "#photos");
+        }
+        for (let n = 1; n <= items.length; n++) {
+          for (const target of ["photo-grid", "filmstrip"]) {
+            const b = document.createElement("button");
+            b.dataset.photo = n;
+            b.dataset.photoId = items[n - 1]?.id || "";
+            b.dataset.createdAt = items[n - 1]?.createdAt || "";
+            b.setAttribute("aria-label", "사진 " + n + " 보기");
+            const record=items[n-1];
+            const img=document.createElement(record?.videoSrc?"video":"img");
+            if(record?.videoSrc){img.className="frozen-photo";PhotoFrame.freeze(img,record);}
+            else if (photoURL(n)) img.src = photoURL(n);
+            else img.hidden = true;
+            img.alt = "";
+            img.loading = "lazy";
+            img.addEventListener("error", () => imagePlaceholder(img, n));
+            b.append(img);
+            b.onclick = () => openPhoto(n, view !== "detail");
+            $(target).append(b);
+          }
+        }
+        // Pinch-to-resize the photo LIBRARY thumbnails (the individual-photo zoom stays as is).
+        const libraryScroll = document.querySelector(
+          "#library .library-scroll",
+        );
+        const libraryGrid = $("photo-grid");
+        let libraryColumns = 5,
+          libraryPinch = null,
+          libraryPinchEndedAt = 0,
+          libraryWheelScale = 5;
+        libraryScroll.style.touchAction = "pan-y"; // Keep one-finger scrolling, handle two-finger pinching ourselves.
+        function libraryDistance(touches) {
+          return Math.hypot(
+            touches[0].clientX - touches[1].clientX,
+            touches[0].clientY - touches[1].clientY,
+          );
+        }
+        function libraryCenter(touches) {
+          return {
+            x: (touches[0].clientX + touches[1].clientX) / 2,
+            y: (touches[0].clientY + touches[1].clientY) / 2,
+          };
+        }
+        function resizeLibrary(count, x, y) {
+          count = Math.max(2, Math.min(9, Math.round(count)));
+          if (count === libraryColumns) return;
+          const underPoint = document.elementFromPoint(x, y);
+          let anchor = underPoint && underPoint.closest("#photo-grid button");
+          if (!anchor) {
+            const rect = libraryScroll.getBoundingClientRect();
+            const cell = libraryGrid.clientWidth / libraryColumns;
+            const col = Math.max(
+              0,
+              Math.min(libraryColumns - 1, Math.floor((x - rect.left) / cell)),
+            );
+            const row = Math.max(
+              0,
+              Math.floor((libraryScroll.scrollTop + y - rect.top) / (cell + 2)),
+            );
+            anchor =
+              libraryGrid.children[
+                Math.min(
+                  libraryGrid.children.length - 1,
+                  row * libraryColumns + col,
+                )
+              ];
+          }
+          const before = anchor ? anchor.getBoundingClientRect().top : 0;
+          libraryColumns = count;
+          libraryGrid.style.gridTemplateColumns = `repeat(${count},minmax(0,1fr))`;
+          if (anchor)
+            libraryScroll.scrollTop +=
+              anchor.getBoundingClientRect().top - before;
+        }
+        libraryScroll.addEventListener(
+          "touchstart",
+          (event) => {
+            if (event.touches.length < 2) return;
+            event.preventDefault();
+            libraryPinch = {
+              distance: Math.max(1, libraryDistance(event.touches)),
+              columns: libraryColumns,
+            };
+            libraryWheelScale = libraryColumns;
+            libraryPinchEndedAt = Date.now();
+          },
+          { passive: false },
+        );
+        libraryScroll.addEventListener(
+          "touchmove",
+          (event) => {
+            if (event.touches.length < 2) return;
+            event.preventDefault();
+            if (!libraryPinch) {
+              libraryPinch = {
+                distance: Math.max(1, libraryDistance(event.touches)),
+                columns: libraryColumns,
+              };
+            }
+            const center = libraryCenter(event.touches);
+            resizeLibrary(
+              (libraryPinch.columns * libraryPinch.distance) /
+                Math.max(1, libraryDistance(event.touches)),
+              center.x,
+              center.y,
+            );
+            libraryPinchEndedAt = Date.now();
+          },
+          { passive: false },
+        );
+        libraryScroll.addEventListener(
+          "touchend",
+          (event) => {
+            if (libraryPinch && event.touches.length < 2) {
+              libraryPinch = null;
+              libraryPinchEndedAt = Date.now();
+            }
+          },
+          { passive: true },
+        );
+        libraryScroll.addEventListener(
+          "touchcancel",
+          () => {
+            libraryPinch = null;
+            libraryPinchEndedAt = Date.now();
+          },
+          { passive: true },
+        );
+        // Do not accidentally open a thumbnail after a two-finger gesture.
+        libraryGrid.addEventListener(
+          "click",
+          (event) => {
+            if (Date.now() - libraryPinchEndedAt < 500) {
+              event.preventDefault();
+              event.stopImmediatePropagation();
+            }
+          },
+          true,
+        );
+        // Mac/desktop trackpad pinch gestures send Ctrl+wheel.
+        libraryScroll.addEventListener(
+          "wheel",
+          (event) => {
+            if (!event.ctrlKey) return;
+            event.preventDefault();
+            libraryWheelScale = Math.max(
+              2,
+              Math.min(9, libraryWheelScale * Math.exp(event.deltaY * 0.018)),
+            );
+            resizeLibrary(libraryWheelScale, event.clientX, event.clientY);
+          },
+          { passive: false },
+        );
+        // Safari trackpad gesture events (when available).
+        libraryScroll.addEventListener(
+          "gesturestart",
+          (event) => {
+            event.preventDefault();
+            libraryPinch = { distance: 1, columns: libraryColumns };
+          },
+          { passive: false },
+        );
+        libraryScroll.addEventListener(
+          "gesturechange",
+          (event) => {
+            event.preventDefault();
+            if (!libraryPinch) return;
+            const r = libraryScroll.getBoundingClientRect();
+            resizeLibrary(
+              libraryPinch.columns / Math.max(0.1, event.scale),
+              r.left + r.width / 2,
+              r.top + r.height / 2,
+            );
+          },
+          { passive: false },
+        );
+        libraryScroll.addEventListener(
+          "gestureend",
+          (event) => {
+            event.preventDefault();
+            libraryPinch = null;
+            libraryPinchEndedAt = Date.now();
+            libraryWheelScale = libraryColumns;
+          },
+          { passive: false },
+        );
+
+        function notice(text) {
+          $("notice").textContent = text;
+          $("notice").hidden = false;
+          clearTimeout(notice.timer);
+          notice.timer = setTimeout(() => ($("notice").hidden = true), 2200);
+        }
+        // Photo-only pinch zoom and drag. All other UI and navigation stay unchanged.
+        const photoStage=$("photo-stage");
+        let zoomImage=$("full-photo");
+        const photoZoom = {
+          scale: 1,
+          x: 0,
+          y: 0,
+          mode: null,
+          moved: false,
+          lastTapAt: 0,
+          lastTapX: 0,
+          lastTapY: 0,
+        };
+        zoomImage.draggable = false;
+        zoomImage.addEventListener("dragstart", (e) => e.preventDefault());
+        function fitPhotoZoom() {
+          const w = photoStage.clientWidth,
+            h = photoStage.clientHeight;
+          const record=items[selected-1];
+          if(record?.videoSrc){const fit=Math.min(w/record.width,h/record.height);zoomImage.style.width=record.width*fit+"px";zoomImage.style.height=record.height*fit+"px";}
+          const iw=(record?.videoSrc?record.width:zoomImage.naturalWidth)||w,
+            ih=(record?.videoSrc?record.height:zoomImage.naturalHeight)||h;
+          if (!w || !h || !iw || !ih) return;
+          if (photoZoom.scale <= 1) {
+            photoZoom.scale = 1;
+            photoZoom.x = 0;
+            photoZoom.y = 0;
+            zoomImage.style.transform = "";
+            return;
+          }
+          const fit = Math.min(w / iw, h / ih);
+          const limitX = Math.max(0, (iw * fit * photoZoom.scale - w) / 2);
+          const limitY = Math.max(0, (ih * fit * photoZoom.scale - h) / 2);
+          photoZoom.x = Math.max(-limitX, Math.min(limitX, photoZoom.x));
+          photoZoom.y = Math.max(-limitY, Math.min(limitY, photoZoom.y));
+          zoomImage.style.transform = `translate3d(${photoZoom.x}px,${photoZoom.y}px,0) scale(${photoZoom.scale})`;
+        }
+        function resetPhotoZoom() {
+          photoZoom.scale = 1;
+          photoZoom.x = 0;
+          photoZoom.y = 0;
+          photoZoom.mode = null;
+          photoZoom.moved = false;
+          photoZoom.lastTapAt = 0;
+          zoomImage.style.transform = "";
+        }
+        function zoomPoint(clientX, clientY) {
+          const r = photoStage.getBoundingClientRect();
+          return {
+            x: clientX - r.left - r.width / 2,
+            y: clientY - r.top - r.height / 2,
+          };
+        }
+        function zoomAt(scale, clientX, clientY) {
+          const nextScale = Math.max(1, Math.min(5, scale));
+          const p = zoomPoint(clientX, clientY),
+            ratio = nextScale / photoZoom.scale;
+          photoZoom.x = p.x - (p.x - photoZoom.x) * ratio;
+          photoZoom.y = p.y - (p.y - photoZoom.y) * ratio;
+          photoZoom.scale = nextScale;
+          fitPhotoZoom();
+        }
+        function touchCenter(touches) {
+          return {
+            x: (touches[0].clientX + touches[1].clientX) / 2,
+            y: (touches[0].clientY + touches[1].clientY) / 2,
+          };
+        }
+        function touchDistance(touches) {
+          return Math.hypot(
+            touches[0].clientX - touches[1].clientX,
+            touches[0].clientY - touches[1].clientY,
+          );
+        }
+        function startPinch(touches) {
+          const mid = touchCenter(touches);
+          photoZoom.mode = "pinch";
+          photoZoom.moved = true;
+          photoZoom.lastTapAt = 0;
+          photoZoom.pinchDistance = Math.max(1, touchDistance(touches));
+          photoZoom.pinchScale = photoZoom.scale;
+          photoZoom.pinchX = photoZoom.x;
+          photoZoom.pinchY = photoZoom.y;
+          photoZoom.pinchCenter = zoomPoint(mid.x, mid.y);
+        }
+        function handlePhotoTap(t) {
+          const now = Date.now();
+          if (
+            now - photoZoom.lastTapAt < 300 &&
+            Math.hypot(
+              t.clientX - photoZoom.lastTapX,
+              t.clientY - photoZoom.lastTapY,
+            ) < 28
+          ) {
+            if (photoZoom.scale > 1) resetPhotoZoom();
+            else zoomAt(2.5, t.clientX, t.clientY);
+            photoZoom.lastTapAt = 0;
+          } else {
+            photoZoom.lastTapAt = now;
+            photoZoom.lastTapX = t.clientX;
+            photoZoom.lastTapY = t.clientY;
+          }
+        }
+        photoStage.addEventListener(
+          "touchstart",
+          (e) => {
+            if (e.touches.length >= 2) {
+              e.preventDefault();
+              startPinch(e.touches);
+              return;
+            }
+            if (e.touches.length !== 1) return;
+            const t = e.touches[0];
+            photoZoom.mode = photoZoom.scale > 1 ? "pan" : "swipe";
+            photoZoom.startX = t.clientX;
+            photoZoom.startY = t.clientY;
+            photoZoom.lastX = t.clientX;
+            photoZoom.lastY = t.clientY;
+            photoZoom.moved = false;
+          },
+          { passive: false },
+        );
+        photoStage.addEventListener(
+          "touchmove",
+          (e) => {
+            if (e.touches.length >= 2) {
+              e.preventDefault();
+              if (photoZoom.mode !== "pinch") startPinch(e.touches);
+              const mid = touchCenter(e.touches),
+                center = zoomPoint(mid.x, mid.y);
+              const scale = Math.max(
+                1,
+                Math.min(
+                  5,
+                  (photoZoom.pinchScale * touchDistance(e.touches)) /
+                    photoZoom.pinchDistance,
+                ),
+              );
+              const ratio = scale / photoZoom.pinchScale;
+              photoZoom.scale = scale;
+              photoZoom.x =
+                center.x - (photoZoom.pinchCenter.x - photoZoom.pinchX) * ratio;
+              photoZoom.y =
+                center.y - (photoZoom.pinchCenter.y - photoZoom.pinchY) * ratio;
+              fitPhotoZoom();
+            } else if (e.touches.length === 1) {
+              const t = e.touches[0];
+              if (photoZoom.mode === "pan") {
+                e.preventDefault();
+                photoZoom.x += t.clientX - photoZoom.lastX;
+                photoZoom.y += t.clientY - photoZoom.lastY;
+                fitPhotoZoom();
+              }
+              if (
+                Math.hypot(
+                  t.clientX - photoZoom.startX,
+                  t.clientY - photoZoom.startY,
+                ) > 10
+              )
+                photoZoom.moved = true;
+              photoZoom.lastX = t.clientX;
+              photoZoom.lastY = t.clientY;
+            }
+          },
+          { passive: false },
+        );
+        photoStage.addEventListener(
+          "touchend",
+          (e) => {
+            if (photoZoom.mode === "pinch") {
+              if (e.touches.length === 1) {
+                const t = e.touches[0];
+                photoZoom.mode = "pan";
+                photoZoom.startX = photoZoom.lastX = t.clientX;
+                photoZoom.startY = photoZoom.lastY = t.clientY;
+                photoZoom.moved = true;
+              } else if (!e.touches.length) photoZoom.mode = null;
+              return;
+            }
+            if (e.touches.length || !e.changedTouches.length) return;
+            const t = e.changedTouches[0],
+              dx = t.clientX - photoZoom.startX,
+              dy = t.clientY - photoZoom.startY;
+            if (photoZoom.mode === "swipe" && Math.abs(dx) > 40) {
+              selected = Math.max(
+                1,
+                Math.min(items.length, selected + (dx < 0 ? 1 : -1)),
+              );
+              renderPhoto();
+            } else if (!photoZoom.moved && Math.hypot(dx, dy) < 12) {
+              handlePhotoTap(t);
+            }
+            photoZoom.mode = null;
+          },
+          { passive: false },
+        );
+        photoStage.addEventListener("touchcancel", () => {
+          photoZoom.mode = null;
+          photoZoom.lastTapAt = 0;
+        });
+        let mousePhotoDrag=null;
+        photoStage.addEventListener('pointerdown',e=>{
+          if(e.pointerType==='touch'||e.button!==0)return;
+          mousePhotoDrag={id:e.pointerId,x:e.clientX,y:e.clientY,lastX:e.clientX,lastY:e.clientY};photoStage.setPointerCapture(e.pointerId);e.preventDefault();
+        });
+        photoStage.addEventListener('pointermove',e=>{
+          const d=mousePhotoDrag;if(!d||d.id!==e.pointerId)return;
+          if(photoZoom.scale>1){photoZoom.x+=e.clientX-d.lastX;photoZoom.y+=e.clientY-d.lastY;fitPhotoZoom();}
+          d.lastX=e.clientX;d.lastY=e.clientY;
+        });
+        photoStage.addEventListener('pointerup',e=>{
+          const d=mousePhotoDrag;if(!d||d.id!==e.pointerId)return;mousePhotoDrag=null;
+          const dx=e.clientX-d.x,dy=e.clientY-d.y;
+          if(photoZoom.scale<=1&&Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)){selected=Math.max(1,Math.min(items.length,selected+(dx<0?1:-1)));renderPhoto();}
+        });
+        photoStage.addEventListener('pointercancel',()=>mousePhotoDrag=null);
+        // Double click (desktop) behaves like the Photos app's double tap.
+        photoStage.addEventListener("dblclick", (e) => {
+          if (Date.now() - photoZoom.lastTapAt < 450) return;
+          if (photoZoom.scale > 1) resetPhotoZoom();
+          else zoomAt(2.5, e.clientX, e.clientY);
+        });
+        // Trackpad pinch zoom in desktop browsers.
+        photoStage.addEventListener(
+          "wheel",
+          (e) => {
+            if (!e.ctrlKey) return;
+            e.preventDefault();
+            zoomAt(
+              photoZoom.scale * Math.exp(-e.deltaY * 0.01),
+              e.clientX,
+              e.clientY,
+            );
+          },
+          { passive: false },
+        );
+        window.addEventListener("resize", fitPhotoZoom);
+        document.addEventListener("keydown", (e) => {
+          if (
+            view === "detail" &&
+            (e.key === "ArrowLeft" || e.key === "ArrowRight")
+          ) {
+            selected = Math.max(
+              1,
+              Math.min(
+                items.length,
+                selected + (e.key === "ArrowRight" ? 1 : -1),
+              ),
+            );
+            renderPhoto();
+          }
+        });
+
+        $("to-library").onclick = () => {
+          if (!parent.storyOpeningPhotoBack?.()) openLibrary();
+        };
+        $("favorite").onclick = () => {
+          if (favorites.has(selected)) favorites.delete(selected);
+          else favorites.add(selected);
+          photoSession.favorites = [...favorites];
+          renderPhoto();
+        };
+        window.gameBack = () => {
+          if (parent.storyOpeningPhotoBack?.()) return true;
+          if (view === "detail") openLibrary(false);
+          else parent.nativeExit?.();
+          return true;
+        };
+        openLibrary(false);
+        const target =
+          parent.consumePhotoSelection?.() || parent.storyPhotoTarget?.();
+        if (target) {
+          const index = items.findIndex((item) => item.id === target);
+          if (index >= 0) openPhoto(index + 1, false);
+        }
+      })();
+    </script>
+  </body>
+</html>
