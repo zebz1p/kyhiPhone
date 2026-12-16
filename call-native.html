@@ -909,11 +909,27 @@
         min-width: 0;
         flex: 1;
       }
+      .incoming-heading {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 10px;
+        margin-bottom: 3px;
+      }
+      .incoming-time {
+        flex: none;
+        color: #737b84;
+        font-size: 12px;
+        font-weight: 400;
+        line-height: 1.4;
+        white-space: nowrap;
+      }
       .incoming-sender {
+        min-width: 0;
+        overflow-wrap: anywhere;
         font-size: 15px;
         font-weight: 670;
         line-height: 1.4;
-        margin-bottom: 3px;
       }
       .incoming-text {
         font-size: 15px;
@@ -2755,7 +2771,7 @@
           incomingBox.hidden = false;
           incomingBox.insertAdjacentHTML(
             "afterbegin",
-            `<div class="incoming-message"><div class="incoming-icon">${notificationIcon}</div><div class="incoming-copy"><div class="incoming-sender">윤도운이</div><div class="incoming-text">${esc(text)}</div></div></div>`,
+            `<div class="incoming-message"><div class="incoming-icon">${notificationIcon}</div><div class="incoming-copy"><div class="incoming-heading"><div class="incoming-sender">윤도운이</div><small class="incoming-time">지금</small></div><div class="incoming-text">${esc(text)}</div></div></div>`,
           );
         }
         function showMessages() {
