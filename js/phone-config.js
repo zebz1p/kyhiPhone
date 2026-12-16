@@ -2320,6 +2320,145 @@ window.CHAPTER = {
         "photo": "",
         "blocked": true,
         "id": "blocked-minjae"
+      },
+      {
+        "id": "nayoung-dm",
+        "name": "송나영",
+        "username": "",
+        "photo": "",
+        "unread": 0,
+        "preview": "악몽같다",
+        "blocked": false,
+        "messages": [
+          {
+            "date": "2026년 11월 27일 18:12"
+          },
+          {
+            "sender": "me",
+            "text": "나 어제 도운이랑 키스한 거 같은데"
+          },
+          {
+            "sender": "them",
+            "text": "?"
+          },
+          {
+            "sender": "me",
+            "text": "이거 꿈인가?"
+          },
+          {
+            "sender": "them",
+            "text": "이 얘기를 듣고 있는 내가 지금 개꿈 꾸는 거 같다"
+          },
+          {
+            "sender": "me",
+            "text": "이참에 손절해라 그냥"
+          },
+          {
+            "date": "2026년 11월 28일 01:22"
+          },
+          {
+            "sender": "me",
+            "text": "사귀기로 했어"
+          },
+          {
+            "sender": "them",
+            "text": "악몽같다"
+          }
+        ]
+      },
+      {
+        "id": "blocked-seokjun",
+        "name": "최석준",
+        "username": "",
+        "photo": "",
+        "unread": 0,
+        "preview": "너 걔랑 진짜 아무것도 없어?",
+        "blocked": true,
+        "messages": [
+          {
+            "date": "2026년 11월 19일 21:33"
+          },
+          {
+            "sender": "them",
+            "text": "바람피운 거 내가 백 번 잘못하긴 했는데"
+          },
+          {
+            "sender": "them",
+            "text": "솔직히 너도 다를 거 없잖아"
+          },
+          {
+            "sender": "them",
+            "text": "너 걔랑 진짜 아무것도 없어?"
+          }
+        ]
+      },
+      {
+        "id": "blocked-junjae",
+        "name": "정준재",
+        "username": "",
+        "photo": "",
+        "unread": 0,
+        "preview": "너 없으면 누가 베이스 쳐",
+        "blocked": true,
+        "messages": [
+          {
+            "date": "2026년 10월 4일 19:49"
+          },
+          {
+            "sender": "them",
+            "text": "영현아 그래도 교회는 나오면 안될까?"
+          },
+          {
+            "sender": "them",
+            "text": "너 없으면 누가 베이스 쳐"
+          }
+        ]
+      },
+      {
+        "id": "youngjun-dm",
+        "name": "허영준",
+        "username": "",
+        "photo": "",
+        "unread": 0,
+        "preview": "교수님들도 가는 거라 필참이랬어",
+        "blocked": false,
+        "messages": [
+          {
+            "date": "2026년 9월 22일 11:02"
+          },
+          {
+            "sender": "them",
+            "text": "제발"
+          },
+          {
+            "sender": "me",
+            "text": "만나는 사람 있다니까"
+          },
+          {
+            "sender": "them",
+            "text": "질투유발용으로 딱이네"
+          },
+          {
+            "sender": "me",
+            "text": "그리고 오늘 저녁에 도운이 공연 있어"
+          },
+          {
+            "sender": "them",
+            "text": "걔가 너 놀아준대?"
+          },
+          {
+            "sender": "me",
+            "text": "내가 놀아주러 가는 거야"
+          },
+          {
+            "sender": "them",
+            "text": "실음 오늘 공연 끝나고 찬조 온 애들이랑 뒤풀이 한다던데"
+          },
+          {
+            "sender": "them",
+            "text": "교수님들도 가는 거라 필참이랬어"
+          }
+        ]
       }
     ],
     "suggestedNames": [
