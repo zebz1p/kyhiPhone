@@ -1,0 +1,1659 @@
+
+html,
+body {
+  margin:0 !important;
+  padding:0 !important;
+  width:100% !important;
+  height:100% !important;
+  overflow:hidden !important;
+  background:#fff !important;
+}
+#ig-app,
+#ig-app * {
+  box-sizing:border-box;
+}
+#ig-app {
+  position:fixed;
+  inset:0;
+  width:100%;
+  height:100%;
+  height:100dvh;
+  z-index:9999;
+  background:#fff;
+  color:#111;
+  display:flex;
+  flex-direction:column;
+  padding-top:env(safe-area-inset-top, 0px);
+  font-family:-apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+  overflow:hidden;
+  -webkit-tap-highlight-color:transparent;
+}
+#ig-app button {
+  appearance:none;
+  -webkit-appearance:none;
+  border:0;
+  background:none;
+  color:inherit;
+  font:inherit;
+  padding:0;
+  margin:0;
+  cursor:pointer;
+}
+#ig-app button:focus-visible {
+  outline-offset:3px;
+  border-radius:8px;
+}
+#ig-app svg {
+  display:block;
+  fill:none;
+  stroke:currentColor;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
+
+
+#ig-app .ig-header {
+  height:54px;
+  flex:none;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 16px;
+  border-bottom:1px solid #efefef;
+  background:#fff;
+  z-index:10;
+}
+
+
+#ig-app .ig-wordmark {
+  width:110px;
+  height:36px;
+  display:flex;
+  align-items:center;
+  flex:none;
+}
+#ig-app .ig-wordmark img {
+  display:block;
+  width:110px !important;
+  height:36px !important;
+  max-width:none;
+  object-fit:contain;
+  object-position:left center;
+}
+#ig-app .ig-header-right svg {
+  width:26px;
+  height:26px;
+  stroke-width:2;
+}
+
+
+#ig-app .ig-main-scroll {
+  flex:1;
+  min-height:0;
+  overflow-y:auto;
+  overflow-x:hidden;
+  display:flex;
+  flex-direction:column;
+  background:#fff;
+  -webkit-overflow-scrolling:touch;
+  scrollbar-width:none;
+}
+#ig-app .ig-main-scroll::-webkit-scrollbar {
+  display:none;
+}
+
+
+#ig-app .ig-stories {
+  display:flex;
+  flex-direction:row;
+  flex-wrap:nowrap;
+  gap:10px;
+  padding:9px 14px 13px;
+  flex:none;
+  overflow-x:auto;
+  overflow-y:hidden;
+  scrollbar-width:none;
+  -webkit-overflow-scrolling:touch;
+  overscroll-behavior-x:contain;
+  border-bottom:1px solid #efefef;
+}
+#ig-app .ig-stories::-webkit-scrollbar {
+  display:none;
+}
+#ig-app .ig-story {
+  flex:0 0 76px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:5px;
+  min-width:0;
+}
+#ig-app .ig-story-label {
+  font-size:11px;
+  width:100%;
+  text-align:center;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  color:#111;
+}
+#ig-app .ig-ring {
+  position:relative;
+  width:76px;
+  height:76px;
+  border-radius:50%;
+  padding:3px;
+  flex:none;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  cursor:default;
+}
+#ig-app .ig-avatar {
+  width:100%;
+  height:100%;
+  border:3px solid white;
+  border-radius:50%;
+  position:relative;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+  flex:none;
+}
+#ig-app .ig-avatar svg {
+  width:100%;
+  height:100%;
+  fill:none;
+  stroke:none;
+}
+#ig-app .ig-avatar img {
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+
+#ig-app .ig-stories .ig-ring,
+#ig-app .ig-post-header .ig-ring {
+  pointer-events:none;
+  user-select:none;
+  -webkit-user-select:none;
+  -webkit-touch-callout:none;
+}
+
+
+#ig-app .ig-own-ring {
+  background:none;
+  position:relative;
+}
+#ig-app .ig-plus {
+  position:absolute;
+  z-index:2;
+  right:2px;
+  bottom:2px;
+  border:2px solid #fff;
+  border-radius:50%;
+  background:#0095f6;
+  color:white;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+#ig-app .ig-plus svg {
+  width:12px;
+  height:12px;
+  stroke:#fff;
+  stroke-width:2.5;
+}
+
+
+#ig-app .ig-post {
+  flex:none;
+  display:flex;
+  flex-direction:column;
+  overflow:hidden;
+  border-bottom:1px solid #efefef;
+}
+#ig-app .ig-post-header {
+  height:54px;
+  flex:none;
+  display:flex;
+  align-items:center;
+  gap:9px;
+  padding:8px 13px;
+}
+#ig-app .ig-post-header .ig-ring {
+  width:41px;
+  height:41px;
+  padding:2px;
+}
+#ig-app .ig-post-header .ig-avatar {
+  border-width:2px;
+}
+#ig-app .ig-author {
+  flex:1;
+  min-width:0;
+  display:flex;
+  flex-direction:column;
+  gap:1px;
+}
+#ig-app .ig-name-row {
+  display:flex;
+  align-items:center;
+  gap:4px;
+  font-size:14px;
+  font-weight:600;
+}
+#ig-app .ig-name {
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+#ig-app .ig-time-bullet {
+  color:#737373;
+  font-weight:400;
+  font-size:13px;
+}
+
+
+#ig-app .ig-song {
+  font-size:12px;
+  display:flex;
+  align-items:center;
+  gap:4px;
+  min-width:0;
+}
+#ig-app .ig-song svg {
+  width:12px;
+  height:12px;
+  flex:none;
+  fill:currentColor;
+  stroke:none;
+}
+#ig-app .ig-song span {
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+#ig-app .ig-more {
+  font-size:20px;
+  letter-spacing:1px;
+  padding-left:8px;
+  font-weight:bold;
+}
+
+
+#ig-app .ig-photo {
+  position:relative;
+  width:100%;
+  min-height:300px;
+  background:#f1f1f3;
+  overflow:hidden;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+#ig-app .ig-photo img {
+  width:100%;
+  height:auto;
+  display:block;
+  object-fit:cover;
+}
+
+
+#ig-app #ig-photo {
+  display:block;
+  min-height:0 !important;
+  height:auto !important;
+  flex:none;
+  padding:0;
+  line-height:0;
+}
+#ig-app #ig-photo img {
+  display:block;
+  width:100% !important;
+  height:auto !important;
+  max-height:none !important;
+  margin:0 !important;
+}
+
+
+#ig-app .ig-post-footer {
+  flex:none;
+  padding:12px 14px 14px;
+}
+#ig-app .ig-actions {
+  display:flex;
+  gap:16px;
+  align-items:center;
+  margin-bottom:8px;
+}
+#ig-app .ig-actions svg {
+  width:26px;
+  height:26px;
+  stroke-width:2;
+}
+#ig-app .ig-liked svg {
+  color:#ff3040;
+}
+#ig-app .ig-likes-text {
+  display:block;
+  margin-bottom:6px;
+}
+#ig-app .ig-caption {
+  font-size:14px;
+  line-height:1.45;
+  overflow:hidden;
+  display:-webkit-box;
+  -webkit-line-clamp:2;
+  -webkit-box-orient:vertical;
+  overflow-wrap:anywhere;
+}
+#ig-app .ig-caption strong {
+  font-weight:650;
+  margin-right:6px;
+}
+
+
+#ig-app .ig-bottom {
+  flex:none;
+  padding:6px 14px calc(10px + env(safe-area-inset-bottom, 0px));
+  background:#fff;
+  border-top:1px solid #efefef;
+  z-index:10;
+}
+#ig-app .ig-nav {
+  height:50px;
+  display:grid;
+  grid-template-columns:repeat(5, 1fr);
+  align-items:center;
+}
+#ig-app .ig-nav-item {
+  height:100%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+#ig-app .ig-nav-item svg {
+  width:27px;
+  height:27px;
+  stroke-width:1.9;
+}
+#ig-app .ig-nav-item .ig-avatar {
+  width:28px;
+  height:28px;
+  border:0;
+}
+@media (max-height: 700px) {
+  #ig-app .ig-header {
+  height:46px;
+}
+  #ig-app .ig-stories {
+  padding-top:4px;
+  padding-bottom:8px;
+}
+  #ig-app .ig-ring {
+  width:62px;
+  height:62px;
+}
+  #ig-app .ig-post-header {
+  height:50px;
+}
+  #ig-app .ig-post-footer {
+  padding-top:9px;
+  padding-bottom:9px;
+}}
+#ig-app [hidden] {
+  display:none !important;
+}
+#ig-app button:focus-visible {
+  outline:none;
+}
+#ig-app button:disabled {
+  opacity:1;
+  cursor:default;
+}
+#ig-app .ig-stories .ig-story[role="button"] {
+  cursor:pointer;
+}
+#ig-app .ig-stories .ig-story[role="button"] .ig-ring {
+  pointer-events:auto;
+}
+#ig-app .detail-panel {
+  display:flex;
+  flex-direction:column;
+  background:white;
+}
+#ig-app .detail-panel svg,
+#ig-app .overlay svg {
+  width:24px;
+  height:24px;
+  stroke-width:1.8;
+  flex:none;
+}
+#ig-app .detail-head {
+  height:60px;
+  flex:none;
+  display:flex;
+  align-items:center;
+  padding:0 16px;
+  gap:13px;
+  border-bottom:1px solid #f0f1f3;
+  position:relative;
+}
+#ig-app .detail-head > strong {
+  font-size:20px;
+  flex:1;
+  text-align:center;
+}
+#ig-app .detail-head .head-title {
+  flex:1;
+  font-size:17px;
+  font-weight:650;
+}
+#ig-app .detail-head small {
+  display:block;
+  color:#747d87;
+  font-size:12px;
+  font-weight:400;
+  margin-top:2px;
+}
+#ig-app .detail-head button {
+  display:grid;
+  place-items:center;
+  min-width:30px;
+  min-height:40px;
+}
+#ig-app .detail-body {
+  flex:1;
+  min-height:0;
+  overflow:auto;
+  scrollbar-width:none;
+  overscroll-behavior:contain;
+}
+#ig-app .detail-body::-webkit-scrollbar {
+  display:none;
+}
+#ig-app .face {
+  width:44px;
+  height:44px;
+  border-radius:50%;
+  overflow:hidden;
+  display:block;
+  flex:none;
+  background:#f0f2f5;
+}
+#ig-app .face > img,
+#ig-app .face > svg {
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+  stroke:none;
+}
+#ig-app .soft-search {
+  margin:12px 14px;
+  background:#f0f1f4;
+  color:#737b83;
+  border-radius:25px;
+  height:44px;
+  display:flex;
+  align-items:center;
+  gap:9px;
+  padding:0 15px;
+  font-size:16px;
+}
+#ig-app .soft-search svg {
+  width:18px;
+  height:18px;
+}
+#ig-app .note {
+  padding:34px 18px 18px;
+  position:relative;
+  width:112px;
+  text-align:center;
+  color:#777;
+  font-size:12px;
+}
+#ig-app .note .face {
+  width:76px;
+  height:76px;
+  margin:auto auto 8px;
+}
+#ig-app .note-bubble {
+  position:absolute;
+  top:8px;
+  left:12px;
+  white-space:nowrap;
+  background:#fff;
+  border-radius:22px;
+  box-shadow:0 2px 12px #0001;
+  padding:10px;
+  font-size:12px;
+  max-width:112px;
+  text-overflow:ellipsis;
+}
+#ig-app .section-label {
+  display:flex;
+  justify-content:space-between;
+  padding:16px;
+  font-weight:650;
+  font-size:16px;
+}
+#ig-app .section-label span {
+  font-size:12px;
+  color:#777;
+}
+#ig-app .dm-row {
+  width:100%;
+  display:flex;
+  align-items:center;
+  gap:13px;
+  padding:12px 16px;
+  text-align:left;
+}
+#ig-app .dm-row .face {
+  width:55px;
+  height:55px;
+}
+#ig-app .dm-row-copy {
+  flex:1;
+  min-width:0;
+}
+#ig-app .dm-row-copy strong {
+  display:block;
+  font-size:15px;
+  font-weight:500;
+}
+#ig-app .dm-row-copy small {
+  display:block;
+  font-size:13px;
+  color:#7b8189;
+  margin-top:4px;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+#ig-app .unread-dot {
+  width:8px;
+  height:8px;
+  border-radius:50%;
+  background:#5d5ef0;
+  margin:0 8px;
+}
+#ig-app .profile-summary {
+  padding:20px 16px 17px;
+}
+#ig-app .profile-counts {
+  display:flex;
+  justify-content:space-between;
+  margin-bottom:24px;
+}
+#ig-app .profile-photo {
+  position:relative;
+}
+#ig-app .profile-photo .face {
+  width:85px;
+  height:85px;
+}
+#ig-app .profile-stat {
+  font-size:13px;
+  flex:1;
+}
+#ig-app .profile-stat strong {
+  display:block;
+  font-size:17px;
+}
+#ig-app .profile-buttons {
+  display:flex;
+  gap:5px;
+}
+#ig-app .profile-buttons button {
+  background:#eff0f4;
+  border-radius:8px;
+  padding:10px 4px;
+  font-size:13px;
+  font-weight:600;
+  flex:1;
+}
+#ig-app .profile-buttons button:last-child {
+  flex:0 0 34px;
+  display:grid;
+  place-items:center;
+}
+#ig-app .profile-tabs {
+  display:flex;
+  justify-content:space-around;
+  border-bottom:1px solid #eee;
+  height:48px;
+}
+#ig-app .profile-tabs span {
+  display:grid;
+  place-items:center;
+  color:#737d85;
+}
+#ig-app .profile-tabs span:first-child {
+  color:#111;
+  border-bottom:2px solid #111;
+}
+#ig-app .profile-grid {
+  display:grid;
+  grid-template-columns:repeat(3, 1fr);
+  gap:2px;
+}
+#ig-app .profile-grid button {
+  aspect-ratio:3/4;
+  overflow:hidden;
+  background:#f2f3f5;
+}
+#ig-app .profile-grid img {
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+#ig-app .post-detail-img {
+  display:block;
+  width:100%;
+  max-height:65vh;
+  object-fit:contain;
+  background:#f4f4f4;
+}
+#ig-app .post-detail-copy {
+  padding:12px 14px;
+  font-size:14px;
+  line-height:1.65;
+}
+#ig-app .post-detail-actions {
+  display:flex;
+  gap:15px;
+  align-items:center;
+  margin-bottom:8px;
+}
+#ig-app .post-detail-actions button {
+  display:flex;
+  align-items:center;
+  gap:5px;
+}
+#ig-app .red {
+  color:#ff003d;
+}
+#ig-app .red svg {
+  fill:currentColor;
+}
+#ig-app .empty-profile {
+  text-align:center;
+  padding:70px 20px;
+  font-size:17px;
+}
+#ig-app .empty-profile p {
+  color:#737b84;
+  font-size:14px;
+}
+#ig-app .thread-intro {
+  text-align:center;
+  padding:23px 16px 14px;
+}
+#ig-app .thread-intro .face {
+  width:90px;
+  height:90px;
+  margin:0 auto 12px;
+}
+#ig-app .thread-intro button {
+  background:#eff1f4;
+  padding:9px 17px;
+  border-radius:9px;
+  font-weight:600;
+}
+#ig-app .thread-date {
+  text-align:center;
+  font-size:11px;
+  color:#79838e;
+  margin:22px 0 16px;
+}
+#ig-app .dm-message {
+  display:flex;
+  align-items:flex-end;
+  gap:8px;
+  padding:0 12px;
+}
+#ig-app .dm-message .face {
+  width:26px;
+  height:26px;
+}
+#ig-app .dm-message.me {
+  justify-content:flex-end;
+}
+#ig-app .dm-bubble {
+  background:#eff1f4;
+  border-radius:20px;
+  padding:10px 13px;
+  max-width:78%;
+  font-size:15px;
+  line-height:1.45;
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+}
+#ig-app .dm-message.me .dm-bubble {
+  background:#7241fa;
+  color:#fff;
+  border-bottom-right-radius:6px;
+}
+#ig-app .dm-shared {
+  max-width:74%;
+  border-radius:18px;
+  overflow:hidden;
+  background:#eff1f4;
+}
+#ig-app .dm-shared img {
+  display:block;
+}
+#ig-app .dm-shared div {
+  padding:12px;
+  font-size:13px;
+}
+#ig-app .dm-form {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin:10px 9px max(10px, env(safe-area-inset-bottom));
+  padding:6px;
+  background:#eeeef0;
+  border-radius:28px;
+}
+#ig-app .dm-form input {
+  min-width:0;
+  width:0;
+  flex:1;
+  border:0;
+  outline:0;
+  background:none;
+  font:inherit;
+  font-size:16px;
+}
+#ig-app .dm-form button {
+  display:grid;
+  place-items:center;
+}
+#ig-app .dm-form .camera-button {
+  background:#5c54ff;
+  color:#fff;
+  width:35px;
+  height:35px;
+  border-radius:50%;
+}
+#ig-app .dm-form .submit {
+  color:#5547ef;
+  font-size:13px;
+  font-weight:650;
+  padding:0 9px;
+}
+#ig-app .overlay {
+  position:absolute;
+  inset:0;
+  z-index:30;
+  display:flex;
+  flex-direction:column;
+}
+#ig-app .comment-overlay {
+  justify-content:stretch;
+}
+#ig-app .comment-dismiss {
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+}
+#ig-app .comment-sheet {
+  position:relative;
+  flex-direction:column;
+  background:#fff;
+  overflow:hidden;
+}
+#ig-app .sheet-handle {
+  width:34px;
+  height:4px;
+  background:#767e85;
+  border-radius:3px;
+  margin:14px auto 8px;
+  flex:none;
+}
+#ig-app .comment-title {
+  text-align:center;
+  padding:8px 16px 19px;
+  font-weight:700;
+  border-bottom:1px solid #eee;
+  position:relative;
+}
+#ig-app .comment-title button {
+  position:absolute;
+  right:18px;
+}
+#ig-app .comment-list {
+  overflow:auto;
+  flex:1;
+  min-height:0;
+  padding:15px 14px;
+  scrollbar-width:none;
+}
+#ig-app .comment-sort {
+  color:#737d87;
+  font-size:12px;
+  margin-bottom:22px;
+}
+#ig-app .comment-row {
+  display:flex;
+  align-items:flex-start;
+}
+#ig-app .comment-row .face {
+  width:33px;
+  height:33px;
+}
+#ig-app .comment-text {
+  flex:1;
+  overflow-wrap:anywhere;
+}
+#ig-app .comment-text small {
+  color:#76808a;
+  font-size:11px;
+  margin-left:4px;
+}
+#ig-app .comment-text button {
+  color:#737c85;
+  font-size:12px;
+  margin-right:13px;
+}
+#ig-app .comment-heart {
+  color:#7a828a;
+}
+#ig-app .reaction-row {
+  justify-content:space-around;
+  padding:12px 9px;
+  border-top:1px solid #eee;
+  font-size:24px;
+}
+#ig-app .comment-form {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:0 14px max(13px, env(safe-area-inset-bottom));
+  flex:none;
+}
+#ig-app .comment-input-wrap {
+  display:flex;
+  align-items:center;
+  border:1px solid #e1e5e9;
+  border-radius:28px;
+  padding:11px;
+  gap:12px;
+  flex:1;
+  min-width:0;
+}
+#ig-app .comment-form input {
+  width:0;
+  flex:1;
+  min-width:0;
+  border:0;
+  outline:none;
+  font:inherit;
+  font-size:16px;
+}
+#ig-app .comment-form .post-comment {
+  color:#514cff;
+  font-size:13px;
+  font-weight:600;
+}
+#ig-app .story-overlay {
+  background:#0c0f12;
+  color:white;
+}
+#ig-app .story-stage {
+  flex:1;
+  min-height:0;
+  position:relative;
+  border-radius:8px;
+  overflow:hidden;
+  background:#20242a;
+}
+#ig-app .story-image {
+  position:absolute;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center;
+}
+#ig-app .story-stage:after {
+  content:"";
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  background:linear-gradient(#0005, transparent 23%, transparent 80%, #0002);
+}
+#ig-app .story-bars {
+  position:absolute;
+  left:8px;
+  right:8px;
+  top:8px;
+  display:flex;
+  gap:3px;
+  z-index:3;
+}
+#ig-app .story-bars span {
+  height:2px;
+  flex:1;
+  background:#ffffff66;
+  border-radius:2px;
+  overflow:hidden;
+}
+#ig-app .story-bars i {
+  display:block;
+  height:100%;
+  background:#fff;
+  width:0;
+}
+#ig-app .story-head {
+  position:absolute;
+  left:12px;
+  right:12px;
+  top:19px;
+  display:flex;
+  align-items:center;
+  gap:9px;
+  z-index:4;
+  font-size:13px;
+}
+#ig-app .story-head .face {
+  width:31px;
+  height:31px;
+}
+#ig-app .story-head small {
+  color:#ddd;
+  flex:1;
+}
+#ig-app .story-head button {
+  width:30px;
+  height:35px;
+  display:grid;
+  place-items:center;
+}
+#ig-app .story-caption {
+  position:absolute;
+  z-index:3;
+  left:12%;
+  right:12%;
+  top:60%;
+  text-align:center;
+  white-space:pre-wrap;
+  font-size:15px;
+  text-shadow:0 1px 6px #0008;
+  pointer-events:none;
+}
+#ig-app .story-tap {
+  position:absolute;
+  top:65px;
+  bottom:0;
+  width:50%;
+  z-index:2;
+}
+#ig-app .story-tap.next {
+  right:0;
+}
+#ig-app .story-tap.prev {
+  left:0;
+}
+#ig-app .story-form {
+  display:flex;
+  align-items:center;
+  gap:16px;
+  padding:12px 15px max(18px, env(safe-area-inset-bottom));
+  flex:none;
+}
+#ig-app .story-form input {
+  min-width:0;
+  width:0;
+  flex:1;
+  background:none;
+  color:white;
+  border:1px solid #fff;
+  border-radius:999px;
+  padding:12px 15px;
+  font:inherit;
+  font-size:16px;
+  outline:none;
+}
+#ig-app .story-form input::placeholder {
+  color:#fff;
+  opacity:1;
+}
+#ig-app .story-form button {
+  display:grid;
+  place-items:center;
+}
+#ig-app .toast {
+  position:absolute;
+  bottom:85px;
+  left:50%;
+  transform:translateX(-50%);
+  z-index:45;
+  background:#222e;
+  color:#fff;
+  border-radius:20px;
+  padding:10px 18px;
+  font-size:13px;
+  pointer-events:none;
+  white-space:nowrap;
+}
+#ig-app .face {
+  position:relative;
+}
+#ig-app .ig-nav-item[aria-current="page"] {
+  color:#080808;
+}
+#ig-app .ig-nav-item[aria-current="page"] .ig-avatar {
+  outline-offset:3px;
+}
+#ig-app .note-bubble {
+  z-index:2;
+  overflow:visible;
+}
+#ig-app .note {
+  padding-top:60px;
+}
+#ig-app .profile-photo .note-bubble {
+  left:-2px;
+  max-width:112px;
+  font-size:11px;
+  padding:9px 11px;
+}
+#ig-app .profile-counts {
+  padding-top:30px;
+  align-items:center;
+  gap:17px;
+}
+#ig-app .profile-info {
+  flex:1;
+  min-width:0;
+}
+.profile-real-name {
+  display:block;
+  font-size:14px;
+  font-weight:650;
+  margin-bottom:14px;
+}
+#ig-app .profile-stats {
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+}
+#ig-app .profile-stats .profile-stat {
+  font-size:12px;
+}
+#ig-app .profile-stats strong {
+  font-size:16px;
+}
+#ig-app .ig-nav-item[aria-current="page"] .ig-avatar {
+  outline:0;
+  border:1.5px solid #111;
+  width:31px;
+  height:31px;
+  background:#f0f2f5;
+}
+#ig-app .ig-nav-item .ig-avatar svg {
+  width:100%;
+  height:100%;
+}
+#ig-app .post-title-head {
+  height:51px;
+}
+#ig-app .post-title-head > strong {
+  font-size:15px;
+}
+#ig-app .post-author-head {
+  height:53px;
+  gap:10px;
+}
+#ig-app .post-author-head > b {
+  font-size:14px;
+  font-weight:600;
+}
+#ig-app .post-author-head .face {
+  width:32px;
+  height:32px;
+}
+#ig-app .liked-by {
+  display:flex;
+  align-items:center;
+  gap:6px;
+  font-size:12px;
+  line-height:1.4;
+  margin:12px 0 7px;
+}
+#ig-app .liked-by .face {
+  width:22px;
+  height:22px;
+}
+#ig-app button.red,
+#ig-app .comment-heart.red {
+  color:#ff3040;
+}
+#ig-app button.red svg {
+  fill:#ff3040;
+  stroke:#ff3040;
+}
+#ig-app .ig-action:not(.ig-liked) svg path {
+  fill:none;
+  stroke:currentColor;
+  stroke-width:2;
+}
+#ig-app .profile-tabs span {
+  width:50%;
+}
+#ig-app .note-bubble::before {
+  content:"";
+  position:absolute;
+  left:16px;
+  bottom:-6px;
+  width:15px;
+  height:13px;
+  background:#fff;
+  border-radius:0 0 12px 12px;
+  transform:rotate(-15deg);
+}
+#ig-app .note-bubble::after {
+  content:"";
+  position:absolute;
+  left:25px;
+  bottom:-17px;
+  width:7px;
+  height:7px;
+  border-radius:50%;
+  background:#fff;
+}
+#ig-app .profile-photo .note-bubble {
+  top:-28px;
+}
+#ig-app .profile-buttons button:last-child svg {
+  width:22px;
+  height:22px;
+}
+#ig-app .detail-panel {
+  flex:1 1 0;
+  min-width:0;
+  min-height:0;
+  overflow:hidden;
+}
+#ig-app #thread-body {
+  flex:1 1 0;
+  min-height:0;
+  overflow-x:hidden;
+  overflow-y:auto;
+  overflow-anchor:none;
+  scroll-padding-bottom:12px;
+}
+#ig-app .dm-form {
+  position:relative;
+  z-index:2;
+  flex:0 0 auto;
+  min-width:0;
+}
+#ig-app.keyboard-open .dm-form {
+  margin-bottom:8px;
+}
+#ig-app .dm-shared {
+  width:min(74%, 280px);
+  flex:none;
+}
+#ig-app .dm-shared img {
+  width:100%;
+  height:auto;
+  aspect-ratio:1;
+  object-fit:cover;
+}
+#ig-app .head-title {
+  min-width:0;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+@media (max-width: 360px) {
+  #ig-app .dm-form {
+  gap:7px;
+}
+  #ig-app .dm-form button svg {
+  width:21px;
+  height:21px;
+}}
+#ig-app .ig-actions,
+#ig-app .post-detail-actions {
+  gap:16px;
+}
+#ig-app .ig-actions .ig-action,
+#ig-app .post-detail-actions button {
+  display:inline-flex;
+  align-items:center;
+  gap:4px;
+  width:auto;
+  flex:none;
+  font-size:13px;
+  font-weight:650;
+}
+#ig-app .action-count {
+  font-size:13px;
+  font-weight:650;
+  color:#111;
+  line-height:1;
+}
+#ig-app .ig-actions svg,
+#ig-app .post-detail-actions svg {
+  width:24px;
+  height:24px;
+  flex:none;
+}
+#ig-app .ig-liked svg {
+  fill:#ff3040;
+  stroke:#ff3040;
+}
+#ig-app .inline-user {
+  display:inline;
+  padding:0;
+  background:none;
+  font:inherit;
+  font-weight:600;
+  line-height:inherit;
+}
+#ig-app .author-badge {
+  font-size:11px;
+  color:#737373;
+  margin-left:6px;
+  font-weight:500;
+}
+#ig-app .edit-comment {
+  margin-left:14px;
+}
+#ig-app .ig-likes-text {
+  font-size:13px;
+  font-weight:400;
+}
+#ig-app .muted-time {
+  font-size:11px;
+  color:#777;
+  margin-top:7px;
+}
+#ig-app [data-yh-profile] {
+  cursor:pointer;
+  pointer-events:auto;
+}
+#ig-app .ig-ring:has([data-yh-profile]) {
+  pointer-events:auto;
+}
+#ig-app .post-carousel {
+  display:flex;
+  overflow-x:auto;
+  scroll-snap-type:x mandatory;
+  scrollbar-width:none;
+  width:100%;
+  overscroll-behavior-x:contain;
+}
+#ig-app .post-carousel::-webkit-scrollbar {
+  display:none;
+}
+#ig-app .photo-slide {
+  flex:0 0 100%;
+  min-width:0;
+  position:relative;
+  scroll-snap-align:start;
+  scroll-snap-stop:always;
+}
+#ig-app .photo-slide img {
+  display:block;
+  width:100%;
+  height:auto;
+  max-width:none;
+}
+#ig-app .carousel-host {
+  display:block !important;
+  height:auto !important;
+  overflow:hidden;
+}
+#ig-app .photo-number {
+  position:absolute;
+  right:12px;
+  top:12px;
+  background:#0009;
+  border-radius:14px;
+  color:#fff;
+  font-size:12px;
+  padding:5px 9px;
+}
+#ig-app .profile-buttons .following-button {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:5px;
+  white-space:nowrap;
+  line-height:18px;
+}
+#ig-app .following-button svg {
+  display:block;
+  flex:0 0 14px;
+}
+#ig-app .profile-buttons svg {
+  width:14px;
+  height:14px;
+  vertical-align:middle;
+}
+
+
+#ig-app .thread-head {
+  gap:10px;
+}
+#ig-app .thread-head .face {
+  width:32px;
+  height:32px;
+}
+#ig-app .thread-head .head-title {
+  font-size:15px;
+  line-height:19px;
+  font-weight:650;
+}
+#ig-app .thread-head .head-title small {
+  font-size:12px;
+  line-height:16px;
+  margin-top:1px;
+  font-weight:400;
+}
+#ig-app .thread-intro h2 {
+  font-size:18px;
+  line-height:24px;
+  font-weight:650;
+  margin:0 0 4px;
+}
+#ig-app .thread-intro .thread-username {
+  font-size:14px;
+  line-height:20px;
+  color:#73777e;
+  margin-bottom:20px;
+}
+#ig-app .thread-intro button {
+  font-size:12px;
+}
+#ig-app .dm-message {
+  margin-bottom:12px;
+}
+#ig-app .dm-message.group-next {
+  margin-bottom:2px;
+}
+#ig-app .dm-message .dm-bubble {
+  border-radius:22px;
+  padding:9px 13px;
+  line-height:1.4;
+}
+#ig-app .dm-message.me .dm-bubble {
+  border-radius:22px;
+}
+#ig-app .dm-message.group-prev:not(.me) .dm-bubble {
+  border-top-left-radius:4px;
+}
+#ig-app .dm-message.group-next:not(.me) .dm-bubble {
+  border-bottom-left-radius:4px;
+}
+#ig-app .dm-message.me.group-prev .dm-bubble {
+  border-top-right-radius:4px;
+}
+#ig-app .dm-message.me.group-next .dm-bubble {
+  border-bottom-right-radius:4px;
+}
+#ig-app .dm-message.group-next > .face {
+  visibility:hidden;
+}
+
+
+#ig-app .comment-text {
+  min-width:0;
+  font-size:14px;
+  line-height:1.4;
+}
+#ig-app .comment-meta {
+  display:flex;
+  align-items:baseline;
+  flex-wrap:wrap;
+  gap:4px;
+  line-height:17px;
+}
+#ig-app .comment-meta .comment-username,
+#ig-app .comment-meta .inline-user {
+  font-size:12px;
+  font-weight:600;
+  line-height:17px;
+  margin:0;
+  color:#25292d;
+}
+#ig-app .comment-meta .comment-age,
+#ig-app .comment-meta .comment-author-badge {
+  font-size:12px;
+  font-weight:400;
+  color:#747980;
+}
+#ig-app .comment-text p {
+  margin:4px 0 7px;
+  font-size:14px;
+  line-height:19px;
+}
+#ig-app .comment-options {
+  display:flex;
+  align-items:center;
+  gap:18px;
+}
+#ig-app .comment-options button,
+#ig-app .comment-edit-label {
+  font-size:12px;
+  font-weight:500;
+  line-height:17px;
+  color:#737980;
+  margin:0;
+  padding:0;
+}
+#ig-app .comment-edit-label {
+  cursor:default;
+}
+#ig-app .comment-mention {
+  color:#3648c9;
+}
+#ig-app .comment-row {
+  gap:9px;
+  margin-bottom:17px;
+}
+#ig-app .comment-row > .face {
+  width:32px;
+  height:32px;
+}
+#ig-app .comment-row.reply {
+  padding-left:41px;
+}
+#ig-app .comment-row.reply > .face {
+  width:25px;
+  height:25px;
+}
+#ig-app .comment-heart {
+  align-self:center;
+  margin-left:7px;
+}
+#ig-app .comment-heart svg {
+  width:19px;
+  height:19px;
+  stroke-width:1.8;
+}
+#ig-app .ig-post-header > .ig-ring .face {
+  width:100%;
+  height:100%;
+}
+#ig-app .ig-post-header > .ig-ring {
+  pointer-events:auto;
+}
+#ig-app .ig-post-header .inline-user {
+  font-size:14px;
+}
+
+#ig-app .story-head .story-profile {
+  width:31px;
+  height:31px;
+  min-width:31px;
+  padding:0;
+  border:0;
+  border-radius:50%;
+  overflow:hidden;
+  flex:none;
+}
+
+[hidden] {
+  display:none !important;
+}
+
+
+#ig-app .ig-ring {
+  background:linear-gradient(35deg,#ffbd40 5%,#fc354f 48%,#c62bb4 85%);
+}
+#ig-app .ig-avatar {
+  background:#f0f2f5;
+}
+#ig-app .ig-avatar > svg {
+  background:#f0f2f5;
+  border-radius:50%;
+}
+#ig-app .ig-stories .ig-own-ring {
+  background:transparent;
+}
+#ig-app .ig-stories .seen .ig-ring {
+  background:#c9cbce;
+}
+#ig-app .ig-stories .ig-story {
+  flex-basis:90px;
+  gap:6px;
+}
+#ig-app .ig-stories .ig-ring {
+  width:86px;
+  height:86px;
+  padding:3px;
+}
+#ig-app .ig-stories .ig-avatar {
+  border:3px solid #fff;
+}
+#ig-app .ig-stories .ig-story-label {
+  font-size:12px;
+}
+#ig-app .ig-stories {
+  padding-top:10px;
+  padding-bottom:14px;
+}
+#ig-app .ig-plus {
+  width:25px;
+  height:25px;
+}
+
+
+#ig-app .comment-sheet {
+  min-height:0;
+  flex-shrink:1;
+}
+#ig-app .comment-list {
+  overscroll-behavior:contain;
+  -webkit-overflow-scrolling:touch;
+}
+#ig-app .comment-title, #ig-app .reaction-row {
+  flex:none;
+}
+#ig-app.keyboard-open .comment-sheet {
+  height:100%;
+  max-height:100%;
+}
+
+#ig-app .comment-overlay {
+  background:#fff;
+}
+#ig-app .comment-sheet {
+  width:100%;
+  flex:1;
+  height:100%;
+  max-height:100%;
+  border-radius:0;
+}
+#ig-app .comment-title {
+  padding-top:20px;
+}
+#ig-app .comment-title button {
+  top:17px;
+}
+#ig-app .ig-stories .ig-story .ig-own-ring {
+  background:transparent;
+}
+
+
+#ig-app .comment-sheet {
+  display:grid;
+  grid-template-rows:auto minmax(0, 1fr) auto auto;
+}
+#ig-app .reaction-row {
+  display:flex;
+  min-height:53px;
+}
+#ig-app .comment-form {
+  min-height:60px;
+  overflow-anchor:none;
+}
+#ig-app .comment-input-wrap {
+  min-height:46px;
+}
+#ig-app .comment-overlay, #ig-app .comment-list {
+  overflow-anchor:none;
+}
+
+
+#ig-app .story-overlay .story-stage {
+  position:absolute;
+  inset:0;
+  border-radius:0;
+}
+#ig-app .story-overlay .story-image {
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+#ig-app .story-overlay .story-form {
+  position:absolute;
+  left:0;
+  right:0;
+  bottom:22px;
+  z-index:4;
+  background:transparent;
+}
+#ig-app .note .note-photo {
+  position:relative;
+  width:76px;
+  height:76px;
+  margin:0 auto 8px;
+}
+#ig-app .note .note-photo > .face {
+  width:100%;
+  height:100%;
+  margin:0;
+}
+#ig-app .note .note-photo .note-bubble {
+  top:-28px;
+  left:-2px;
+  font-size:11px;
+  padding:9px 11px;
+}
+#ig-app .ig-post-header > .ig-ring { padding:1.5px; }
+#ig-app .ig-post-header > .ig-ring.ig-no-story { background:transparent; }
+#ig-app .ig-feed-face { display:block; width:100%; height:100%; padding:2px; background:#fff; border-radius:50%; }
+#ig-app .ig-feed-face .face { display:block; width:100%; height:100%; border-radius:50%; overflow:hidden; }
+#ig-app .dm-blocked-footer { flex:none; border-top:1px solid #eee; padding:14px 16px 20px; text-align:center; background:#fff; }
+#ig-app .dm-blocked-footer strong { font-size:14px; line-height:1.5; }
+#ig-app .dm-blocked-footer p { margin:4px 0 16px; font-size:11px; line-height:1.5; color:#85888b; }
+#ig-app .dm-blocked-footer > div { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+#ig-app .dm-blocked-footer button { height:34px; background:#f0f1f4; border-radius:7px; font-weight:600; font-size:13px; opacity:1; }
+#ig-app .dm-blocked-footer .blocked-delete { background:transparent; color:#ef2222; }
+

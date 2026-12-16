@@ -1,0 +1,2434 @@
+:root {
+  --blue: #007aff;
+  --blue-soft: #eaf3ff;
+  --ink: #101114;
+  --muted: #8e8e93;
+  --divider: #e5e5ea;
+  --bg: #f2f2f7;
+  --red: #ff3b30;
+  --white: #ffffff;
+}
+* {
+  box-sizing: border-box;
+}
+html,
+body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  background: var(--bg);
+}
+body,
+button,
+input {
+  font-family:
+    -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Helvetica Neue",
+    Arial, sans-serif;
+  color: var(--ink);
+}
+button {
+  border: 0;
+  background: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  font: inherit;
+}
+button:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+button:active {
+  opacity: 0.78;
+}
+svg {
+  display: block;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+#app {
+  width: 100%;
+  height: 100%;
+  height: 100dvh;
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--bg);
+}
+.shell {
+  max-width: 540px;
+  width: 100%;
+  margin: 0 auto;
+}
+.top-wrap {
+  flex: none;
+  background: #fff;
+  border-bottom: 1px solid var(--divider);
+}
+.head-main {
+  height: 107px;
+  padding: 3px 20px 15px;
+}
+.head-line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 43px;
+}
+.text-control {
+  color: var(--blue);
+  font-size: 16px;
+  padding: 8px 3px;
+  font-weight: 450;
+}
+.segmented {
+  display: flex;
+  background: #f0f0f3;
+  padding: 3px;
+  border-radius: 10px;
+  gap: 2px;
+  min-width: 158px;
+}
+.segmented button {
+  font-size: 13px;
+  font-weight: 630;
+  padding: 7px 13px;
+  border-radius: 8px;
+  flex: 1;
+  color: #67686e;
+}
+.segmented button.on {
+  color: #101114;
+  background: #fff;
+  box-shadow: 0 1px 2px #10111415;
+}
+.header-large {
+  font-size: 33px;
+  letter-spacing: -1.5px;
+  line-height: 44px;
+  font-weight: 770;
+  margin: 8px 0 0;
+}
+.subhead {
+  height: 55px;
+  padding: 4px 19px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.back-button {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  color: var(--blue);
+  font-size: 16px;
+  font-weight: 470;
+  min-height: 39px;
+  max-width: 75%;
+}
+.back-button svg {
+  height: 22px;
+  width: 22px;
+  stroke-width: 2.3;
+  flex: none;
+}
+.subhead-title {
+  font-size: 16px;
+  font-weight: 670;
+  letter-spacing: -0.3px;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+.subhead-right {
+  height: 39px;
+  width: 43px;
+  display: grid;
+  place-items: center;
+  color: var(--blue);
+}
+.subhead-right svg {
+  width: 20px;
+  height: 20px;
+}
+#content {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  background: #fff;
+  scrollbar-width: none;
+}
+#content::-webkit-scrollbar {
+  display: none;
+}
+.call-list {
+  padding: 0 0 9px;
+  background: #fff;
+}
+.call-row {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  text-align: left;
+  gap: 13px;
+  padding: 0 20px;
+  min-height: 73px;
+  background: #fff;
+}
+.call-row:active {
+  background: #f5f7fa;
+}
+.avatar {
+  width: 45px;
+  height: 45px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  background: #e8f2ff;
+  border-radius: 50%;
+  color: #1762bc;
+  font-size: 16px;
+  font-weight: 620;
+  letter-spacing: -1px;
+}
+.avatar.dw {
+  background: #ddebff;
+  color: #0761cd;
+}
+.avatar.company {
+  background: #e9eef7;
+  color: #4d719d;
+}
+.avatar.family {
+  background: #edf3fc;
+  color: #4c77b2;
+}
+.call-row-body {
+  border-bottom: 1px solid var(--divider);
+  height: 73px;
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
+  align-items: center;
+}
+.call-row:last-child .call-row-body {
+  border-bottom: 0;
+}
+.call-name {
+  font-size: 16.5px;
+  letter-spacing: -0.4px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  line-height: 1.5;
+}
+.call-name.missed {
+  color: var(--red);
+}
+.call-caption {
+  font-size: 12px;
+  color: #929398;
+  margin-top: 3px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+}
+.call-caption svg {
+  width: 13px;
+  height: 13px;
+  stroke-width: 2;
+}
+.call-row-right {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex: none;
+  min-width: 0;
+}
+.call-date {
+  font-size: 13px;
+  color: #8e8e93;
+  white-space: nowrap;
+  letter-spacing: -0.3px;
+}
+.delete-circle {
+  width: 26px;
+  height: 26px;
+  color: #ff3b30;
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+.delete-circle svg {
+  width: 22px;
+  height: 22px;
+}
+.empty {
+  padding: 60px 25px;
+  text-align: center;
+  color: #9898a0;
+  font-size: 14px;
+  line-height: 1.7;
+}
+.empty h3 {
+  color: #3b3b40;
+  font-weight: 680;
+  margin: 0 0 9px;
+  font-size: 18px;
+}
+.footer {
+  flex: none;
+  height: calc(76px + env(safe-area-inset-bottom, 0px));
+  background: #f9f9fb;
+  border-top: 1px solid #e3e3e8;
+  padding: 8px 13px calc(7px + env(safe-area-inset-bottom, 0px));
+  display: block;
+}
+.footer .shell {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  height: 100%;
+}
+.tab {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  color: #92949a;
+  font-size: 10px;
+  line-height: 13px;
+  font-weight: 500;
+  border-radius: 12px;
+}
+.tab svg {
+  width: 25px;
+  height: 25px;
+  stroke-width: 1.8;
+}
+.tab.active {
+  color: var(--blue);
+  font-weight: 650;
+}
+.tab:active {
+  background: #eaf1fa;
+}
+.record-detail {
+  background: #f2f2f7;
+  min-height: 100%;
+  padding-bottom: 30px;
+}
+.detail-hero {
+  background: var(--bg);
+  padding: 24px 20px 17px;
+  text-align: center;
+}
+.big-avatar {
+  width: 92px;
+  height: 92px;
+  border-radius: 50%;
+  background: #e1edfc;
+  display: grid;
+  place-items: center;
+  font-size: 35px;
+  font-weight: 610;
+  letter-spacing: -2px;
+  color: #2271c9;
+  margin: 0 auto 16px;
+}
+.big-avatar.company {
+  background: #e7edf5;
+  color: #52729e;
+}
+.big-avatar.family {
+  background: #e8f0fa;
+  color: #537fb8;
+}
+.big-avatar.dw {
+  background: #dceafe;
+  color: #0a66cf;
+}
+.detail-name {
+  font-size: 27px;
+  line-height: 1.35;
+  letter-spacing: -1.2px;
+  font-weight: 710;
+  overflow-wrap: anywhere;
+}
+.detail-label {
+  font-size: 13px;
+  color: #8f919a;
+  margin-top: 5px;
+}
+.detail-actions {
+  display: flex;
+  gap: 11px;
+  justify-content: center;
+  margin: 23px auto 4px;
+  max-width: 375px;
+}
+.detail-action {
+  flex: 1;
+  min-width: 0;
+  background: #fff;
+  border-radius: 17px;
+  min-height: 76px;
+  padding: 11px 3px 9px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  color: var(--blue);
+  font-size: 11px;
+  font-weight: 500;
+}
+.detail-action svg {
+  width: 23px;
+  height: 23px;
+  stroke-width: 1.85;
+}
+.detail-action:active {
+  background: #e7f0fd;
+}
+.detail-section {
+  padding: 7px 19px 0;
+}
+.section-title {
+  font-size: 13px;
+  font-weight: 650;
+  color: #696c72;
+  letter-spacing: -0.2px;
+  margin: 15px 0 9px 4px;
+}
+.rounded-card {
+  background: #fff;
+  border-radius: 14px;
+  overflow: hidden;
+}
+.detail-record {
+  display: flex;
+  align-items: center;
+  padding: 16px 17px;
+  gap: 11px;
+  min-height: 75px;
+  border-bottom: 1px solid #eeeef1;
+}
+.detail-record:last-child {
+  border-bottom: none;
+}
+.record-icon {
+  width: 35px;
+  height: 35px;
+  border-radius: 11px;
+  background: #eaf2ff;
+  color: var(--blue);
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+.record-icon.missed {
+  background: #fff0ef;
+  color: var(--red);
+}
+.record-icon svg {
+  width: 18px;
+  height: 18px;
+  stroke-width: 2;
+}
+.record-center {
+  flex: 1;
+  min-width: 0;
+}
+.record-direction {
+  font-size: 14px;
+  font-weight: 620;
+}
+.record-timestamp {
+  color: #8b8d94;
+  font-size: 12px;
+  margin-top: 6px;
+  letter-spacing: -0.1px;
+}
+.record-duration {
+  font-size: 12px;
+  color: #6f7278;
+  text-align: right;
+  white-space: nowrap;
+}
+.detail-data {
+  padding: 17px 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+.detail-data b {
+  font-size: 14px;
+  font-weight: 590;
+}
+.detail-data span {
+  font-size: 13px;
+  color: #868993;
+  white-space: nowrap;
+}
+.note-small {
+  text-align: center;
+  font-size: 11px;
+  color: #989aa2;
+  margin: 18px auto 0;
+  line-height: 1.7;
+  padding: 0 20px;
+}
+.contacts {
+  background: #fff;
+  padding-bottom: 20px;
+}
+.contacts-alphabet {
+  padding: 17px 20px 8px;
+  color: #8e8e93;
+  font-size: 12px;
+  font-weight: 700;
+}
+.contact-row {
+  padding: 15px 20px;
+  border-bottom: 1px solid #ededf0;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  text-align: left;
+  width: 100%;
+}
+.contact-row .avatar {
+  height: 39px;
+  width: 39px;
+  font-size: 14px;
+}
+.contact-row b {
+  font-size: 16px;
+  letter-spacing: -0.3px;
+  font-weight: 590;
+}
+.keypad-page {
+  min-height: 100%;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  padding: 34px 12px 25px;
+}
+.dial-display {
+  width: 100%;
+  max-width: 320px;
+  min-height: 56px;
+  text-align: center;
+  font-size: 27px;
+  font-weight: 490;
+  letter-spacing: 1px;
+  word-break: break-all;
+}
+.dial-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 80px);
+  gap: 15px 26px;
+  margin-top: 8px;
+}
+.dial-key {
+  width: 78px;
+  height: 78px;
+  border-radius: 50%;
+  background: #f0f0f3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: 30px;
+  font-weight: 400;
+  line-height: 31px;
+}
+.dial-key span {
+  font-size: 9px;
+  letter-spacing: 1.7px;
+  line-height: 12px;
+  color: #65666b;
+}
+.dial-key:active {
+  background: #dae9fd;
+}
+.dial-tools {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 43px;
+  margin: 24px auto 0;
+}
+.dial-call {
+  width: 68px;
+  height: 68px;
+  background: #34c759;
+  color: #fff;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+}
+.dial-call svg {
+  width: 27px;
+  height: 27px;
+  fill: #fff;
+  stroke: #fff;
+}
+.dial-back {
+  width: 39px;
+  height: 39px;
+  color: #8d8f94;
+  display: grid;
+  place-items: center;
+}
+.dial-back svg {
+  width: 26px;
+  height: 26px;
+}
+.dial-placeholder {
+  width: 39px;
+  height: 39px;
+}
+.call-overlay[hidden] {
+  display: none !important;
+}
+.dialog-note[hidden] {
+  display: none !important;
+}
+.call-overlay {
+  position: absolute;
+  inset: 0;
+  background: #1c2840;
+  color: #fff;
+  z-index: 99;
+  display: flex;
+  flex-direction: column;
+  text-align: center;
+  align-items: center;
+  padding: calc(112px + env(safe-area-inset-top, 0px)) 20px
+    calc(54px + env(safe-area-inset-bottom, 0px));
+}
+.call-overlay h2 {
+  color: #fff;
+  font-size: 29px;
+  font-weight: 650;
+  margin: 22px 0 8px;
+  letter-spacing: -0.8px;
+}
+.call-overlay p {
+  font-size: 15px;
+  color: #cfd9ee;
+}
+.call-overlay .big-avatar {
+  background: #fff2;
+  color: #fff;
+  margin-top: 20px;
+}
+.end-call {
+  background: #ff453a;
+  color: #fff;
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  margin-top: auto;
+}
+.end-call svg {
+  width: 30px;
+  height: 30px;
+  transform: rotate(135deg);
+  stroke: #fff;
+  stroke-width: 2.4;
+}
+.dialog-note {
+  position: absolute;
+  bottom: calc(94px + env(safe-area-inset-bottom, 0px));
+  left: 50%;
+  transform: translateX(-50%);
+  max-width: 90%;
+  background: #343741;
+  color: #fff;
+  border-radius: 12px;
+  padding: 11px 17px;
+  font-size: 12px;
+  z-index: 80;
+  white-space: nowrap;
+  box-shadow: 0 4px 15px #0002;
+}
+@media (max-width: 345px) {
+  .head-main {
+    padding-inline: 15px;
+  }
+  .call-row {
+    padding-inline: 13px;
+    gap: 10px;
+  }
+  .avatar {
+    height: 40px;
+    width: 40px;
+    font-size: 15px;
+  }
+  .call-name {
+    font-size: 15px;
+  }
+  .call-date {
+    font-size: 12px;
+  }
+  .call-row-right {
+    gap: 4px;
+  }
+  .dial-grid {
+    grid-template-columns: repeat(3, 71px);
+    gap: 10px 22px;
+  }
+  .dial-key {
+    width: 71px;
+    height: 71px;
+  }
+}
+@media (min-width: 700px) {
+  .top-wrap .shell,
+  .footer .shell {
+    max-width: 540px;
+  }
+  #content {
+    max-width: 540px;
+    width: 100%;
+    margin: 0 auto;
+    border-left: 1px solid #e9e9ef;
+    border-right: 1px solid #e9e9ef;
+  }
+  .top-wrap {
+    border-bottom: 0;
+  }
+  .top-wrap .shell {
+    border-left: 1px solid #eee;
+    border-right: 1px solid #eee;
+  }
+  .footer {
+    display: flex;
+    justify-content: center;
+  }
+  .footer .shell {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* 화면 가득 사용하며, 상단/하단 고정 · 본문만 스크롤 */
+html,
+body,
+#app {
+  width: 100%;
+  max-width: 100%;
+  height: 100%;
+  height: 100dvh;
+  overflow: hidden;
+}
+.top-wrap {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+.shell {
+  width: 100%;
+  max-width: 680px;
+  margin: 0 auto;
+}
+#content {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  flex: 1;
+  overscroll-behavior: contain;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+.call-list {
+  width: 100%;
+  max-width: 680px;
+  margin: 0 auto;
+  padding-top: 3px;
+  padding-bottom: 32px;
+}
+.record-detail {
+  width: 100%;
+  max-width: 680px;
+  margin: 0 auto;
+}
+.head-main {
+  height: 113px;
+  padding: 8px 20px 14px;
+}
+.header-large {
+  font-size: 34px;
+}
+.back-button {
+  padding: 9px 3px;
+  font-weight: 560;
+}
+.muted-control {
+  font-size: 16px;
+  color: #a1a1a7;
+  cursor: default;
+  user-select: none;
+}
+.call-caption {
+  gap: 0;
+}
+.call-row {
+  gap: 12px;
+  min-width: 0;
+}
+.call-row-body {
+  min-width: 0;
+}
+.call-row-right {
+  gap: 8px;
+}
+
+.detail-action:disabled {
+  opacity: 1;
+  cursor: default;
+}
+.detail-action:disabled:active {
+  background: #fff;
+}
+.footer .tab:disabled {
+  opacity: 1;
+  cursor: default;
+}
+.footer .tab:disabled:active {
+  background: transparent;
+}
+.call-overlay[hidden],
+.dialog-note[hidden] {
+  display: none !important;
+}
+@media (max-width: 350px) {
+  .call-row {
+    padding-left: 13px;
+    padding-right: 13px;
+    gap: 10px;
+  }
+  .avatar {
+    width: 40px;
+    height: 40px;
+  }
+  .call-name {
+    font-size: 15px;
+  }
+  .call-date {
+    font-size: 12px;
+  }
+  .call-row-right {
+    gap: 4px;
+  }
+  .head-main {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+}
+
+/* index 잠금화면의 메시지 알림 디자인을 닮은 두 장의 연속 알림 */
+#incoming-messages[hidden] {
+  display: none !important;
+}
+#incoming-messages {
+  position: fixed;
+  z-index: 70;
+  left: 12px;
+  right: 12px;
+  top: calc(67px + env(safe-area-inset-top, 0px));
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  align-items: center;
+  pointer-events: none;
+}
+.incoming-message {
+  width: min(100%, 520px);
+  min-height: 73px;
+  padding: 13px 16px;
+  border-radius: 21px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #111;
+  background: #f5f5f7;
+  box-shadow: 0 4px 16px rgba(27, 36, 49, 0.15);
+  border: 1px solid #e6e6e9;
+  animation: incoming-rise 0.32s cubic-bezier(0.22, 0.78, 0.2, 1) both;
+}
+.incoming-message .incoming-icon {
+  height: 40px;
+  width: 40px;
+  flex: none;
+  border-radius: 10px;
+  background: #30d158;
+  display: grid;
+  place-items: center;
+  color: #fff;
+}
+.incoming-message .incoming-icon svg {
+  width: 29px;
+  height: 29px;
+  fill: #fff;
+  stroke: none;
+}
+.incoming-copy {
+  min-width: 0;
+  flex: 1;
+}
+.incoming-sender {
+  font-size: 15px;
+  font-weight: 670;
+  line-height: 1.4;
+  margin-bottom: 3px;
+}
+.incoming-text {
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+@keyframes incoming-rise {
+  from {
+    opacity: 0;
+    transform: translateY(-12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.call-row.is-static {
+  cursor: default;
+  user-select: none;
+}
+.call-row.is-static:active {
+  background: #fff;
+  opacity: 1;
+}
+.call-row.is-static .call-row-right {
+  padding-right: 4px;
+}
+.call-row:not(.is-static) {
+  cursor: pointer;
+}
+.call-row:not(.is-static):active {
+  background: #f4f8fd;
+}
+/* 어두운 아이폰 통화 진행 화면 - 오버레이 내의 별도 레이아웃 */
+#call-overlay.live-call {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: #1e1e1e;
+  color: white;
+  padding: calc(78px + env(safe-area-inset-top, 0px)) 15px
+    calc(24px + env(safe-area-inset-bottom, 0px));
+  display: block;
+  text-align: center;
+  width: 100%;
+  height: 100%;
+  height: 100dvh;
+  overflow: hidden;
+}
+.live-call .call-top {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+}
+.live-call .live-status {
+  font-size: 18px;
+  line-height: 24px;
+  font-weight: 400;
+  color: #a7a7a7;
+  font-variant-numeric: tabular-nums;
+}
+.live-call .live-name {
+  font-size: clamp(29px, 8vw, 35px);
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: -0.7px;
+  color: #fff;
+  margin: 0;
+}
+.live-call .live-dialogue {
+  position: absolute;
+  left: 3%;
+  width: 94%;
+  bottom: calc(clamp(249px, 39dvh, 342px) + env(safe-area-inset-bottom, 0px));
+  text-align: center;
+  transition: opacity 0.22s ease;
+  color: #fff;
+  min-height: 82px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 8px;
+}
+.live-call .live-speaker {
+  color: #aeb1b7;
+  font-size: 13px;
+  font-weight: 550;
+  letter-spacing: 0.2px;
+  line-height: 1.4;
+}
+.live-call .live-phrase {
+  display: inline-block;
+  flex: none;
+  width: max-content;
+  max-width: none;
+  white-space: nowrap;
+  font-size: 18px;
+  line-height: 1.5;
+  font-weight: 530;
+  letter-spacing: -0.55px;
+  word-break: normal;
+  overflow-wrap: normal;
+}
+.live-call .live-controls {
+  position: absolute;
+  bottom: calc(clamp(25px, 5dvh, 67px) + env(safe-area-inset-bottom, 0px));
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(100%, 410px);
+  padding: 0 clamp(21px, 6vw, 38px);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(12px, 2.4dvh, 22px) 10px;
+  justify-items: center;
+}
+.live-call .live-control-wrap {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+.live-call .live-control {
+  height: clamp(59px, 17vw, 72px);
+  width: clamp(59px, 17vw, 72px);
+  border-radius: 50%;
+  background: #464646;
+  display: grid;
+  place-items: center;
+  color: #fff;
+}
+.live-call .live-control svg {
+  width: 29px;
+  height: 29px;
+  fill: #fff;
+  stroke: none;
+}
+.live-call .live-control svg.outline {
+  stroke: white;
+  fill: none;
+  stroke-width: 2;
+}
+.live-call .live-control-label {
+  color: #fff;
+  font-size: 12px;
+  font-weight: 430;
+  white-space: nowrap;
+  line-height: 1.5;
+}
+.live-call button.live-end {
+  background: #ff3b30;
+  cursor: pointer;
+}
+.live-call button.live-end:active {
+  background: #e52e28;
+}
+.live-call .live-control-wrap:not(:has(button)) {
+  cursor: default;
+}
+@media (max-height: 690px) {
+  .live-call .live-dialogue {
+    bottom: calc(227px + env(safe-area-inset-bottom, 0px));
+  }
+  .live-call .live-controls {
+    gap: 10px 7px;
+    bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+  }
+  .live-call .live-control {
+    height: 57px;
+    width: 57px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .incoming-message {
+    animation: none;
+  }
+  .live-call .live-dialogue {
+    transition: none;
+  }
+}
+
+/* ─────────────────────────────────────────────────────────────
+   DBS / 메시지 앱과 동일한 전체 화면 반응형 레이아웃
+   고정된 540px · 680px 페이지 프레임을 해제합니다.
+   상단과 하단은 브라우저 전체 너비, 본문 콘텐츠만 가운데 정렬.
+   기존 목록·문자 알림·통화 시뮬레이션에는 영향을 주지 않습니다.
+   ───────────────────────────────────────────────────────────── */
+#app,
+.top-wrap,
+#content,
+.footer {
+  width: 100%;
+  max-width: none;
+}
+.top-wrap {
+  border-bottom: 1px solid var(--divider);
+}
+.top-wrap .shell,
+.footer .shell {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  border-left: 0;
+  border-right: 0;
+}
+#content {
+  flex: 1 1 auto;
+  min-height: 0;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  border-left: 0;
+  border-right: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+.call-list,
+.record-detail {
+  width: 100%;
+  max-width: 680px;
+  margin-left: auto;
+  margin-right: auto;
+}
+.footer {
+  display: block;
+  flex-shrink: 0;
+}
+.footer .shell {
+  height: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+@media (min-width: 700px) {
+  .top-wrap .shell,
+  .footer .shell {
+    max-width: none;
+  }
+  #content {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    border: 0;
+  }
+  .footer {
+    display: block;
+  }
+}
+
+/* 윤도운 통화 정보 안에서만 열리는 독립적인 iMessage 스타일의 과거 문자 내역 */
+.sms-chat-head {
+  height: 107px;
+  padding: 7px 17px 10px;
+  display: grid;
+  grid-template-columns: 1fr minmax(0, 3fr) 1fr;
+  align-items: center;
+}
+.sms-chat-back {
+  color: var(--blue);
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  justify-self: start;
+}
+.sms-chat-back svg {
+  width: 27px;
+  height: 27px;
+  stroke-width: 2.3;
+}
+.sms-chat-contact {
+  justify-self: center;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+.sms-chat-avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #d1d1d6;
+  color: white;
+  display: grid;
+  place-items: center;
+}
+.sms-chat-avatar svg {
+  width: 27px;
+  height: 27px;
+  fill: white;
+  stroke: none;
+}
+.sms-chat-name {
+  font-size: 15px;
+  font-weight: 500;
+  white-space: nowrap;
+  letter-spacing: -0.25px;
+}
+.sms-chat-video {
+  width: 39px;
+  height: 39px;
+  justify-self: end;
+  display: grid;
+  place-items: center;
+  color: #626268;
+}
+.sms-chat-video svg {
+  width: 26px;
+  height: 26px;
+  stroke-width: 1.8;
+}
+.sms-chat-content {
+  width: 100%;
+  max-width: 680px;
+  min-height: 100%;
+  margin: 0 auto;
+  padding: 16px 16px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  background: #fff;
+}
+.sms-secure {
+  text-align: center;
+  font-size: 11px;
+  line-height: 1.5;
+  color: #9a9ba1;
+  padding: 4px 0 8px;
+}
+.sms-secure svg {
+  width: 12px;
+  height: 12px;
+  display: inline-block;
+  vertical-align: -2px;
+}
+.sms-chat-date {
+  font-size: 11px;
+  font-weight: 650;
+  color: #a0a0a6;
+  text-align: center;
+  margin: 16px 0 11px;
+}
+.sms-chat-row {
+  display: flex;
+  width: 100%;
+  align-items: flex-end;
+}
+.sms-chat-row.sent {
+  justify-content: flex-end;
+}
+.sms-chat-row.received {
+  justify-content: flex-start;
+}
+.sms-chat-bubble {
+  max-width: min(79%, 390px);
+  border-radius: 18px;
+  padding: 10px 14px;
+  font-size: 15px;
+  line-height: 1.47;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  word-break: keep-all;
+}
+.sms-chat-row.received .sms-chat-bubble {
+  background: #e9e9eb;
+  color: #111;
+  border-bottom-left-radius: 5px;
+}
+.sms-chat-row.sent .sms-chat-bubble {
+  background: #007aff;
+  color: #fff;
+  border-bottom-right-radius: 5px;
+}
+.footer.sms-footer {
+  height: calc(54px + env(safe-area-inset-bottom, 0px));
+  background: #fafafa;
+  padding: 0;
+  border-top: 1px solid #e8e8ed;
+}
+.footer.sms-footer .shell {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 14px calc(8px + env(safe-area-inset-bottom, 0px));
+  height: 100%;
+  max-width: none;
+}
+.sms-compose-plus {
+  width: 27px;
+  flex: none;
+  color: #96969c;
+  display: grid;
+  place-items: center;
+}
+.sms-compose-plus svg {
+  width: 22px;
+  height: 22px;
+  stroke-width: 1.75;
+}
+.sms-compose-field {
+  height: 38px;
+  min-width: 0;
+  flex: 1;
+  border: 1px solid #dcdce2;
+  border-radius: 22px;
+  padding: 0 13px;
+  display: flex;
+  align-items: center;
+  background: white;
+  color: #bcbcc2;
+  font-size: 16px;
+}
+.sms-compose-mic {
+  width: 29px;
+  flex: none;
+  color: #94949a;
+  display: grid;
+  place-items: center;
+}
+.sms-compose-mic svg {
+  width: 22px;
+  height: 22px;
+  stroke-width: 2;
+}
+@media (min-width: 700px) {
+  .footer.sms-footer .shell {
+    padding-left: max(16px, calc((100% - 680px) / 2));
+    padding-right: max(16px, calc((100% - 680px) / 2));
+  }
+}
+@media (max-width: 345px) {
+  .sms-chat-content {
+    padding-left: 13px;
+    padding-right: 13px;
+  }
+  .sms-chat-bubble {
+    max-width: 86%;
+    font-size: 14px;
+  }
+  .footer.sms-footer .shell {
+    padding-left: 11px;
+    padding-right: 11px;
+    gap: 7px;
+  }
+}
+
+/* 참고 사진의 통화·음성 메시지 화면 */
+button:disabled {
+  opacity: 1;
+  cursor: default;
+}
+button:disabled:active {
+  opacity: 1;
+}
+.top-wrap {
+  background: #fff;
+}
+.phone-head {
+  height: 76px;
+  padding: 10px 16px;
+  display: grid;
+  grid-template-columns: 72px 1fr 72px;
+  align-items: center;
+  gap: 8px;
+}
+.phone-head h1 {
+  font-size: 20px;
+  text-align: center;
+  margin: 0;
+  font-weight: 650;
+}
+.pill-control {
+  height: 44px;
+  padding: 0 16px;
+  border: 1px solid #e5e5e7;
+  border-radius: 24px;
+  font-size: 18px;
+  display: grid;
+  place-items: center;
+}
+.menu-control {
+  width: 44px;
+  padding: 0;
+  justify-self: end;
+}
+.pill-control svg {
+  width: 24px;
+  height: 24px;
+}
+.avatar,
+.big-avatar {
+  background: linear-gradient(#a7c3e3, #797ebb) !important;
+  color: white !important;
+  letter-spacing: 0;
+  font-weight: 600;
+}
+.avatar {
+  width: 44px;
+  height: 44px;
+  font-size: 23px;
+}
+.avatar svg {
+  width: 37px;
+  height: 37px;
+  fill: white;
+  stroke: none;
+}
+.big-avatar {
+  font-size: 38px;
+}
+.call-row {
+  padding: 0 16px;
+  gap: 8px;
+  min-height: 74px;
+}
+.call-row-body {
+  height: 74px;
+  gap: 8px;
+}
+.call-name {
+  font-size: 16px;
+  font-weight: 600;
+}
+.call-caption {
+  font-size: 14px;
+  margin-top: 0;
+  gap: 3px;
+}
+.call-date {
+  font-size: 13px;
+}
+.call-phone {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #f3f3f5;
+  color: #008aff;
+  flex: none;
+}
+.call-phone svg {
+  width: 19px;
+  height: 19px;
+  fill: currentColor;
+  stroke: none;
+}
+.call-row-right {
+  gap: 9px;
+}
+.call-row.is-static .call-row-right {
+  padding: 0;
+}
+.call-list {
+  padding-top: 0;
+}
+.call-caption svg {
+  width: 13px;
+  height: 13px;
+}
+.footer {
+  height: calc(82px + env(safe-area-inset-bottom, 0px));
+  background: #fff;
+  padding: 8px 16px calc(8px + env(safe-area-inset-bottom, 0px));
+}
+.footer .shell {
+  display: flex !important;
+  gap: 10px;
+}
+.tabs-pill {
+  border: 1px solid #e5e5e7;
+  border-radius: 38px;
+  padding: 3px;
+  display: flex;
+  flex: 1;
+}
+.tabs-pill .tab {
+  flex: 1;
+  color: #101114;
+  font-size: 10px;
+  gap: 3px;
+  border-radius: 30px;
+}
+.tabs-pill .tab.active {
+  color: #008aff;
+  background: #f0f0f1;
+}
+.tab svg {
+  width: 26px;
+  height: 26px;
+}
+.footer-search {
+  width: 62px;
+  border: 1px solid #e5e5e7;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+.footer-search svg {
+  width: 27px;
+  height: 27px;
+}
+.footer[hidden] {
+  display: none;
+}
+.vm-list {
+  max-width: 680px;
+  margin: auto;
+}
+.deleted-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 22px 19px;
+  font-size: 16px;
+  border-bottom: 1px solid #e5e5ea;
+}
+.deleted-label span {
+  color: #8e8e93;
+}
+.vm-row {
+  width: 100%;
+  padding: 16px;
+  text-align: left;
+  border-bottom: 1px solid #e5e5ea;
+  display: block;
+}
+.vm-row-top {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.vm-copy {
+  min-width: 0;
+  flex: 1;
+}
+.vm-name {
+  font-size: 16px;
+  font-weight: 600;
+}
+.vm-date {
+  font-size: 12px;
+  color: #8e8e93;
+  margin-top: 3px;
+}
+.vm-preview {
+  font-size: 15px;
+  line-height: 1.5;
+  margin: 12px 0 0 54px;
+  color: #303036;
+}
+.vm-top {
+  height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 18px;
+}
+.vm-top > button {
+  color: #007aff;
+  padding: 8px;
+}
+.vm-top svg {
+  width: 24px;
+  height: 24px;
+}
+.vm-top .avatar {
+  width: 46px;
+  height: 46px;
+}
+.vm-detail {
+  padding: 8px 22px 40px;
+  max-width: 680px;
+  margin: auto;
+}
+.vm-detail h1 {
+  text-align: center;
+  margin: 4px 0 10px;
+  font-size: 27px;
+}
+.vm-subtitle {
+  text-align: center;
+  font-size: 13px;
+  color: #8e8e93;
+  margin-bottom: 32px;
+}
+.vm-timeline {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  color: #8e8e93;
+  white-space: nowrap;
+}
+.vm-timeline input {
+  min-width: 0;
+  flex: 1;
+  accent-color: #8e8e93;
+  height: 22px;
+}
+.vm-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 0 28px;
+  color: #007aff;
+}
+.vm-controls svg {
+  width: 23px;
+  height: 23px;
+}
+.vm-playback {
+  display: flex;
+  gap: 22px;
+  align-items: center;
+}
+.vm-playback button {
+  width: 34px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+}
+.vm-playback .play svg {
+  width: 28px;
+  height: 28px;
+  fill: currentColor;
+  stroke: none;
+}
+.vm-transcript {
+  border-top: 1px solid #e5e5ea;
+  padding-top: 22px;
+}
+.vm-transcript h2 {
+  font-size: 18px;
+  margin: 0 0 18px;
+}
+.vm-transcript h2 span {
+  font-size: 12px;
+  color: #8e8e93;
+  font-weight: 400;
+  margin-left: 7px;
+}
+.vm-transcript p {
+  font-size: 16px;
+  line-height: 1.85;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  margin: 0;
+}
+.record-detail .detail-hero {
+  padding-top: 28px;
+}
+.record-detail .detail-name {
+  margin: 10px 0;
+}
+.record-detail .detail-actions {
+  margin-bottom: 22px;
+}
+@media (max-width: 350px) {
+  .call-row {
+    padding: 0 12px;
+  }
+  .call-name {
+    font-size: 14px;
+  }
+  .call-date {
+    font-size: 12px;
+  }
+  .call-phone {
+    width: 32px;
+    height: 32px;
+  }
+  .avatar {
+    width: 40px;
+    height: 40px;
+  }
+  .call-row-right {
+    gap: 5px;
+  }
+}
+
+.call-caption svg {
+  stroke-width: 1.35;
+}
+.menu-control.menu-active {
+  color: #008aff;
+}
+.deleted-label {
+  width: 100%;
+  text-align: left;
+  background: #fff;
+}
+.vm-copy {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.vm-name {
+  flex: 1;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 15px;
+}
+.vm-date {
+  flex: none;
+  font-size: 12px;
+  margin: 0;
+  white-space: nowrap;
+}
+.vm-preview {
+  margin: 6px 0 0 54px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+.vm-main-label {
+  display: block;
+  color: #8e8e93;
+  font-size: 13px;
+  margin-bottom: 3px;
+}
+.vm-preview p {
+  margin: 0;
+  white-space: pre-wrap;
+}
+.avatar {
+  overflow: hidden;
+}
+.avatar svg {
+  width: 100%;
+  height: 100%;
+}
+.vm-detail h1 {
+  font-size: 17px;
+  font-weight: 600;
+  margin: 0 0 9px;
+}
+.vm-top {
+  padding-bottom: 4px;
+}
+.vm-detail {
+  padding-top: 0;
+}
+.vm-transcript h2 {
+  font-size: 15px;
+  font-weight: 600;
+  margin-bottom: 14px;
+}
+.vm-transcript h2 span {
+  font-size: 13px;
+  font-weight: 400;
+}
+.vm-transcript p {
+  font-size: 15px;
+  line-height: 1.65;
+}
+.vm-timeline input {
+  --played: 0%;
+  appearance: none;
+  -webkit-appearance: none;
+  background: transparent;
+  outline: none;
+  height: 24px;
+  cursor: pointer;
+  margin: 0;
+}
+.vm-timeline input::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 3px;
+  background: linear-gradient(
+    to right,
+    #646469 0 var(--played),
+    #dedee2 var(--played) 100%
+  );
+}
+.vm-timeline input::-webkit-slider-thumb {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 8px;
+  height: 8px;
+  margin-top: -2px;
+  border-radius: 50%;
+  background: #646469;
+}
+.vm-timeline input::-moz-range-track {
+  height: 4px;
+  border-radius: 3px;
+  background: #dedee2;
+}
+.vm-timeline input::-moz-range-progress {
+  height: 4px;
+  border-radius: 3px;
+  background: #646469;
+}
+.vm-timeline input::-moz-range-thumb {
+  width: 8px;
+  height: 8px;
+  border: 0;
+  border-radius: 50%;
+  background: #646469;
+}
+@media (max-width: 360px) {
+  .vm-row {
+    padding: 14px 12px;
+  }
+  .vm-row-top {
+    gap: 7px;
+  }
+  .vm-name {
+    font-size: 13px;
+  }
+  .vm-date {
+    font-size: 10px;
+  }
+  .vm-preview {
+    margin-left: 47px;
+  }
+}
+
+/* 첨부 사진 비율에 맞춘 상단바와 음성 메시지 텍스트 */
+.phone-head {
+  height: 62px;
+  padding: 9px 16px;
+  grid-template-columns: 64px 1fr 64px;
+  gap: 6px;
+}
+.phone-head h1 {
+  font-size: 17px;
+  line-height: 1.2;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.phone-head .pill-control {
+  height: 38px;
+  font-size: 15px;
+  padding: 0 13px;
+  border-radius: 22px;
+}
+.phone-head .menu-control {
+  width: 38px;
+  padding: 0;
+}
+.phone-head .pill-control svg {
+  width: 20px;
+  height: 20px;
+}
+.deleted-head {
+  position: relative;
+  grid-template-columns: 1fr auto 1fr;
+}
+.deleted-head .deleted-back {
+  justify-self: start;
+}
+.deleted-head .clear-all {
+  justify-self: end;
+  font-size: 15px;
+  white-space: nowrap;
+  padding: 0 15px;
+}
+.vm-row {
+  padding-top: 13px;
+  padding-bottom: 13px;
+}
+.vm-row-top {
+  position: relative;
+  align-items: flex-start;
+  min-height: 44px;
+}
+.vm-row-top > .avatar {
+  align-self: center;
+}
+.vm-row-top > .call-phone {
+  align-self: center;
+}
+.vm-copy {
+  padding-top: 1px;
+  gap: 7px;
+}
+.vm-name {
+  font-size: 15px;
+  line-height: 20px;
+  font-weight: 600;
+}
+.vm-date {
+  font-size: 12px;
+  line-height: 20px;
+}
+.vm-preview {
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+  margin: -19px 46px 0 54px;
+  font-size: 14px;
+  line-height: 20px;
+  position: relative;
+  pointer-events: none;
+  color: #8e8e93;
+}
+.vm-main-label {
+  display: inline-block;
+  flex: none;
+  background: #a1a1a5;
+  border-radius: 3px;
+  padding: 0 3px;
+  color: white;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 15px;
+  margin: 0;
+  white-space: nowrap;
+}
+.vm-preview-text {
+  min-width: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.vm-top {
+  height: auto;
+  min-height: 115px;
+  display: grid;
+  grid-template-columns: 40px 1fr 40px;
+  align-items: start;
+  padding: 10px 20px 0;
+}
+.vm-top > .vm-back {
+  padding: 8px 0;
+  justify-self: start;
+}
+.vm-top > .call-phone {
+  margin-top: 4px;
+  justify-self: end;
+}
+.vm-identity {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+}
+.vm-top .vm-identity .avatar {
+  width: 60px;
+  height: 60px;
+  font-size: 34px;
+}
+.vm-contact-name {
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 22px;
+  padding: 5px 12px;
+  color: #111;
+  white-space: nowrap;
+}
+.vm-contact-name span {
+  font-size: 22px;
+  line-height: 18px;
+  color: #999;
+  vertical-align: -1px;
+  margin-left: 3px;
+}
+.top-wrap:has(.vm-top) {
+  border-bottom: 0;
+}
+.vm-detail {
+  padding: 0 26px 40px;
+}
+.vm-subtitle {
+  font-size: 13px;
+  line-height: 20px;
+  margin: 0 0 25px;
+  text-align: center;
+  color: #8e8e93;
+}
+.vm-transcript {
+  border-top: 0;
+  padding-top: 9px;
+}
+.vm-transcript h2 {
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 400;
+  color: #8e8e93;
+  margin: 0 0 5px;
+}
+.vm-transcript h2 span {
+  font: inherit;
+  color: inherit;
+  margin-left: 0;
+}
+.vm-transcript p {
+  font-size: 16px;
+  line-height: 1.6;
+  font-weight: 400;
+  color: #111;
+}
+@media (max-width: 360px) {
+  .vm-name {
+    font-size: 13px;
+  }
+  .vm-date {
+    font-size: 10px;
+  }
+  .vm-preview {
+    margin-left: 47px;
+    margin-right: 40px;
+    font-size: 13px;
+  }
+  .deleted-head .clear-all {
+    padding: 0 10px;
+    font-size: 14px;
+  }
+  .phone-head {
+    padding-inline: 12px;
+  }
+}
+
+[hidden] {
+  display: none !important;
+}
+.phone-head .menu-control.menu-active {
+  color: white;
+  background: #008aff;
+  border: 4px solid #fff;
+  outline: 1px solid #e5e5e7;
+}
+.phone-head .menu-active svg {
+  width: 21px;
+  height: 21px;
+}
+#phone-menu-layer {
+  position: absolute;
+  inset: 62px 0 0;
+  z-index: 60;
+}
+.menu-dismiss {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  cursor: default;
+}
+.phone-menu {
+  position: absolute;
+  top: 2px;
+  right: 16px;
+  width: 230px;
+  padding: 9px 7px;
+  border-radius: 24px;
+  background: #fff;
+  box-shadow: 0 8px 38px #0003;
+  border: 1px solid #ddd;
+}
+.phone-menu > button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 14px 10px;
+  text-align: left;
+  font-size: 17px;
+}
+.phone-menu svg {
+  width: 23px;
+  height: 23px;
+  flex: none;
+}
+.menu-check {
+  width: 18px;
+  flex: none;
+  font-size: 18px;
+}
+.contact-detail {
+  background: #fff;
+  padding: 0 16px 28px;
+  max-width: 680px;
+  margin: auto;
+}
+.contact-hero {
+  text-align: center;
+  padding: 24px 0 18px;
+}
+.contact-hero .big-avatar {
+  width: 150px;
+  height: 150px;
+  font-size: 70px;
+  margin: 0 auto 18px;
+}
+.emergency-label {
+  display: inline-block;
+  padding: 5px 11px;
+  border-radius: 18px;
+  background: #ededf0;
+  color: #555;
+  font-size: 12px;
+  font-weight: 600;
+}
+.contact-hero h1 {
+  font-size: 25px;
+  margin: 8px 0 23px;
+  line-height: 1.3;
+}
+.contact-actions {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+}
+.contact-actions button {
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background: #f1f1f3;
+  display: grid;
+  place-items: center;
+  color: #111;
+}
+.contact-actions svg {
+  width: 23px;
+  height: 23px;
+}
+.contact-actions button:first-child svg,
+.contact-actions button:nth-child(2) svg {
+  fill: currentColor;
+  stroke: none;
+}
+.contact-card {
+  padding: 16px;
+  background: #f5f5f7;
+  border-radius: 22px;
+  margin: 12px 0;
+  color: #111;
+  font-size: 15px;
+}
+.contact-card-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #ddd;
+  padding-bottom: 13px;
+  margin-bottom: 13px;
+}
+.contact-card-heading span {
+  font-size: 24px;
+  line-height: 18px;
+}
+.contact-call-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 14px;
+}
+.contact-secondary {
+  color: #8e8e93;
+  margin-top: 5px;
+  font-size: 14px;
+}
+.contact-small {
+  font-size: 13px;
+  margin-bottom: 5px;
+}
+.recent-label {
+  font-size: 10px;
+  background: #fff;
+  color: #888;
+  padding: 1px 4px;
+  border-radius: 2px;
+  margin-left: 4px;
+}
+.contact-number-text {
+  font-size: 16px;
+}
+.contact-number {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.contact-number svg {
+  width: 19px;
+  height: 19px;
+  fill: currentColor;
+  stroke: none;
+}
+.contact-options {
+  padding: 0 16px;
+}
+.contact-options button {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 17px 0;
+  font-size: 15px;
+  color: #111;
+}
+.contact-options button + button {
+  border-top: 1px solid #ddd;
+}
+.block-contact {
+  color: #ff3b30 !important;
+}
+#contact-dialog-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 100;
+  background: #0006;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 28px;
+}
+.contact-dialog {
+  width: 100%;
+  max-width: 330px;
+  padding: 22px 14px 14px;
+  border-radius: 30px;
+  background: #fafafa;
+}
+.contact-dialog p {
+  font-size: 16px;
+  line-height: 1.5;
+  margin: 0 12px 22px;
+}
+.dialog-actions {
+  display: flex;
+  gap: 8px;
+}
+.dialog-actions button {
+  flex: 1;
+  background: #e6e6e8;
+  border-radius: 24px;
+  padding: 13px 5px;
+  font-size: 16px;
+  font-weight: 600;
+}
+.direct-call {
+  background: #222b36;
+  padding: 90px 24px 50px;
+  color: white;
+}
+.direct-call-name {
+  font-size: 28px;
+  color: #fff;
+}
+.direct-call-avatar {
+  margin-top: 40px;
+}
+.direct-end {
+  margin-top: auto;
+  border-radius: 50%;
+  width: 66px;
+  height: 66px;
+  background: #ff453a;
+  display: grid;
+  place-items: center;
+  color: #fff;
+}
+.direct-end svg {
+  width: 29px;
+  height: 29px;
+  fill: currentColor;
+  stroke: none;
+  transform: rotate(135deg);
+}
+
+.phone-menu {
+  width: 202px;
+  padding: 7px 5px;
+  border-radius: 22px;
+}
+.phone-menu > button {
+  font-size: 14px;
+  gap: 10px;
+  padding: 12px 9px;
+  line-height: 20px;
+}
+.phone-menu svg {
+  width: 19px;
+  height: 19px;
+  stroke-width: 1.6;
+}
+.menu-check {
+  width: 15px;
+  font-size: 16px;
+}
+.top-wrap.contact-top {
+  border-bottom: 0;
+}
+.contact-card-heading {
+  border-bottom: 0;
+}
+.contact-options button + button {
+  border-top: 0;
+}
+
+.contact-history-entry {
+  padding-top: 13px;
+  margin-top: 6px;
+}
+.missed-record {
+  color: #ff3b30;
+}
+
+.contact-options button + button {
+  border-top: 1px solid #ddd;
+}
+.call-list,
+.record-detail,
+.contact-detail,
+.vm-list,
+.vm-detail,
+.sms-chat-content {
+  width: 100%;
+  max-width: none;
+  margin-left: 0;
+  margin-right: 0;
+}
+.footer.sms-footer .shell {
+  gap: 10px;
+}
+.sms-chat-contact .avatar {
+  width: 44px;
+  height: 44px;
+  font-size: 24px;
+}
+.sms-chat-video:disabled {
+  opacity: 1;
+  color: #626268;
+}
+
+/* 메시지: 연속 말풍선 마지막에만 자연스러운 곡선 꼬리 */
+.sms-chat-content {
+  gap: 3px;
+}
+.sms-chat-row {
+  padding-right: 0;
+  padding-left: 0;
+}
+.sms-chat-row .sms-chat-bubble {
+  position: relative;
+  border-radius: 19px;
+}
+.sms-chat-row.sent .sms-chat-bubble {
+  border-bottom-right-radius: 19px;
+}
+.sms-chat-row.received .sms-chat-bubble {
+  border-bottom-left-radius: 19px;
+}
+.sms-chat-row.sent.tail .sms-chat-bubble {
+  border-bottom-right-radius: 19px;
+}
+.sms-chat-row.received.tail .sms-chat-bubble {
+  border-bottom-left-radius: 19px;
+}
+.sms-tail {
+  position: absolute;
+  bottom: -7px;
+  width: 24px;
+  height: 21px;
+  pointer-events: none;
+  overflow: visible;
+  stroke: none;
+}
+.sms-chat-row.sent .sms-tail path {
+  fill: #007aff;
+  stroke: none;
+}
+.sms-chat-row.received .sms-tail path {
+  fill: #e9e9eb;
+  stroke: none;
+}
+.sms-chat-row.sent .sms-tail {
+  right: 7px;
+  fill: #007aff;
+}
+.sms-chat-row.received .sms-tail {
+  left: 7px;
+  fill: #e9e9eb;
+  transform: scaleX(-1);
+}
+.sms-chat-date {
+  margin: 19px 0 13px;
+  font-weight: 500;
+}
+.contact-detail .contact-hero h1 {
+  font-size: 27px;
+}
+.sms-compose-field {
+  display: block;
+  color: #111;
+  outline: 0;
+  font-size: 16px;
+  min-width: 0;
+}
+.sms-compose-field::placeholder {
+  color: #bcbcc2;
+  opacity: 1;
+}
+.sms-compose-field:focus {
+  outline: none;
+}
+.sms-compose-mic.sms-compose-send {
+  border-radius: 50%;
+  width: 29px;
+  height: 29px;
+  color: #fff;
+  background: #007aff;
+}
+.sms-compose-mic.sms-compose-send svg {
+  width: 17px;
+  height: 17px;
+  stroke-width: 2.8;
+}
+
+/* 통화기록 상세 화면과 동일한 뒤로가기 버튼 크기 / 정렬 */
+.sms-chat-head .pill-control {
+  height: 38px;
+  font-size: 15px;
+  padding: 0 13px;
+  border-radius: 22px;
+}
+.sms-chat-head .menu-control {
+  width: 38px;
+  padding: 0;
+  justify-self: start;
+}
+.sms-chat-head .pill-control svg {
+  width: 20px;
+  height: 20px;
+}

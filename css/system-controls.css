@@ -1,0 +1,248 @@
+
+.system-more-icon,
+svg:has(> circle:nth-of-type(3)):not(
+    :has(> circle:nth-of-type(4), path, rect, line, polyline, polygon, ellipse)
+  ) {
+  width:20px !important;
+  height:20px !important;
+  min-width:20px;
+  flex:none;
+  fill:currentColor !important;
+  stroke:none !important;
+}
+.system-more-icon > circle,
+svg:has(> circle:nth-of-type(3)):not(
+    :has(> circle:nth-of-type(4), path, rect, line, polyline, polygon, ellipse)
+  )
+  > circle {
+  r:1.5px;
+  cy:12px;
+  fill:currentColor !important;
+  stroke:none !important;
+}
+.system-more-icon > circle:nth-of-type(1),
+svg:has(> circle:nth-of-type(3)):not(
+    :has(> circle:nth-of-type(4), path, rect, line, polyline, polygon, ellipse)
+  )
+  > circle:nth-of-type(1) {
+  cx:5px;
+}
+.system-more-icon > circle:nth-of-type(2),
+svg:has(> circle:nth-of-type(3)):not(
+    :has(> circle:nth-of-type(4), path, rect, line, polyline, polygon, ellipse)
+  )
+  > circle:nth-of-type(2) {
+  cx:12px;
+}
+.system-more-icon > circle:nth-of-type(3),
+svg:has(> circle:nth-of-type(3)):not(
+    :has(> circle:nth-of-type(4), path, rect, line, polyline, polygon, ellipse)
+  )
+  > circle:nth-of-type(3) {
+  cx:19px;
+}
+
+#app.room-app,
+#app.room-app > header,
+#app.room-app .plan-paper,
+#app.notebook-surface,
+#app.notebook-surface > header,
+#app.notebook-surface > .homebar,
+#app.car-fixed-paper,
+.car-fixed-paper .car-paper,
+.car-sketch-game .car-search-body,
+#app.witness-drawing,
+.witness-drawing .witness-paper,
+.pocket-panel:not(.pocket-gallery),
+.pocket-panel:not(.pocket-gallery) > header,
+.pocket-panel:not(.pocket-gallery) > .pocket-dismiss {
+  background-color:#fff !important;
+  background-image:url("../imges/paper-white.svg") !important;
+  background-size:512px 512px !important;
+  background-repeat:repeat !important;
+  background-attachment:local;
+  color:#333431;
+}
+#app.room-app .architect-plan,
+.wallet-paper,
+.pocket-sketch-scroll {
+  background:transparent !important;
+  box-shadow:none !important;
+}
+#app.room-app .marker-plan,
+.wallet-spread,
+.closed-sketch-wallet,
+.sketch-car-key,
+.pocket-sketch,
+.car-pencil {
+  color:#343431;
+  filter:none;
+}
+#app.room-app .marker-ink {
+  stroke:currentColor;
+}
+.pocket-panel:not(.pocket-gallery) > header {
+  padding-bottom:10px !important;
+}
+.pocket-sketch {
+  flex:none;
+  overflow:visible;
+  max-width:480px;
+}
+.pocket-info {
+  background:#fff !important;
+  box-shadow:0 12px 38px #10151920 !important;
+  border:1px solid #11111109 !important;
+}
+.pocket-info h2 {
+  font-weight:600 !important;
+}
+.pocket-info-line p {
+  line-height:1.75;
+  color:#535753;
+}
+.story-asset[data-asset="mailbox"] img,
+.story-asset[data-asset="mailbox"] .story-pixel-photo {
+  object-position:center !important;
+  object-fit:cover !important;
+}
+.exploration-timeline .story-asset[data-asset="mailbox"] {
+  border-radius:6px !important;
+}
+.atlas-map .pixel-city-map {
+  image-rendering:pixelated;
+}
+.atlas-map .map-geography {
+  pointer-events:none;
+}
+.pocket-sketch,
+.wallet-spread,
+.desk-belongings svg {
+  mix-blend-mode:multiply;
+}
+
+.marker-doodle,
+.car-marker-drawing {
+  color:#161615;
+  filter:none;
+  opacity:1;
+}
+.room-app .marker-plan {
+  color:#161615;
+}
+.room-app .marker-ink {
+  stroke:#161615 !important;
+}
+.car-marker-drawing {
+  mix-blend-mode:normal;
+}
+
+
+.hand-ink-item,
+.hand-ink-plan,
+.hand-ink-cabin {
+  mix-blend-mode:multiply;
+  isolation:auto;
+}
+.hand-ink-item image,
+.hand-ink-plan image {
+  pointer-events:none;
+  image-rendering:auto;
+}
+.hand-ink-cabin {
+  display:block;
+  object-fit:contain;
+  user-select:none;
+  -webkit-user-drag:none;
+}
+
+.story-asset.story-doodle {
+  aspect-ratio:auto !important;
+  background:#fff !important;
+  border-radius:0;
+  overflow:hidden;
+  box-shadow:none;
+}
+.story-asset.story-doodle img {
+  display:block;
+  width:100%;
+  height:auto !important;
+  object-fit:contain !important;
+  mix-blend-mode:multiply;
+}
+.story-asset.story-doodle > span {
+  display:none;
+}
+.desk-belongings:has(> .closed-sketch-wallet:only-child) .closed-sketch-wallet {
+  width:min(92%, 370px);
+}
+.story-asset.story-doodle {
+  display:block !important;
+  width:100%;
+  height:auto !important;
+  max-width:720px;
+  margin-inline:auto;
+  padding:0 !important;
+}
+.story-asset.story-doodle img {
+  position:static !important;
+  inset:auto !important;
+  min-height:0 !important;
+}
+
+
+.pocket-panel:not(.pocket-gallery) {
+  overflow:hidden;
+  overscroll-behavior:none;
+}
+.pocket-panel:not(.pocket-gallery) .pocket-sketch-scroll {
+  flex:1;
+  min-height:0;
+  overflow:hidden !important;
+  display:flex;
+  justify-content:center;
+  align-items:flex-start;
+  padding:20px 18px 30px !important;
+  touch-action:none;
+  clip-path:none;
+  overscroll-behavior:none;
+}
+.pocket-panel:not(.pocket-gallery) .pocket-sketch {
+  width:auto !important;
+  height:100% !important;
+  max-width:100%;
+  max-height:100%;
+  flex:0 1 auto;
+  margin:0;
+  overflow:visible;
+}
+.notice-app-icon {
+  overflow:hidden;
+  isolation:isolate;
+}
+.notice-app-icon img {
+  border-radius:inherit;
+  object-fit:cover;
+  display:block;
+}
+.notice-app-icon.missing-alert-icon {
+  overflow:visible;
+}
+.story-asset[data-asset="building"] img,
+.story-asset[data-asset="mailbox"] img,
+.story-asset[data-asset="door"] img {
+  image-rendering:pixelated;
+  filter:none !important;
+}
+.montage-result svg {
+  display:block;
+  width:100%;
+  height:auto;
+  max-height:65vh;
+  background:#fff;
+}
+
+.montage-result svg,
+.montage-result svg > rect {
+  stroke:none;
+}

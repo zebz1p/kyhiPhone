@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+    <meta name="format-detection" content="telephone=no">
+    <title>강영현의 iPhone</title>
+    <link rel="stylesheet" href="css/card.css">
+  </head>
+  <body>
+    <main id="card-app">
+      <header class="card-header">
+        <button id="card-back" aria-label="뒤로"></button>
+        <h1 id="card-title"></h1>
+        <button id="card-filter" aria-label="이용 내역 검색" disabled></button>
+        <button id="card-close" aria-label="닫기"></button>
+      </header>
+      <div class="card-scroll" id="card-scroll">
+        <section class="payment-info" aria-label="납부정보">
+          <div class="payment-heading"><h2>납부정보</h2><span id="payment-chevron" aria-hidden="true"></span></div>
+          <dl id="payment-details"></dl>
+        </section>
+        <section class="card-history" aria-label="카드 이용 내역">
+          <p id="transaction-date" class="transaction-date"></p>
+          <div id="transactions"></div>
+        </section>
+      </div>
+      <button id="card-to-top" aria-label="맨 위로" hidden></button>
+    </main>
+    <script src="js/card.js"></script>
+  </body>
+</html>

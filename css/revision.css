@@ -1,0 +1,43 @@
+
+#app.original-message {
+  display:flex;
+  flex-direction:column;
+  background:#fff;
+  color:#111;
+}
+#app.original-message header {
+  min-height:0;
+}
+#app.original-message .chat-head {
+  height:98px;
+}
+#app.original-message .bubble {
+  max-width:min(79%, 390px);
+}
+#app.original-message .inline-narration {
+  padding:18px 0;
+  margin:18px 0;
+  white-space:pre-wrap;
+  font-size:15px;
+  line-height:1.95;
+  color:#666;
+  text-align:center;
+}
+#app.original-message .message-row {
+  margin:0;
+}
+#app.original-message .chat-messages {
+  min-height:100%;
+}
+#app.original-call {
+  display:flex;
+  flex-direction:column;
+}
+#app.original-call header {
+  min-height:0;
+}
+
+#app.original-call #content {
+  overflow-y:auto;
+  scrollbar-width:none;
+}

@@ -1,0 +1,254 @@
+* {
+  box-sizing:border-box;
+}
+:root {
+  color-scheme:light;
+}
+html, body {
+  width:100%;
+  height:100%;
+  margin:0;
+  overflow:hidden;
+}
+body {
+  background:#fff;
+  color:#111;
+  font-family:-apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  -webkit-text-size-adjust:100%;
+}
+button {
+  font:inherit;
+  border:0;
+  padding:0;
+  background:none;
+  color:inherit;
+  cursor:pointer;
+}
+button:disabled {
+  opacity:1;
+  cursor:default;
+}
+button:focus-visible {
+  outline:2px solid #547cae;
+  outline-offset:3px;
+}
+svg {
+  display:block;
+  width:100%;
+  height:100%;
+  fill:none;
+  stroke:currentColor;
+  stroke-width:2;
+  shape-rendering:geometricPrecision;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
+#card-app {
+  height:100%;
+  display:flex;
+  flex-direction:column;
+}
+.card-header {
+  height:66px;
+  flex:none;
+  display:flex;
+  align-items:center;
+  gap:15px;
+  padding:10px 23px;
+  background:#fff;
+}
+.card-header h1 {
+  margin:0;
+  flex:1;
+  min-width:0;
+  font-size:20px;
+  font-weight:700;
+  letter-spacing:-.6px;
+}
+.card-header button {
+  width:32px;
+  height:32px;
+  padding:4px;
+  flex:none;
+}
+.card-header #card-filter {
+  width:32px;
+  margin-right:2px;
+}
+.card-scroll {
+  flex:1;
+  min-height:0;
+  overflow:auto;
+  scrollbar-width:none;
+  overscroll-behavior:contain;
+}
+.payment-info {
+  padding:17px 24px 40px;
+  border-bottom:10px solid #f7f7f7;
+}
+.payment-heading {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+.payment-heading h2 {
+  margin:0;
+  font-size:19px;
+  font-weight:650;
+  letter-spacing:-.4px;
+}
+.payment-heading > span {
+  width:24px;
+  height:24px;
+  color:#909090;
+}
+.payment-info dl {
+  margin:30px 0 0;
+}
+.payment-info dl > div {
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:20px;
+  margin-top:29px;
+}
+.payment-info dt {
+  color:#969696;
+  font-size:16px;
+  font-weight:500;
+  line-height:1.5;
+}
+.payment-info dd {
+  margin:0;
+  text-align:right;
+  font-size:16px;
+  font-weight:600;
+  line-height:1.5;
+}
+.payment-info small {
+  display:block;
+  font-size:14px;
+  font-weight:400;
+  margin-top:6px;
+  color:#777;
+}
+.card-history {
+  padding:30px 24px 90px;
+}
+.transaction-date {
+  margin:0 0 8px;
+  font-size:14px;
+  color:#929292;
+}
+.transaction {
+  display:flex;
+  align-items:center;
+  gap:11px;
+  min-height:77px;
+  padding:16px 0;
+}
+.merchant-icon {
+  display:grid;
+  place-items:center;
+  flex:0 0 36px;
+  height:36px;
+  border-radius:11px;
+  color:#fff;
+  background:var(--tile);
+  --tile:#5a99e9;
+}
+.merchant-icon svg {
+  width:24px;
+  height:24px;
+  stroke-width:2;
+}
+.merchant-icon.coffee {
+  --tile:#ae8d70;
+}
+.merchant-icon.transport {
+  --tile:#519961;
+}
+.merchant-icon.food {
+  --tile:#dc9a58;
+}
+.merchant-icon.store {
+  --tile:#52ae7a;
+}
+.transaction-copy {
+  min-width:0;
+  flex:1;
+}
+.transaction-main {
+  display:flex;
+  align-items:baseline;
+  gap:10px;
+}
+.merchant {
+  flex:1;
+  min-width:0;
+  overflow:hidden;
+  white-space:nowrap;
+  text-overflow:ellipsis;
+  font-size:17px;
+  line-height:1.5;
+  letter-spacing:-.5px;
+}
+.amount {
+  flex:none;
+  font-size:18px;
+  font-weight:650;
+  letter-spacing:-.5px;
+  white-space:nowrap;
+  font-variant-numeric:tabular-nums;
+}
+.transaction-meta {
+  display:flex;
+  align-items:center;
+  gap:3px;
+  color:#969696;
+  font-size:12px;
+  line-height:1.5;
+  margin-top:3px;
+}
+.transaction-meta i {
+  display:block;
+  width:1px;
+  height:10px;
+  background:#aaa;
+  margin:0 5px;
+}
+#card-to-top {
+  position:fixed;
+  bottom:44px;
+  right:24px;
+  width:40px;
+  height:40px;
+  border-radius:50%;
+  padding:8px;
+  z-index:2;
+  background:#282828;
+  color:#fff;
+}
+@media (min-width: 700px) {
+  .card-header {
+  padding-inline:30px;
+}
+  .payment-info, .card-history {
+  padding-inline:30px;
+}
+  .transaction {
+  gap:14px;
+}}
+
+[hidden] {
+  display:none !important;
+}
+svg path, svg rect, svg circle {
+  vector-effect:non-scaling-stroke;
+}
+.merchant-icon.book {
+  --tile:#8a79b7;
+}
+.transaction + .transaction-date {
+  margin-top:30px;
+}

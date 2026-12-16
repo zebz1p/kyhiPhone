@@ -1,0 +1,74 @@
+#app > iframe[hidden] {
+  display:none !important;
+}
+#phone-call-layer {
+  position:fixed;
+  inset:0;
+  z-index:1400;
+  height:100%;
+}
+#phone-call-layer[hidden] {
+  display:none !important;
+}
+#phone-call-layer[data-mode="ringing"],
+#phone-call-layer[data-mode="minimized"] {
+  height:calc(90px + env(safe-area-inset-top, 0px));
+}
+#phone-call-layer iframe {
+  display:block;
+  width:100%;
+  height:100%;
+  border:0;
+  background:transparent;
+}
+
+#notice-stack {
+  z-index:1500;
+}
+body:has(#phone-call-layer[data-mode="ringing"]:not([hidden])) #notice-stack,
+body:has(#phone-call-layer[data-mode="minimized"]:not([hidden])) #notice-stack {
+  top:calc(96px + env(safe-area-inset-top, 0px));
+}
+
+#app.home .app-icon {
+  width:62px !important;
+  height:62px !important;
+  border:0;
+  border-radius:22% !important;
+  overflow:hidden;
+}
+#app.home .library-icons {
+  grid-template-columns:repeat(2, 62px);
+  grid-template-rows:repeat(2, 62px);
+  padding:0;
+  gap:0;
+  justify-content:space-evenly;
+  align-content:space-evenly;
+}
+#app.home .library-icons .app-icon {
+  width:62px !important;
+  height:62px !important;
+}
+#app.home .app-initial > img,
+#app.home .calendar-original {
+  width:100% !important;
+  height:100% !important;
+  display:block;
+  margin:0;
+  border-radius:0 !important;
+}
+#taxi-incoming-call { position:fixed; inset:0; z-index:1700; background:#535353; color:#fff; display:flex; flex-direction:column; align-items:center; padding:85px 30px 40px; font-family:Pretendard,-apple-system,sans-serif; }
+#taxi-incoming-call[hidden] { display:none; }
+.taxi-call-background { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:0; }
+#taxi-incoming-call::before { content:""; position:absolute; inset:0; background:rgba(0,0,0,.27); z-index:1; pointer-events:none; }
+.taxi-caller { position:relative; z-index:2; text-align:center; }
+.taxi-caller h1 { font-size:29px; font-weight:400; margin:0; line-height:1.3; }
+.taxi-caller p { font-size:15px; color:#ddd; margin-top:9px; }
+.taxi-phone-actions { position:relative; z-index:2; margin-top:auto; width:100%; max-width:310px; display:grid; grid-template-columns:1fr 1fr; gap:36px 55px; text-align:center; padding-bottom:32px; }
+.taxi-phone-action { display:flex; align-items:center; flex-direction:column; gap:9px; font-size:12px; color:white; }
+.taxi-phone-action > svg { width:24px; height:24px; fill:currentColor; }
+.taxi-phone-circle { width:67px; height:67px; border-radius:50%; border:0; padding:18px; display:flex; align-items:center; justify-content:center; color:#fff; background:#ef5345; outline:none; }
+.taxi-phone-circle svg { width:100%; height:100%; fill:currentColor; }
+.taxi-phone-circle.taxi-answer { background:#65c961; opacity:1; cursor:default; }
+.taxi-home-indicator { position:absolute; z-index:2; bottom:9px; width:125px; height:5px; border-radius:5px; background:white; }
+#app.native-app.native-mybox > iframe { height:100% !important; bottom:0 !important; }

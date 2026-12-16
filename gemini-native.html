@@ -1,0 +1,877 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta name="format-detection" content="telephone=no" />
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#ffffff" />
+    <title>강영현의 iPhone</title>
+    <style>
+      :root {
+        --bg: #ffffff;
+        --text-main: #1f1f1f;
+        --text-muted: #444746;
+        --surface: #f0f4f9;
+        --blue: #0b57d0;
+        --blue-bg: #1a73e8;
+        --border: #e0e0e0;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html,
+      body {
+        width: 100%;
+        height: 100%;
+        height: 100dvh;
+        overflow: hidden;
+        background-color: var(--bg);
+        color: var(--text-main);
+        font-family:
+          -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Segoe UI",
+          Roboto, Helvetica, Arial, sans-serif;
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      button,
+      input {
+        font: inherit;
+        color: inherit;
+        border: none;
+        background: none;
+        outline: none;
+      }
+      button {
+        cursor: pointer;
+      }
+      button:active {
+        opacity: 0.7;
+      }
+      svg {
+        display: block;
+        fill: currentColor;
+      }
+
+      /* 비상호작용 처리 */
+      .non-interactive {
+        pointer-events: none !important;
+      }
+
+      /* App Layout */
+      #app {
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+        width: 100%;
+        position: relative;
+        background: linear-gradient(
+          180deg,
+          #ffffff 0%,
+          #ffffff 50%,
+          #e8f4fc 100%
+        );
+        transition: background 0.5s ease;
+      }
+      #app.chat-active {
+        background: var(--bg);
+      }
+
+      /* Header */
+      .header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        height: 60px;
+        padding: calc(10px + env(safe-area-inset-top, 0px)) 16px 10px;
+        flex: none;
+        z-index: 10;
+      }
+      .header-left,
+      .header-right {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .icon-btn {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        color: var(--text-muted);
+      }
+      .icon-btn svg {
+        width: 24px;
+        height: 24px;
+      }
+
+      .logo-area {
+        display: flex;
+        align-items: center;
+        font-size: 18px;
+        font-weight: 500;
+        color: var(--text-muted);
+        gap: 4px;
+      }
+      .logo-area svg {
+        width: 16px;
+        height: 16px;
+      }
+
+      .avatar {
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        background: var(--blue-bg);
+        color: #ffffff;
+        display: grid;
+        place-items: center;
+        font-size: 13px;
+        font-weight: 600;
+      }
+
+      /* Main Content Area */
+      .main-content {
+        flex: 1;
+        min-height: 0;
+        overflow-y: auto;
+        overflow-x: hidden;
+        padding: 0 16px;
+        display: flex;
+        flex-direction: column;
+        scrollbar-width: none;
+        scroll-behavior: smooth;
+      }
+      .main-content::-webkit-scrollbar {
+        display: none;
+      }
+
+      /* Greeting View */
+      .greeting-view {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding-bottom: 20vh;
+        animation: fade-in 0.8s ease;
+      }
+      .greeting-sparkle {
+        width: 48px;
+        height: 48px;
+        margin-bottom: 20px;
+      }
+      .greeting-title {
+        font-size: 26px;
+        font-weight: 400;
+        letter-spacing: -0.5px;
+        color: #000;
+        -webkit-text-fill-color: #000;
+        margin: 0 0 12px;
+        line-height: 1.45;
+        white-space: pre-line;
+      }
+
+      /* Chat View */
+      .chat-view {
+        display: none;
+        flex-direction: column;
+        padding: 20px 0 40px;
+        gap: 24px;
+      }
+      .message-row {
+        display: flex;
+        width: 100%;
+        flex-direction: column;
+      }
+      .message-row.user {
+        align-items: flex-end;
+      }
+      .message-bubble {
+        max-width: 85%;
+        padding: 12px 16px;
+        font-size: 16px;
+        line-height: 1.6;
+        word-break: keep-all;
+        overflow-wrap: anywhere;
+      }
+      .message-row.user .message-bubble {
+        background: #f1f0f0;
+        border-radius: 20px;
+        border-bottom-right-radius: 20px;
+        color: var(--text-main);
+      }
+
+      .message-row-model-inner {
+        display: flex;
+        justify-content: flex-start;
+        align-items: flex-start;
+        gap: 12px;
+        width: 100%;
+      }
+      .model-icon {
+        width: 24px;
+        height: 24px;
+        flex: none;
+        margin-top: 2px;
+      }
+
+      .model-content-wrapper {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        max-width: 100%;
+        gap: 12px;
+      }
+
+      .message-bubble.model-text {
+        padding: 0;
+        max-width: 100%;
+      }
+      .model-text p {
+        margin-bottom: 14px;
+      }
+      .model-text p:last-child {
+        margin-bottom: 0;
+      }
+
+      /* 위에서 쓸어내리는 애니메이션 */
+      .sweep-reveal {
+        animation: sweepDown 1.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        clip-path: inset(0 0 100% 0);
+      }
+      @keyframes sweepDown {
+        to {
+          clip-path: inset(0 0 0 0);
+        }
+      }
+
+      @keyframes fade-in {
+        from {
+          opacity: 0;
+          transform: translateY(10px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* 답변 하단 디테일 (아이콘 + 안내문구) */
+      .response-actions {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        color: var(--text-muted);
+      }
+      .action-icons {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+      }
+      .action-icons svg {
+        display: block;
+        flex: 0 0 18px;
+        width: 18px;
+        height: 18px;
+        overflow: visible;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.8;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .action-icons .thumb-down.filled {
+        fill: currentColor; /* 붐따 칠해짐 */
+      }
+      .disclaimer {
+        font-size: 12px;
+        color: #757575;
+        line-height: 1.4;
+      }
+      .disclaimer span {
+        text-decoration: underline;
+        text-decoration-style: dotted;
+        text-underline-offset: 3px;
+      }
+
+      /* 생성 중지 라인 (사진과 동일한 UI로 수정됨) */
+      .stop-line-container {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        margin-top: 16px;
+        gap: 12px;
+      }
+      .stop-line-container::before,
+      .stop-line-container::after {
+        content: "";
+        flex: 1;
+        height: 1px;
+        background-color: #d1d1d1;
+      }
+      .stop-line-text {
+        font-size: 13px;
+        color: #555555;
+        white-space: nowrap;
+      }
+
+      /* Input Area (Footer) - 글래스 효과 제거, 솔리드로 수정 */
+      .footer {
+        padding: 8px 16px calc(12px + env(safe-area-inset-bottom, 0px));
+        flex: none;
+        background: transparent;
+      }
+      .input-bar {
+        display: flex;
+        align-items: center;
+        background: #ffffff; /* 솔리드 배경 */
+        border: 1px solid #f0f0f0;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+        border-radius: 30px;
+        min-height: 56px;
+        padding: 6px 6px 6px 16px;
+        gap: 8px;
+      }
+      .input-bar .plus-btn {
+        color: var(--text-muted);
+        font-size: 24px;
+        width: 32px;
+        height: 32px;
+        display: grid;
+        place-items: center;
+        flex: none;
+      }
+      .input-field {
+        flex: 1;
+        min-width: 0;
+        font-size: 16px;
+        color: var(--text-main);
+      }
+      .input-field::placeholder {
+        color: #757575;
+      }
+      .input-actions {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        flex: none;
+      }
+      .action-btn {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        color: var(--text-muted);
+      }
+      .action-btn svg {
+        width: 22px;
+        height: 22px;
+      }
+
+      /* 오디오 파형 아이콘 스타일 추가 */
+      .wave-btn {
+        background-color: #e8f0fe;
+        color: #1f1f1f;
+      }
+
+      /* Sidebar */
+      #sidebar-overlay {
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.4);
+        z-index: 100;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.3s ease;
+      }
+      #sidebar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 82%;
+        max-width: 340px;
+        height: 100%;
+        background: var(--bg);
+        z-index: 101;
+        transform: translateX(-100%);
+        transition: transform 0.3s cubic-bezier(0.2, 0, 0, 1);
+        display: flex;
+        flex-direction: column;
+      }
+      body.sidebar-open #sidebar-overlay {
+        opacity: 1;
+        pointer-events: auto;
+      }
+      body.sidebar-open #sidebar {
+        transform: translateX(0);
+      }
+
+      .sidebar-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: calc(16px + env(safe-area-inset-top, 0px)) 16px 12px;
+      }
+      .sidebar-title {
+        font-size: 18px;
+        font-weight: 500;
+        margin-left: 4px;
+      }
+      .sidebar-actions {
+        display: flex;
+        gap: 8px;
+      }
+      .sidebar-actions button {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        border: 1px solid var(--border);
+        display: grid;
+        place-items: center;
+        color: var(--text-main);
+      }
+      .sidebar-actions button svg {
+        width: 20px;
+        height: 20px;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.5;
+      }
+
+      .new-chat-btn {
+        margin: 12px 16px 20px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 12px 16px;
+        background: var(--surface);
+        border-radius: 24px;
+        font-size: 15px;
+        font-weight: 500;
+        width: calc(100% - 32px);
+      }
+      .new-chat-btn svg {
+        width: 18px;
+        height: 18px;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 2;
+      }
+
+      .history-list {
+        flex: 1;
+        overflow-y: auto;
+        display: flex;
+        flex-direction: column;
+      }
+      .history-item {
+        display: block;
+        width: 100%;
+        text-align: left;
+        padding: 18px 20px;
+        font-size: 15px;
+        color: var(--text-main);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        border-bottom: 1px solid var(--border);
+      }
+      .history-item:active {
+        background: var(--surface);
+      }
+
+      /* Sidebar Bottom Profile */
+      .sidebar-bottom {
+        flex: none;
+        padding: 16px 20px calc(16px + env(safe-area-inset-bottom, 0px));
+        border-top: 1px solid var(--border);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .profile-info {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .profile-ring {
+        padding: 2px;
+        border-radius: 50%;
+        background: conic-gradient(
+          from 0deg,
+          #4285f4,
+          #ea4335,
+          #fbbc04,
+          #34a853,
+          #4285f4
+        );
+        display: grid;
+        place-items: center;
+      }
+      .profile-avatar {
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        background: var(--blue-bg);
+        color: #fff;
+        display: grid;
+        place-items: center;
+        font-size: 14px;
+        font-weight: 600;
+        border: 2px solid var(--bg);
+      }
+      .profile-name {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+      }
+      .profile-name strong {
+        font-size: 15px;
+        font-weight: 500;
+      }
+      .profile-name span {
+        font-size: 13px;
+        color: var(--text-muted);
+      }
+
+      .settings-icon svg {
+        width: 24px;
+        height: 24px;
+        fill: none;
+        stroke: var(--text-muted);
+        stroke-width: 1.5;
+      }
+    </style>
+    <style>
+      img:not([src]),
+      img[src=""] {
+        visibility: hidden;
+      }
+      .status-bar,
+      #iphone-status-bar {
+        display: none !important;
+      }
+    </style>
+    <link rel="stylesheet" href="css/system-controls.css" />
+  </head>
+  <body>
+    <div id="app">
+      <!-- Header -->
+      <header class="header">
+        <div class="header-left">
+          <button class="icon-btn" id="menu-btn" aria-label="메뉴 열기">
+            <svg viewBox="0 0 24 24">
+              <path
+                d="M3 12h18M3 6h18M3 18h18"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+              />
+            </svg>
+          </button>
+          <div class="logo-area">
+            Gemini
+            <svg viewBox="0 0 24 24" fill="currentColor" stroke="none">
+              <path d="M7 10l5 5 5-5z" />
+            </svg>
+          </div>
+        </div>
+        <div class="header-right">
+          <div class="avatar non-interactive">영현</div>
+        </div>
+      </header>
+
+      <!-- Main Content -->
+      <main class="main-content" id="main-content">
+        <!-- Greeting Screen -->
+        <div class="greeting-view" id="greeting-view">
+          <img class="greeting-sparkle" src="imges/gemini.svg" alt="Gemini 로고" />
+          <h1 class="greeting-title">영현님, 안녕하세요.
+어떻게 도와드릴까요?</h1>
+        </div>
+
+        <!-- Chat Screen -->
+        <div class="chat-view" id="chat-view"></div>
+      </main>
+
+      <!-- Footer Input Area -->
+      <footer class="footer">
+        <div class="input-bar non-interactive">
+          <button class="plus-btn">+</button>
+          <input
+            type="text"
+            class="input-field"
+            id="chat-input"
+            placeholder="Gemini에게 물어보세요"
+            autocomplete="off"
+          />
+          <div class="input-actions">
+            <!-- 마이크 아이콘 -->
+            <button class="action-btn">
+              <svg viewBox="0 0 24 24" fill="currentColor" stroke="none">
+                <path
+                  d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3z"
+                />
+                <path
+                  d="M17 11c0 2.76-2.24 5-5 5s-5-2.24-5-5H5c0 3.53 2.61 6.43 6 6.92V21h2v-3.08c3.39-.49 6-3.39 6-6.92h-2z"
+                />
+              </svg>
+            </button>
+            <!-- 오디오 파형 아이콘 (파란 원 배경) -->
+            <button class="action-btn wave-btn">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path
+                  d="M11 5v14h2V5h-2zm-4 4v6h2V9H7zm8 0v6h2V9h-2zm-12 3v2h2v-2H3zm16 0v2h2v-2h-2z"
+                />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <!-- Sidebar -->
+    <div id="sidebar-overlay"></div>
+    <aside id="sidebar">
+      <div class="sidebar-header">
+        <span class="sidebar-title">Gemini</span>
+        <div class="sidebar-actions">
+          <button class="non-interactive">
+            <svg viewBox="0 0 24 24">
+              <circle cx="11" cy="11" r="6" />
+              <path d="M20 20l-4.5-4.5" />
+            </svg>
+          </button>
+          <button id="sidebar-close">
+            <svg viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12" /></svg>
+          </button>
+        </div>
+      </div>
+      <button class="new-chat-btn non-interactive">
+        <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" /></svg> 새 채팅
+      </button>
+
+      <div class="history-list" id="history-list">
+        <!-- 기록 렌더링 영역 -->
+      </div>
+
+      <!-- 사이드바 하단 프로필 영역 -->
+      <div class="sidebar-bottom non-interactive">
+        <div class="profile-info">
+          <div class="profile-ring">
+            <div class="profile-avatar">영현</div>
+          </div>
+          <div class="profile-name">
+            <strong>강영현</strong>
+            <span>Pro</span>
+          </div>
+        </div>
+        <div class="settings-icon">
+          <svg viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="3" />
+            <path
+              d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.8 1 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"
+            />
+          </svg>
+        </div>
+      </div>
+    </aside>
+
+    <script>
+      // ==========================================
+      // 1. Data Structure (과거 기록 역순 & 붐따 적용 여부)
+      // ==========================================
+      // 자동화될 텍스트 (문단 띄어쓰기 유지)
+      const session = parent.PhoneRuntime.get("gemini", {
+        history: parent.CHAPTER.utility.gemini.history,
+        active: null,
+      });
+      const chatHistory = session.history;
+      for(const item of parent.CHAPTER.utility.gemini.history){const saved=chatHistory.find(h=>h.id===item.id);if(!saved)chatHistory.push(structuredClone(item));else if(item.id==='past-question-2')Object.assign(saved,structuredClone(item));}
+
+      const actionIconsHtml = (isDisliked) => `
+        <div class="response-actions non-interactive">
+          <div class="action-icons" aria-label="답변 도구">
+            <svg viewBox="0 0 24 24" width="24" height="24" role="img" aria-label="좋아요"><path d="M7.5 10.5 11 3a2 2 0 0 1 3.8 1.1l-.8 5.4h5.2a2 2 0 0 1 2 2.3l-1.2 8a2 2 0 0 1-2 1.7H7.5Zm0 0H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h3.5"/></svg>
+            <svg class="thumb-down ${isDisliked?'filled':''}" viewBox="0 0 24 24" width="24" height="24" role="img" aria-label="싫어요"><g transform="rotate(180 12 12)"><path d="M7.5 10.5 11 3a2 2 0 0 1 3.8 1.1l-.8 5.4h5.2a2 2 0 0 1 2 2.3l-1.2 8a2 2 0 0 1-2 1.7H7.5Zm0 0H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h3.5"/></g></svg>
+            <svg viewBox="0 0 24 24" width="24" height="24" role="img" aria-label="공유"><path d="M12 15V2.5m-4 4 4-4 4 4M4 11.5v8A2.5 2.5 0 0 0 6.5 22h11a2.5 2.5 0 0 0 2.5-2.5v-8"/></svg>
+            <svg viewBox="0 0 24 24" width="24" height="24" role="img" aria-label="복사"><path d="M5 7H4.5A2.5 2.5 0 0 0 2 9.5v10A2.5 2.5 0 0 0 4.5 22h8a2.5 2.5 0 0 0 2.5-2.5V19"/><rect x="7" y="2" width="14" height="17" rx="3"/></svg>
+            <svg viewBox="0 0 24 24" width="24" height="24" role="img" aria-label="더 보기"><g fill="currentColor" stroke="none"><circle cx="4" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="20" cy="12" r="1.6"/></g></svg>
+          </div>
+          <div class="disclaimer">Gemini는 AI이며 인물 등에 관한 정보 제공 시 실수를 할 수 있습니다. <span>개인정보 보호 및 Gemini</span></div>
+        </div>`;
+
+      const app = document.getElementById("app");
+      const greetingView = document.getElementById("greeting-view");
+      greetingView.querySelector("h1").textContent =
+        parent.CHAPTER.utility.gemini.greeting;
+      const chatView = document.getElementById("chat-view");
+      const chatInput = document.getElementById("chat-input");
+      const mainContent = document.getElementById("main-content");
+      const historyList = document.getElementById("history-list");
+
+      // ==========================================
+      // 2. UI & Automation Logic
+      // ==========================================
+
+      function formatText(text) {
+        return String(text).replace(/[&<>"\']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","\'":"&#39;"}[c])).replace(/\n/g, "<br>");
+      }
+
+      function appendMessage(
+        role,
+        text,
+        animate = false,
+        isStopped = false,
+        isDisliked = false,
+      ) {
+        const row = document.createElement("div");
+        row.className = `message-row ${role}`;
+
+        if (role === "user") {
+          row.innerHTML = `<div class="message-bubble">${formatText(text)}</div>`;
+          chatView.appendChild(row);
+          mainContent.scrollTop = mainContent.scrollHeight;
+        } else {
+          row.innerHTML = `
+      <div class="message-row-model-inner ${animate ? "sweep-reveal" : ""}">
+        <div class="model-content-wrapper">
+          <div class="message-bubble model-text">
+            ${formatText(text)}
+          </div>
+          ${actionIconsHtml(isDisliked)}
+        </div>
+      </div>
+      ${
+        isStopped
+          ? `
+        <div class="stop-line-container">
+          <span class="stop-line-text">요청에 의해 대답이 중지되었습니다.</span>
+        </div>
+      `
+          : ""
+      }
+    `;
+          chatView.appendChild(row);
+          mainContent.scrollTop = mainContent.scrollHeight;
+        }
+      }
+
+      // 자동화 타이핑 및 제출
+      // 과거 기록 렌더링
+      function renderHistory() {
+        historyList.innerHTML = "";
+        chatHistory.forEach((history) => {
+          const btn = document.createElement("button");
+          btn.className = "history-item";
+          btn.textContent = history.title;
+          btn.disabled=history.disabled===true;
+          if(!btn.disabled)btn.onclick = () => loadChatHistory(history);
+          historyList.appendChild(btn);
+        });
+      }
+
+      function loadChatHistory(historyObj) {
+        session.active = historyObj.id;
+        closeSidebar();
+        greetingView.style.display = "none";
+        app.classList.add("chat-active");
+        chatView.style.display = "flex";
+        chatView.innerHTML = "";
+
+        historyObj.messages.forEach((msg) => {
+          appendMessage(
+            msg.role,
+            msg.text,
+            false,
+            msg.isStopped,
+            msg.isDisliked,
+          );
+        });
+      }
+
+      // 사이드바 토글
+      const menuBtn = document.getElementById("menu-btn");
+      const sidebarClose = document.getElementById("sidebar-close");
+      const sidebarOverlay = document.getElementById("sidebar-overlay");
+
+      function openSidebar() {
+        document.body.classList.add("sidebar-open");
+      }
+      function closeSidebar() {
+        document.body.classList.remove("sidebar-open");
+      }
+
+      menuBtn.onclick = openSidebar;
+      sidebarClose.onclick = closeSidebar;
+      sidebarOverlay.onclick = closeSidebar;
+
+      // 초기 설정
+      renderHistory();
+      if (session.active) {
+        const previous = chatHistory.find((h) => h.id === session.active);
+        if (previous) loadChatHistory(previous);
+      }
+      parent.PhoneRuntime.forms(
+        document,
+        "gemini",
+        () => session.active || "new",
+      );
+      chatInput.addEventListener("keydown", (event) => {
+        if (
+          event.key !== "Enter" ||
+          event.isComposing ||
+          !chatInput.value.trim()
+        )
+          return;
+        const text = chatInput.value;
+        chatInput.value = "";
+        greetingView.style.display = "none";
+        app.classList.add("chat-active");
+        chatView.style.display = "flex";
+        let history = chatHistory.find((h) => h.id === session.active);
+        if (!history) {
+          history = {
+            id: "chat-" + Date.now(),
+            title: text.slice(0, 40),
+            messages: [],
+          };
+          chatHistory.unshift(history);
+          session.active = history.id;
+          history = chatHistory[0];
+        }
+        history.messages.push({ role: "user", text });
+        appendMessage("user", text);
+        renderHistory();
+      });
+    </script>
+    <script>
+      document.addEventListener(
+        "error",
+        (e) => {
+          if (e.target.tagName === "IMG") e.target.style.visibility = "hidden";
+        },
+        true,
+      );
+      document.addEventListener("click", (e) => {
+        const a = e.target.closest("a[href]");
+        if (a && /home\.html/.test(a.getAttribute("href"))) {
+          e.preventDefault();
+          parent.nativeExit?.();
+        }
+      });
+    </script>
+  </body>
+</html>

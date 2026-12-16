@@ -1,0 +1,559 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <title>강영현의 iPhone</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        height: 100%;
+        width: 100%;
+        overflow: hidden;
+        background: #000;
+        color: #fff;
+        font-family:
+          -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+      }
+      button {
+        border: 0;
+        background: none;
+        padding: 0;
+        font: inherit;
+        color: inherit;
+        cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+        appearance: none;
+        -webkit-appearance: none;
+      }
+      button:disabled {
+        cursor: default;
+      }
+      button:focus-visible {
+        outline: 2px solid #ffe000;
+        outline-offset: 4px;
+      }
+      svg {
+        width: 25px;
+        height: 25px;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.7;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        display: block;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      .camera {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        display: grid;
+        grid-template-rows: clamp(44px, 7.7dvh, 72px) minmax(0, 1fr) minmax(
+            0,
+            10.5%
+          );
+        background: #000;
+      }
+      .camera-top {
+        position: relative;
+        z-index: 2;
+        min-height: 0;
+        display: flex;
+        align-items: flex-end;
+        justify-content: center;
+        padding: 0 12px clamp(8px, 1.2dvh, 12px);
+        background: #000;
+      }
+      .privacy-dot {
+        position: absolute;
+        left: 55.5%;
+        top: 50%;
+        transform: translate(-50%, -50%);
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: #32c759;
+      }
+      .settings {
+        position: absolute;
+        z-index: 2;
+        top: clamp(12px, 1.8dvh, 20px);
+        left: 50%;
+        transform: translateX(-50%);
+        display: flex;
+        align-items: flex-start;
+        justify-content: center;
+        gap: clamp(18px, 6vw, 26px);
+        text-align: center;
+        font-size: 15px;
+        line-height: 1.1;
+      }
+      .settings svg {
+        width: 23px;
+        height: 24px;
+      }
+      .settings small {
+        display: block;
+        font-size: 9px;
+        margin-top: 3px;
+      }
+      .settings .ev {
+        font:
+          15px ui-monospace,
+          SFMono-Regular,
+          monospace;
+      }
+      .settings .heif {
+        font-size: 14px;
+        letter-spacing: 0.4px;
+      }
+      .viewfinder {
+        position: relative;
+        min-width: 0;
+        min-height: 0;
+        width: 100%;
+        overflow: hidden;
+        background: #292825;
+        touch-action: none;
+      }
+      #recent-video { width:100%; height:100%; object-fit:cover; pointer-events:none; }
+      #recent-video[hidden] { display:none; }
+      .viewfinder video,
+      .viewfinder > img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center;
+      }
+      .grid {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        background:
+          linear-gradient(
+            to right,
+            transparent calc(33.333% - 0.5px),
+            #ffffff50 33.333%,
+            transparent calc(33.333% + 0.5px),
+            transparent calc(66.666% - 0.5px),
+            #ffffff50 66.666%,
+            transparent calc(66.666% + 0.5px)
+          ),
+          linear-gradient(
+            to bottom,
+            transparent calc(33.333% - 0.5px),
+            #ffffff50 33.333%,
+            transparent calc(33.333% + 0.5px),
+            transparent calc(66.666% - 0.5px),
+            #ffffff50 66.666%,
+            transparent calc(66.666% + 0.5px)
+          );
+      }
+      .focus {
+        position: absolute;
+        width: 54px;
+        height: 54px;
+        border: 1px solid #ffe000;
+        transform: translate(-50%, -50%);
+        pointer-events: none;
+      }
+      .capture-row {
+        position: absolute;
+        z-index: 2;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 12.3046875dvh;
+        min-width: 0;
+        min-height: 0;
+        display: grid;
+        grid-template-columns: clamp(34px, 11.9vw, 48px) minmax(0, 1fr) clamp(
+            34px,
+            11.9vw,
+            48px
+          );
+        align-items: center;
+        justify-items: center;
+        padding: 0 8.5%;
+        background: transparent;
+      }
+      .round {
+        height: clamp(34px, 11.9vw, 48px);
+        width: clamp(34px, 11.9vw, 48px);
+        border-radius: 50%;
+        background: #202020;
+        display: grid;
+        place-items: center;
+      }
+      .aperture {
+        font:
+          italic 23px Georgia,
+          serif;
+      }
+      .filters {
+        height: clamp(34px, 11.9vw, 47px);
+        width: clamp(34px, 11.9vw, 47px);
+        border: 1.5px solid #ffe000;
+        background: #050505;
+        box-shadow: 0 0 0 2px #282828;
+      }
+      .dots {
+        display: grid;
+        grid-template-columns: repeat(3, 4px);
+        gap: 3px;
+      }
+      .dots i {
+        height: 4px;
+        width: 4px;
+        background: white;
+        border-radius: 50%;
+      }
+      .shutter {
+        width: min(20vw, 9.5dvh, 88px);
+        height: min(20vw, 9.5dvh, 88px);
+        min-width: 0;
+        min-height: 0;
+        aspect-ratio: 1 / 1;
+        align-self: center;
+        justify-self: center;
+        border-radius: 50%;
+        padding: 5px;
+        background: #2b2b2b;
+        border: 1px solid #747474;
+        box-shadow: inset 0 1px 3px #ffffff40;
+      }
+      .shutter i {
+        display: block;
+        width: 100%;
+        height: 100%;
+        border-radius: 50%;
+        background: #fff;
+      }
+      .shutter:active i {
+        background: #d5d5d5;
+        transform: scale(0.96);
+      }
+      .camera-bottom {
+        min-width: 0;
+        min-height: 0;
+        display: grid;
+        grid-template-columns: clamp(34px, 11.9vw, 47px) minmax(0, 230px) clamp(
+            34px,
+            11.9vw,
+            47px
+          );
+        align-items: center;
+        justify-content: space-between;
+        gap: clamp(4px, 2vw, 10px);
+        padding: 0 8.5% max(1.5dvh, env(safe-area-inset-bottom));
+        background: #000;
+      }
+      .thumb {
+        width: clamp(34px, 11.9vw, 47px);
+        height: clamp(34px, 11.9vw, 47px);
+        min-height: 0;
+        aspect-ratio: 1 / 1;
+        border-radius: 50%;
+        overflow: hidden;
+        background: #202020;
+        border: 1px solid #ffffff15;
+      }
+      .thumb img {
+        height: 100%;
+        width: 100%;
+        object-fit: cover;
+      }
+      .modes {
+        min-width: 0;
+        height: clamp(34px, 11.9vw, 47px);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #101010;
+        border-radius: 30px;
+        white-space: nowrap;
+        overflow: hidden;
+        gap: 2px;
+        font-size: clamp(10px, 3.3vw, 14px);
+      }
+      .modes span {
+        display: grid;
+        place-items: center;
+        height: 100%;
+        line-height: 1;
+        flex: none;
+        padding: 10px clamp(3px, 1.3vw, 8px);
+        color: #ccc;
+      }
+      .modes .selected {
+        border: 1px solid #4d4d4d;
+        background: #242424;
+        border-radius: 999px;
+        color: #ffe000;
+        aspect-ratio: 62 / 47;
+        flex: 0 0 calc(clamp(34px, 11.9vw, 47px) * 1.32);
+        width: calc(clamp(34px, 11.9vw, 47px) * 1.32);
+        padding: 0;
+      }
+      .flip {
+        width: clamp(34px, 11.9vw, 47px);
+        height: clamp(34px, 11.9vw, 47px);
+        min-height: 0;
+        aspect-ratio: 1 / 1;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        background: #202020;
+      }
+      .flip svg {
+        height: 29px;
+        width: 29px;
+      }
+      .toast {
+        position: fixed;
+        bottom: 130px;
+        left: 50%;
+        transform: translateX(-50%);
+        padding: 10px 15px;
+        border-radius: 16px;
+        background: #202020e8;
+        color: #fff;
+        font-size: 13px;
+        z-index: 6;
+        max-width: calc(100% - 30px);
+        text-align: center;
+      }
+      @media (min-width: 700px) {
+        .camera-bottom {
+          justify-content: center;
+          gap: 28px;
+        }
+      }
+    </style>
+    <link rel="stylesheet" href="css/system-controls.css" />
+  </head>
+  <body>
+    <main class="camera">
+      <header class="camera-top">
+        <span class="privacy-dot" aria-hidden="true"></span>
+      </header>
+      <section id="viewfinder" class="viewfinder" aria-label="카메라 미리보기">
+        <div class="settings" aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+            <path d="M13.5 2 5 13.5h6.2l-.7 8.5L19 10.5h-6.2L13.5 2Z" />
+            <path d="M3 3 21 21" stroke="#000" stroke-width="4.5" />
+            <path d="M3 3 21 21" /></svg
+          ><svg viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="10" stroke-dasharray="1 2" />
+            <circle cx="12" cy="12" r="7" />
+            <circle cx="12" cy="12" r="4" />
+            <path d="m3 3 18 18" />
+          </svg>
+          <div class="ev">0.0<small>EV</small></div>
+          <div class="heif">HEIF<small>48</small></div>
+        </div>
+        <img id="poster" alt="" hidden>
+        <video
+          id="preview"
+          autoplay
+          muted
+          loop
+          playsinline
+          preload="auto"
+          poster="imges/camera-dowoon-preview.jpg"
+        ></video>
+        <div class="grid"></div>
+        <div id="focus" class="focus" hidden></div>
+        <section class="capture-row">
+          <span aria-hidden="true"></span
+          ><button id="shutter" class="shutter" aria-label="사진 촬영">
+            <i></i></button
+          ><span class="round filters" aria-hidden="true"
+            ><span class="dots"><i></i><i></i><i></i><i></i><i></i><i></i></span
+          ></span>
+        </section>
+      </section>
+      <footer class="camera-bottom">
+        <button id="recent" class="thumb" aria-label="촬영한 사진 보기">
+          <video id="recent-video" muted playsinline hidden></video>
+          <img id="recent-image" alt="" hidden />
+        </button>
+        <div class="modes" aria-label="사진 촬영 모드">
+          <span>비디오</span><span class="selected">사진</span
+          ><span>인물 사진</span>
+        </div>
+        <span class="flip" aria-hidden="true"
+          ><svg viewBox="0 0 24 24">
+            <path
+              d="M3 9a9 9 0 0 1 16-4l2 3M21 3v5h-5M21 15a9 9 0 0 1-16 4l-2-3M3 21v-5h5"
+            /></svg
+        ></span>
+      </footer>
+    </main>
+    <p id="toast" class="toast" hidden role="status"></p>
+
+    <script src="js/camera-library.js"></script>
+    <script src="js/photo-frame.js"></script>
+    <script>
+      // 카메라에 보이는 영상은 이 경로에서 바꿀 수 있습니다. 촬영 시 현재 프레임을 저장합니다. 로컬 보안 제한 시 영상 경로와 촬영 시각을 보관합니다.
+      const CAMERA_PREVIEW = parent.CHAPTER.media.camera?.video || "";
+      (async () => {
+        "use strict";
+        const $ = (id) => document.getElementById(id),
+          video = $("preview"),
+          timeline = window.PhotoTimeline;
+        const fallback = {
+          albumId: "standalone-camera",
+          simDate: "2026-08-04",
+          activeSeconds: 0,
+        };
+        const config = () => parent.storyCameraConfig?.() || fallback;
+        let shots = [],
+          busy = false,
+          pendingExit = false,
+          recentId = null,
+          thumbURL = null,
+          focusTimer;
+        function toast(text) {
+          $("toast").textContent = text;
+          $("toast").hidden = false;
+          clearTimeout(toast.timer);
+          toast.timer = setTimeout(() => ($("toast").hidden = true), 2300);
+        }
+        function thumb(photo) {
+          if(!photo)return;
+          if(photo.videoSrc){
+            $("recent-image").hidden=true;
+            const recentVideo=$("recent-video");recentVideo.hidden=false;PhotoFrame.freeze(recentVideo,photo);recentId=photo.id;return;
+          }
+          $("recent-video").hidden=true;
+          if(photo.src){$("recent-image").src=photo.src;$("recent-image").hidden=false;recentId=photo.id;return;}
+          if(!photo.blob)return;
+          if (thumbURL) URL.revokeObjectURL(thumbURL);
+          thumbURL = URL.createObjectURL(photo.blob);
+          $("recent-image").src = thumbURL;
+          $("recent-image").hidden = false;
+          recentId = photo.id;
+        }
+        CameraLibrary.list(config().albumId).then(saved=>{
+          const all=new Map([...saved,...shots].map(photo=>[photo.id,photo]));
+          shots=[...all.values()];thumb(timeline.merge([],shots).at(-1));
+        });
+        const previewPoster = config().previewPoster;
+        if(previewPoster){video.poster=previewPoster;$("poster").src=previewPoster;$("poster").hidden=false;}
+        const previewSource=CAMERA_PREVIEW;
+        if (previewSource) {
+          video.src = previewSource;
+          video.play().catch(() => {});
+        }
+        video.addEventListener("playing", () => {
+          $("poster").hidden = true;
+        });
+        $("viewfinder").onpointerdown = (e) => {
+          if (e.target.closest(".capture-row,.settings")) return;
+          const r = $("viewfinder").getBoundingClientRect();
+          $("focus").style.left =
+            Math.max(28, Math.min(r.width - 28, e.clientX - r.left)) + "px";
+          $("focus").style.top =
+            Math.max(28, Math.min(r.height - 28, e.clientY - r.top)) + "px";
+          $("focus").hidden = false;
+          clearTimeout(focusTimer);
+          focusTimer = setTimeout(() => ($("focus").hidden = true), 850);
+          video.play().catch(() => {});
+        };
+        $("shutter").onclick = async () => {
+          if (busy) return;
+          parent.PhoneAudio?.play("cameraShutter");
+          const source = video.readyState >= 2 ? video : $("poster");
+          const emptyPreview = !previewSource && !previewPoster && !video.getAttribute("src");
+          const w =
+              video.readyState >= 2 ? video.videoWidth : source.naturalWidth,
+            h =
+              video.readyState >= 2 ? video.videoHeight : source.naturalHeight;
+          if ((!w || !h) && !emptyPreview) {
+            toast("카메라를 준비하고 있어요. 잠시 후 눌러 주세요.");
+            return;
+          }
+          busy = true;
+          $("shutter").disabled = true;
+          $("recent").disabled = true;
+          try {
+            const area = $("viewfinder").getBoundingClientRect(),
+              crop = timeline.crop(w||area.width, h||area.height, area.width, area.height),
+              canvas = document.createElement("canvas");
+            canvas.width = Math.min(1200, Math.round(crop.sw));
+            canvas.height = Math.round(
+              (canvas.width * area.height) / area.width,
+            );
+            const c=config(),capturedTime=video.currentTime||0;
+            let blob=null,reference=null;
+            try{
+              const context=canvas.getContext("2d");
+              if(emptyPreview){context.fillStyle="#292825";context.fillRect(0,0,canvas.width,canvas.height);}
+              else context.drawImage(source,crop.sx,crop.sy,crop.sw,crop.sh,0,0,canvas.width,canvas.height);
+              blob=await new Promise(resolve=>canvas.toBlob(resolve,"image/jpeg",.9));
+              if(!blob)throw Error("empty capture");
+            }catch(error){
+              if(error?.name!=="SecurityError")throw error;
+              reference=source===video?{kind:"video-frame",videoSrc:video.currentSrc||video.src,frameTime:capturedTime}:{kind:"capture-reference",src:source.currentSrc||source.src};
+              if(!reference.videoSrc&&!reference.src)throw error;
+            }
+            const photo={id:"camera-"+(window.crypto?.randomUUID?.()||Date.now().toString(36)+"-"+Math.random().toString(36).slice(2)),albumId:c.albumId,kind:"capture",label:"카메라 촬영 사진",createdAt:timeline.nextStamp(c,shots),captureScope:timeline.scope(c),width:canvas.width,height:canvas.height,...(reference||{blob})};
+            await CameraLibrary.save(photo);
+            shots.push(photo);
+            thumb(photo);
+          } catch (error) {
+            console.error(
+              "Camera capture failed:",
+              error?.name,
+              error?.message,
+            );
+            toast("사진을 저장하지 못했어요. 다시 촬영해 주세요.");
+          } finally {
+            busy = false;
+            $("shutter").disabled = false;
+            $("recent").disabled = false;
+            if (pendingExit) {
+              video.pause();
+              parent.nativeExit?.();
+            }
+          }
+        };
+        $("recent").onclick = () => {
+          video.pause();
+          parent.storyCameraOpenPhotos?.(recentId);
+        };
+        window.gameBack = () => {
+          if (busy) {
+            pendingExit = true;
+            return true;
+          }
+          video.pause();
+          parent.nativeExit?.();
+          return true;
+        };
+        window.addEventListener("pagehide", () => {
+          video.pause();
+          if (thumbURL) URL.revokeObjectURL(thumbURL);
+        });
+        document.addEventListener("visibilitychange", () => {
+          if (document.hidden) video.pause();
+          else video.play().catch(() => {});
+        });
+      })();
+    </script>
+  </body>
+</html>
