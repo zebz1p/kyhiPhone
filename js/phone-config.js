@@ -2350,7 +2350,7 @@ window.CHAPTER = {
             "text": "이 얘기를 듣고 있는 내가 지금 개꿈 꾸는 거 같다"
           },
           {
-            "sender": "me",
+            "sender": "them",
             "text": "이참에 손절해라 그냥"
           },
           {
