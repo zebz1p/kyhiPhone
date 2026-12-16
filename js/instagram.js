@@ -357,10 +357,11 @@
   function renderThread() {
     const c = detailSettings.conversations[threadIndex];
     c.unread = 0;
+    const username = c.username?.trim() || "";
     const conversationIndex=data.conversations.findIndex(chat=>chat.id===c.id);
     const contactBinding=conversationIndex>=0?`data-pe-path="${esc(JSON.stringify(['chapter','instagram','conversations',conversationIndex,'name']))}"`:'';
     const blockedFooter=`<footer class="dm-blocked-footer"><strong>${esc(c.name)}님을 차단했습니다</strong><p>차단 해제하지 않는 한 이 프로필에 메시지를 보내거나 전화를 걸 수 없습니다</p><div><button disabled>차단 해제</button><button disabled class="blocked-delete">삭제</button></div></footer>`;
-    panel.innerHTML = `<header class="detail-head thread-head"><button data-route="dm" aria-label="뒤로">${ico("back")}</button>${c.account === "peer" ? `<button data-yh-profile>${face(c.photo)}</button>` : face(c.photo)}<div class="head-title" ${c.account === "peer" ? 'data-yh-profile role="button" tabindex="0"' : ""}><span ${contactBinding}>${esc(c.name)}</span>${c.blocked?'':` <small>${esc(c.username || c.name)}</small>`}</div><button disabled aria-label="전화">${ico("phone")}</button><button disabled aria-label="영상 통화">${ico("video")}</button></header><div class="detail-body" id="thread-body"><div class="thread-intro">${face(c.photo)}<h2 ${contactBinding}>${esc(c.name)}</h2>${c.blocked?'':`<div class="thread-username">${esc(c.username || c.name)}</div>`}<button ${c.account === "peer" ? "data-yh-profile" : "disabled"}>프로필 보기</button></div><div id="thread-messages"></div></div>${c.blocked?blockedFooter:`<form class="dm-form" id="dm-form"><button type="button" disabled class="camera-button" aria-label="카메라">${ico("camera")}</button><input aria-label="메시지" placeholder="메시지 보내기..." autocomplete="off"><button type="button" disabled aria-label="음성">${ico("mic")}</button><button type="button" disabled aria-label="사진">${ico("image")}</button><button type="button" disabled aria-label="스티커">${ico("sticker")}</button><button class="submit" type="submit" hidden>보내기</button><button type="button" disabled class="dm-plus" aria-label="더 보기">${ico("plus")}</button></form>`}`;
+    panel.innerHTML = `<header class="detail-head thread-head"><button data-route="dm" aria-label="뒤로">${ico("back")}</button>${c.account === "peer" ? `<button data-yh-profile>${face(c.photo)}</button>` : face(c.photo)}<div class="head-title" ${c.account === "peer" ? 'data-yh-profile role="button" tabindex="0"' : ""}><span ${contactBinding}>${esc(c.name)}</span>${c.blocked || !username?'':` <small>${esc(username)}</small>`}</div><button disabled aria-label="전화">${ico("phone")}</button><button disabled aria-label="영상 통화">${ico("video")}</button></header><div class="detail-body" id="thread-body"><div class="thread-intro">${face(c.photo)}<h2 ${contactBinding}>${esc(c.name)}</h2>${c.blocked || !username?'':`<div class="thread-username">${esc(username)}</div>`}<button ${c.account === "peer" ? "data-yh-profile" : "disabled"}>프로필 보기</button></div><div id="thread-messages"></div></div>${c.blocked?blockedFooter:`<form class="dm-form" id="dm-form"><button type="button" disabled class="camera-button" aria-label="카메라">${ico("camera")}</button><input aria-label="메시지" placeholder="메시지 보내기..." autocomplete="off"><button type="button" disabled aria-label="음성">${ico("mic")}</button><button type="button" disabled aria-label="사진">${ico("image")}</button><button type="button" disabled aria-label="스티커">${ico("sticker")}</button><button class="submit" type="submit" hidden>보내기</button><button type="button" disabled class="dm-plus" aria-label="더 보기">${ico("plus")}</button></form>`}`;
     paintThread();
     if(c.blocked)return;
     const f = get("dm-form"),
@@ -377,7 +378,7 @@
       input.value = "";
       input.oninput();
       paintThread();
-      input.focus({ preventScroll: true });
+      viewportBinding.focusInput(input);
       settleThread(true);
     };
     input.addEventListener("focus", () => settleThread(true));
@@ -788,7 +789,7 @@
       else nav("home");
     }
   });
-  const viewportBinding = window.PhoneViewport.bind(app, settleThread, {anchoredInputs:"#comment-form input"});
+  const viewportBinding = window.PhoneViewport.bind(app, settleThread, {anchoredInputs:"#comment-form input, #dm-form input"});
   panel.addEventListener(
     "load",
     (e) => {

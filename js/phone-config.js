@@ -2372,7 +2372,7 @@ window.CHAPTER = {
         "username": "",
         "photo": "",
         "unread": 0,
-        "preview": "너 걔랑 진짜 아무것도 없어?",
+        "preview": "전송됨",
         "blocked": true,
         "messages": [
           {
@@ -2398,7 +2398,7 @@ window.CHAPTER = {
         "username": "",
         "photo": "",
         "unread": 0,
-        "preview": "너 없으면 누가 베이스 쳐",
+        "preview": "전송됨",
         "blocked": true,
         "messages": [
           {
