@@ -9,7 +9,7 @@
   layer.hidden = true;
   const frame = document.createElement("iframe");
   frame.title = "FaceTime";
-  frame.src = "facetime-native.html";
+  frame.src = "facetime-native.html?v="+(window.PHONE_BUILD||"");
   frame.allow = "autoplay";
   layer.append(frame);
   document.body.append(layer);

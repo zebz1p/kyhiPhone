@@ -1,11 +1,12 @@
 (async () => {
   "use strict";
+  window.PHONE_BUILD="safari-20261216-1";
   async function loadScript(path) {
     const source=window.PhoneLocalFile?.text(path);
     await new Promise((resolve,reject)=>{
       const script=document.createElement('script');
       if(source!==undefined){script.textContent=source;document.body.append(script);resolve();}
-      else{script.src=path;script.onload=resolve;script.onerror=reject;document.body.append(script);}
+      else{script.src=path+"?v="+window.PHONE_BUILD;script.onload=resolve;script.onerror=reject;document.body.append(script);}
     });
   }
   for(const name of [

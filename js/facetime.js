@@ -95,6 +95,7 @@
   function stopRing() {
     clearTimeout(ringTimer);
     ringTimer = null;
+    parent.PhoneAudio?.stop("faceTime");
     ring.pause();
     try {
       ring.currentTime = 0;
@@ -146,17 +147,7 @@
     banner.querySelector(".ft-mini-type").textContent = "FaceTime 영상 통화";
     banner.hidden = false;
     requestAnimationFrame(() => banner.classList.add("visible"));
-    if (FACE_TIME.ringtone) ring.src = FACE_TIME.ringtone;
-    ring.loop = true;
-    ring.volume = 0.28;
-    ring.muted = false;
-    try {
-      const task = ring.play();
-      if (task && task.catch)
-        task.catch(() => {
-          /* 자동 소리 재생이 막혀도 알림은 표시 */
-        });
-    } catch (_) {}
+    parent.PhoneAudio?.play("faceTime",{loop:true});
     ringTimer = setTimeout(
       () => {
         if (mode === "ringing") resetFaceTime();
@@ -316,36 +307,8 @@
     ring.load();
   }
   let soundsPrimed = false;
-  function silentPrime(el, volume) {
-    try {
-      el.muted = false;
-      el.volume = 0.001;
-      const task = el.play();
-      if (task && typeof task.then === "function")
-        task
-          .then(() => {
-            if (el === ring && mode === "ringing") return;
-            el.pause();
-            try {
-              el.currentTime = 0;
-            } catch (_) {}
-            el.volume = volume;
-          })
-          .catch(() => {
-            el.volume = volume;
-          });
-      else {
-        el.pause();
-        el.volume = volume;
-      }
-    } catch (_) {
-      el.volume = volume;
-    }
-  }
   window.primeMessageSounds = function () {
-    if (soundsPrimed) return;
-    soundsPrimed = true;
-    silentPrime(ring, 0.28);
+    parent.PhoneAudio?.prime();
   };
 
   window.resumeEmbeddedFaceTime = () => {

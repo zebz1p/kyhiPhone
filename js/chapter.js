@@ -634,7 +634,7 @@
             : id === "weather"
               ? " native-weather"
               : ""),
-      `${kept ? "" : `<iframe title="${{ "call-stage": "전화", message: "메시지", mybox: "네이버 MYBOX", bank: "DB카드", browser: "Safari", memo: "메모", photos: "사진", camera: "카메라", instagram: "Instagram", kakao: "카카오톡", mail: "메일", call: "전화", voice: "음성메모", taxi: "택시", gemini: "Gemini", lmd: "LMD", wavve: "웨이브", delivery: "배달의 민족", weather: "날씨" }[id]}" src="${id}-native.html"></iframe>`}${homebar()}`,
+      `${kept ? "" : `<iframe title="${{ "call-stage": "전화", message: "메시지", mybox: "네이버 MYBOX", bank: "DB카드", browser: "Safari", memo: "메모", photos: "사진", camera: "카메라", instagram: "Instagram", kakao: "카카오톡", mail: "메일", call: "전화", voice: "음성메모", taxi: "택시", gemini: "Gemini", lmd: "LMD", wavve: "웨이브", delivery: "배달의 민족", weather: "날씨" }[id]}" src="${id}-native.html?v=${window.PHONE_BUILD||''}"></iframe>`}${homebar()}`,
     );
     const frame = kept || app.querySelector("iframe:not([hidden])");
     if (id === "message") frame.dataset.keepAlive = "message";
