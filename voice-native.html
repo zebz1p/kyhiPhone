@@ -1,0 +1,1203 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <meta name="format-detection" content="telephone=no,email=no,address=no" />
+    <title>강영현의 iPhone</title>
+    <style>
+      :root {
+        --blue: #008cff;
+        --gray: #8e8e93;
+        --line: #e5e5e8;
+        --bg: #f1f2f7;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+      }
+      body {
+        font-family:
+          -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+        color: #080808;
+        background: white;
+        -webkit-text-size-adjust: 100%;
+      }
+      button,
+      input {
+        font: inherit;
+      }
+      button {
+        border: 0;
+        background: none;
+        color: inherit;
+        padding: 0;
+        cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+      }
+      button:disabled {
+        opacity: 1;
+        cursor: default;
+      }
+      svg {
+        width: 24px;
+        height: 24px;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.8;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        flex: none;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      #app {
+        height: 100vh;
+        height: 100dvh;
+        display: flex;
+        flex-direction: column;
+      }
+      .top {
+        height: 74px;
+        flex: none;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 10px 16px;
+        border-bottom: 1px solid #ededf0;
+        background: inherit;
+        position: relative;
+      }
+      .top-right {
+        display: flex;
+        gap: 10px;
+      }
+      .round,
+      .pill {
+        height: 45px;
+        background: white;
+        border: 1px solid #e3e3e7;
+        border-radius: 30px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0 18px;
+        font-size: 17px;
+      }
+      .round {
+        width: 45px;
+        padding: 0;
+      }
+      .round svg {
+        width: 23px;
+        height: 23px;
+      }
+      .back svg {
+        stroke-width: 2.5;
+      }
+      .small-title {
+        position: absolute;
+        left: 76px;
+        right: 145px;
+        text-align: left;
+        font-size: 17px;
+        font-weight: 650;
+        opacity: 0;
+        transition: opacity 0.12s linear;
+        pointer-events: none;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .scroll {
+        flex: 1;
+        min-height: 0;
+        overflow: auto;
+        overscroll-behavior: contain;
+        scrollbar-width: none;
+        padding: 0 16px 25px;
+        -webkit-overflow-scrolling: touch;
+      }
+      .scroll::-webkit-scrollbar,
+      .words::-webkit-scrollbar {
+        display: none;
+      }
+      h1 {
+        font-size: 34px;
+        line-height: 1.2;
+        letter-spacing: -1.3px;
+        margin: 8px 0 17px;
+        font-weight: 750;
+      }
+      h1.long {
+        font-size: 32px;
+      }
+      .rows {
+        min-height: calc(100% - 8px);
+        border-top: 1px solid var(--line);
+      }
+      .row {
+        border-bottom: 1px solid var(--line);
+      }
+      .row-head {
+        width: 100%;
+        text-align: left;
+        padding: 13px 0;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        min-height: 68px;
+      }
+      .row-copy {
+        min-width: 0;
+        flex: 1;
+      }
+      .row-name {
+        display: block;
+        font-size: 17px;
+        font-weight: 650;
+        line-height: 1.35;
+        overflow-wrap: anywhere;
+      }
+      .row-meta {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        margin-top: 2px;
+        color: var(--gray);
+        font-size: 14px;
+      }
+      .row-meta svg {
+        width: 18px;
+        height: 18px;
+      }
+      .duration {
+        font-size: 14px;
+        color: var(--gray);
+        align-self: flex-end;
+        padding-bottom: 1px;
+        white-space: nowrap;
+      }
+      .more {
+        color: var(--blue);
+        font-size: 23px;
+        letter-spacing: 2px;
+        min-width: 35px;
+        padding: 8px 0;
+      }
+      .expanded {
+        padding: 8px 0 13px;
+      }
+      .seek {
+        width: 100%;
+        height: 20px;
+        margin: 4px 0;
+        appearance: none;
+        -webkit-appearance: none;
+        background: transparent;
+        cursor: pointer;
+        --progress: 0%;
+      }
+      .seek::-webkit-slider-runnable-track {
+        height: 7px;
+        border-radius: 6px;
+        background: linear-gradient(
+          to right,
+          #080808 var(--progress),
+          #e5e5e6 var(--progress)
+        );
+      }
+      .seek::-moz-range-track {
+        height: 7px;
+        border-radius: 6px;
+        background: linear-gradient(
+          to right,
+          #080808 var(--progress),
+          #e5e5e6 var(--progress)
+        );
+      }
+      .seek::-webkit-slider-thumb {
+        appearance: none;
+        width: 2px;
+        height: 7px;
+        background: transparent;
+      }
+      .seek::-moz-range-thumb {
+        width: 2px;
+        height: 7px;
+        border: 0;
+        background: transparent;
+      }
+      .times {
+        display: flex;
+        justify-content: space-between;
+        color: #9b9b9f;
+        font-size: 13px;
+        font-variant-numeric: tabular-nums;
+        margin: 2px 0 10px;
+      }
+      .controls {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        min-height: 50px;
+      }
+      .control {
+        height: 44px;
+        min-width: 36px;
+        display: grid;
+        place-items: center;
+      }
+      .blue {
+        color: var(--blue);
+      }
+      .play svg {
+        width: 32px;
+        height: 32px;
+        fill: currentColor;
+        stroke: none;
+      }
+      .skip svg {
+        width: 29px;
+        height: 29px;
+      }
+      .record-bottom {
+        flex: none;
+        min-height: 89px;
+        border-top: 1px solid #efeff1;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 6px 0 calc(18px + env(safe-area-inset-bottom, 0px));
+      }
+      .record-button {
+        width: 61px;
+        height: 61px;
+        border: 1px solid #e1e1e5;
+        border-radius: 50%;
+        padding: 4px;
+        background: #fff;
+      }
+      .record-button span {
+        display: block;
+        background: #ff363e;
+        width: 100%;
+        height: 100%;
+        border-radius: 50%;
+      }
+      .folders {
+        background: white;
+        border-radius: 25px;
+        overflow: hidden;
+      }
+      .folder {
+        width: 100%;
+        min-height: 54px;
+        display: flex;
+        align-items: center;
+        gap: 17px;
+        padding: 0 18px;
+        text-align: left;
+      }
+      .folder > svg {
+        color: var(--blue);
+      }
+      .folder-body {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex: 1;
+        align-self: stretch;
+        border-bottom: 1px solid var(--line);
+        font-size: 17px;
+      }
+      .folder:last-child .folder-body {
+        border: 0;
+      }
+      .count {
+        margin-left: auto;
+        color: var(--gray);
+        font-size: 15px;
+      }
+      .chev {
+        width: 13px;
+        height: 17px;
+        color: #c3c3c8;
+      }
+      .empty {
+        padding: 65px 5px;
+        text-align: center;
+        color: #949499;
+        font-size: 17px;
+      }
+      .overlay {
+        position: fixed;
+        inset: 0;
+        z-index: 20;
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        padding: 18px;
+      }
+      .dismiss-area {
+        position: absolute;
+        inset: 0;
+        background: #00000008;
+      }
+      .menu {
+        position: relative;
+        width: min(270px, 90vw);
+        background: white;
+        border: 1px solid #d4d4d8;
+        border-radius: 28px;
+        box-shadow: 0 14px 35px #0002;
+        padding: 13px 20px;
+      }
+      .menu button {
+        width: 100%;
+        display: flex;
+        gap: 16px;
+        align-items: center;
+        font-size: 17px;
+        min-height: 46px;
+        text-align: left;
+      }
+      .menu button:first-child {
+        border-bottom: 1px solid var(--line);
+        padding-bottom: 12px;
+        margin-bottom: 7px;
+      }
+      .menu button:nth-child(5) {
+        border-top: 1px solid var(--line);
+        margin-top: 7px;
+        padding-top: 10px;
+      }
+      .restore-box {
+        padding: 16px;
+        background: white;
+        border: 1px solid #ddd;
+        border-radius: 26px;
+        box-shadow: 0 10px 28px #0001;
+        position: relative;
+        width: min(310px, 90vw);
+      }
+      .restore-box button {
+        padding: 16px;
+        border-radius: 30px;
+        background: #e4e4e7;
+        width: 100%;
+        font-weight: 600;
+        font-size: 16px;
+      }
+      .sheet-wrap {
+        position: fixed;
+        inset: 0;
+        z-index: 30;
+        background: #0003;
+        display: flex;
+        padding-top: 14px;
+      }
+      .sheet {
+        background: white;
+        border-radius: 30px 30px 0 0;
+        width: 100%;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        min-height: 0;
+        overflow: hidden;
+      }
+      .handle {
+        width: 60px;
+        height: 5px;
+        border-radius: 5px;
+        background: #c9c9cd;
+        margin: 7px auto 0;
+        flex: none;
+      }
+      .sheet-bar {
+        display: flex;
+        justify-content: space-between;
+        padding: 7px 16px;
+        flex: none;
+      }
+      .done {
+        background: var(--blue);
+        border-color: var(--blue);
+        color: white;
+      }
+      .sheet-title {
+        text-align: center;
+        padding: 13px 24px 18px;
+        flex: none;
+      }
+      .sheet-title strong {
+        display: block;
+        font-size: 16px;
+        line-height: 1.4;
+        overflow-wrap: anywhere;
+      }
+      .sheet-title small {
+        display: block;
+        color: var(--gray);
+        font-size: 13px;
+        margin-top: 4px;
+      }
+      .words {
+        overflow: auto;
+        flex: 1;
+        min-height: 0;
+        padding: 12px 30px 38px;
+        font-size: 19px;
+        font-weight: 550;
+        line-height: 1.75;
+        color: #97979c;
+        scrollbar-width: none;
+        overflow-wrap: anywhere;
+        scroll-behavior: smooth;
+      }
+      .word {
+        color: #97979c;
+      }
+      .word.active {
+        color: #080808;
+      }
+      .transcript-player {
+        flex: none;
+        padding: 10px 27px calc(17px + env(safe-area-inset-bottom, 0px));
+        background: white;
+      }
+      .big-clock {
+        text-align: center;
+        font-size: 32px;
+        line-height: 1.2;
+        font-weight: 750;
+        font-variant-numeric: tabular-nums;
+        margin: 5px 0 14px;
+        letter-spacing: -0.5px;
+      }
+      .transcript-controls {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 32px;
+        margin: 10px 0 18px;
+      }
+      .sheet-actions {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        justify-content: space-between;
+      }
+      .replace {
+        background: #ff3540;
+        color: white;
+        border-radius: 35px;
+        padding: 17px 20px;
+        font-weight: 650;
+        font-size: 17px;
+        flex: 1;
+        max-width: 220px;
+      }
+      .speech-active {
+        background: #008cff;
+        color: white;
+        border-color: #008cff;
+      }
+      .error {
+        color: #a44;
+        font-size: 12px;
+        padding: 5px 0 8px;
+        line-height: 1.5;
+      }
+      .heart {
+        color: #ff453a;
+      }
+      button:focus,
+      button:focus-visible,
+      input:focus,
+      input:focus-visible {
+        outline: none;
+        box-shadow: none;
+      }
+      button svg {
+        pointer-events: none;
+      }
+      .word {
+        display: inline;
+        font: inherit;
+        text-align: inherit;
+        white-space: normal;
+        vertical-align: baseline;
+      }
+      .word:active {
+        color: #080808;
+      }
+      @media (max-height: 620px) {
+        .sheet-title {
+          padding: 3px 24px 8px;
+        }
+        .big-clock {
+          font-size: 25px;
+        }
+        .transcript-player {
+          padding-top: 0;
+        }
+        .transcript-controls {
+          margin: 3px 0 9px;
+        }
+        .sheet-actions .replace {
+          padding: 12px;
+        }
+        .words {
+          padding-top: 5px;
+        }
+        .top {
+          height: 62px;
+        }
+      }
+      @media (max-width: 350px) {
+        h1 {
+          font-size: 30px;
+        }
+        h1.long {
+          font-size: 27px;
+        }
+        .words {
+          font-size: 17px;
+          padding-left: 22px;
+          padding-right: 22px;
+        }
+        .row-name {
+          font-size: 16px;
+        }
+      }
+    </style>
+    <style>
+      img:not([src]),
+      img[src=""] {
+        visibility: hidden;
+      }
+      .status-bar,
+      #iphone-status-bar {
+        display: none !important;
+      }
+    </style>
+    <style>
+      .after-transcript {
+        white-space: pre-wrap;
+        font-size: 16px;
+        line-height: 1.9;
+        padding: 12px 0 25px;
+        color: #555;
+      }
+    </style>
+    <link rel="stylesheet" href="css/system-controls.css" />
+  </head>
+  <body>
+    <div id="app">
+      <header id="header" class="top"></header>
+      <main id="content" data-large-title-scroll data-large-title-header="#header" data-large-title-compact=".small-title" class="scroll"></main>
+      <footer id="footer" class="record-bottom">
+        <button class="record-button" disabled aria-label="녹음">
+          <span></span>
+        </button>
+      </footer>
+    </div>
+    <div id="menu-layer" class="overlay" hidden></div>
+    <div id="transcript-layer" class="sheet-wrap" hidden></div>
+    <script>
+      const TRANSCRIPT = "";
+      /* 수정 영역: name은 화면 이름, file은 실제 mp3 파일명(대소문자·공백 포함).
+   음원 길이는 파일의 메타데이터에서 읽습니다. 파일이 없으면 시간을 임의로 표시하지 않습니다. */
+      const RECORDINGS = parent.storyVoiceData?.() || [];
+      // 전사문은 처음 약 몇 분 동안 대화 속도로 진행하고 나머지 녹음은 무음으로 재생됩니다.
+      // 단어당 글자 수에 비례한 시간 + 문장부호 쉼. 수치를 바꾸면 읽기 속도를 조절할 수 있습니다.
+      const CHARACTER_SECONDS = 0.17;
+      const $ = (id) => document.getElementById(id),
+        esc = (v) =>
+          String(v ?? "").replace(
+            /[&<>"']/g,
+            (c) =>
+              ({
+                "&": "&amp;",
+                "<": "&lt;",
+                ">": "&gt;",
+                '"': "&quot;",
+                "'": "&#39;",
+              })[c],
+          );
+      const paths = {
+        back: "M15 4 7 12l8 8",
+        search: "M16 10a6 6 0 1 1-12 0 6 6 0 0 1 12 0m-2 5 6 6",
+        wave: "M3 10v4m4-8v12m5-16v20m5-16v12m4-8v4",
+        trash: "M3 6h18M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7",
+        folder: "M3 5h6l3 3h9v12H3Z",
+        folderplus:
+          "M13 7H10L7.5 4.5H4a1.5 1.5 0 0 0-1.5 1.5v13A1.5 1.5 0 0 0 4 20.5h15a1.5 1.5 0 0 0 1.5-1.5v-7M18.5 2.5v7M15 6h7",
+        chev: "m9 5 7 7-7 7",
+        check: "m4 12 5 6 11-15",
+        speech:
+          "M6 3.5h12a3 3 0 0 1 3 3v9a3 3 0 0 1-3 3h-6l-4.5 3v-3H6a3 3 0 0 1-3-3v-9a3 3 0 0 1 3-3Z M8 8h2v2H8v-2m2 2c0 1.4-.7 2.2-2 2.8 M14 8h2v2h-2v-2m2 2c0 1.4-.7 2.2-2 2.8",
+        share: "M8 8H4v13h16V8h-4M12 15V2m-4 4 4-4 4 4",
+        edit: "m4 16-1 5 5-1L21 7l-4-4Z",
+        heart: "M12 21 3 12C-3 4 7-1 12 6c5-7 15-2 9 6Z",
+        sliders:
+          "M3 5h6m5 0h7M3 12h12m4 0h2M3 19h3m5 0h10M9 3h5v4H9Zm6 7h4v4h-4ZM6 17h5v4H6Z",
+      };
+      function icon(k) {
+        if (k === "play")
+          return '<svg viewBox="0 0 24 24"><path d="M6 3 22 12 6 21Z"/></svg>';
+        if (k === "pause")
+          return '<svg viewBox="0 0 24 24"><rect x="5" y="3" width="5" height="18" rx="1"/><rect x="14" y="3" width="5" height="18" rx="1"/></svg>';
+        if (k === "more")
+          return '<svg viewBox="0 0 24 24" style="fill:currentColor;stroke:none"><circle cx="4" cy="12" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="20" cy="12" r="1.7"/></svg>';
+        if (k === "rewind" || k === "forward")
+          return `<svg viewBox="0 0 28 28"><g ${k === "forward" ? 'transform="translate(28 0) scale(-1 1)"' : ""}><path d="M8 7.64A9.5 9.5 0 1 1 4.5 15"/><path d="M7 3.5v5.7h5.7"/></g><text x="14" y="18.5" text-anchor="middle" font-size="10" font-family="Arial" font-weight="700" fill="currentColor" stroke="none">15</text></svg>`;
+        return `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${paths[k] || paths.wave}"/></svg>`;
+      }
+      let state = parent.PhoneRuntime.get("voice", {
+          restored: false,
+          discovered: false,
+          favorite: false,
+          positions: {},
+        }),
+        page = "home",
+        selected = null,
+        active = null,
+        playing = false,
+        transcriptOpen = false,
+        origin = "all",
+        basePosition = 0,
+        baseClock = 0,
+        activeWord = -1,
+        followUntil = 0;
+      const audios = new Map(),
+        errors = new Set();
+      function persist() {
+        parent.PhoneRuntime.flush();
+      }
+      function record(id) {
+        return RECORDINGS.find((r) => r.id === id);
+      }
+      function listRecords(kind = page) {
+        return RECORDINGS.filter((r) =>
+          kind === "deleted"
+            ? r.deleted && state.discovered && !state.restored
+            : kind === "favorites"
+              ? r.deleted && state.restored && state.favorite
+              : !r.deleted || state.restored,
+        ).sort((a, b) => new Date(b.date) - new Date(a.date));
+      }
+      function dateLabel(r) {
+        const [y, m, d] = r.date.slice(0, 10).split("-");
+        return `${y}. ${Number(m)}. ${Number(d)}.`;
+      }
+      function format(s) {
+        if (!Number.isFinite(s)) return "—:—";
+        s = Math.max(0, Math.floor(s));
+        return s >= 3600
+          ? `${Math.floor(s / 3600)}:${String(Math.floor(s / 60) % 60).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`
+          : `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+      }
+      function currentTime() {
+        if (!active) return 0;
+        const r = record(active);
+        return r.silent
+          ? playing
+            ? Math.min(
+                r.duration,
+                basePosition + (performance.now() - baseClock) / 1000,
+              )
+            : state.positions[active] || 0
+          : audios.get(active)?.currentTime || 0;
+      }
+      function total(id) {
+        return record(id)?.duration || 0;
+      }
+      function pause() {
+        if (active) {
+          state.positions[active] = currentTime();
+          const a = audios.get(active);
+          if (a) a.pause();
+        }
+        playing = false;
+        persist();
+        updatePlayer();
+      }
+      function select(id) {
+        if (id === "voicemail" && state.restored && page !== "deleted") {
+          pause();
+          selected = id;
+          active = id;
+          render();
+          openMenu();
+          return;
+        }
+        if (selected === id) {
+          pause();
+          selected = null;
+        } else {
+          pause();
+          selected = id;
+          if (active !== id) active = id;
+        }
+        render();
+      }
+      function play(id = selected) {
+        const r = record(id);
+        if (!r || (r.deleted && (!state.discovered || !state.restored))) return;
+        if (active === id && playing) {
+          pause();
+          return;
+        }
+        pause();
+        active = id;
+        selected = id;
+        if ((state.positions[id] || 0) >= total(id) && total(id))
+          state.positions[id] = 0;
+        if (r.silent) {
+          basePosition = state.positions[id] || 0;
+          baseClock = performance.now();
+          playing = true;
+          updatePlayer();
+          return;
+        }
+        const a = audios.get(id);
+        if (!a) return;
+        errors.delete(id);
+        a.currentTime = state.positions[id] || 0;
+        a.volume = 0.65;
+        playing = true;
+        updatePlayer();
+        a.play().catch(() => {
+          if (active === id) {
+            playing = false;
+            errors.add(id);
+            render();
+          }
+        });
+      }
+      function seek(seconds) {
+        if (!active) return;
+        const value = Math.max(0, Math.min(total(active), seconds));
+        state.positions[active] = value;
+        const a = audios.get(active);
+        if (a) a.currentTime = value;
+        basePosition = value;
+        baseClock = performance.now();
+        persist();
+        updatePlayer(true);
+      }
+      function player(r, deleted = false) {
+        const pos = state.positions[r.id] || 0;
+        return `<div class="expanded"><input class="seek" data-seek type="range" min="0" max="${total(r.id) || 1}" step=".1" value="${pos}" aria-label="재생 위치"><div class="times"><span data-elapsed>${format(pos)}</span><span data-remaining>−${format(r.duration)}</span></div><div class="controls">${deleted ? `<button class="control blue" data-action="restore">복구</button><button class="control play" disabled aria-label="복구 후 재생">${icon("play")}</button><button class="control blue" disabled>삭제</button>` : `<button class="control blue" disabled aria-label="녹음 편집">${icon("wave")}</button><button class="control skip" data-action="rewind" aria-label="15초 뒤로">${icon("rewind")}</button><button class="control play" data-action="play" data-play-icon aria-label="재생">${icon(playing && active === r.id ? "pause" : "play")}</button><button class="control skip" data-action="forward" aria-label="15초 앞으로">${icon("forward")}</button><button class="control blue" disabled aria-label="삭제">${icon("trash")}</button>`}</div>${errors.has(r.id) ? '<div class="error">음원을 불러올 수 없습니다. sound 폴더의 파일명과 확장자를 확인해 주세요.</div>' : ""}</div>`;
+      }
+      function row(r) {
+        const open = selected === r.id;
+        return `<article class="row"><div style="display:flex;align-items:center"><button class="row-head" data-id="${r.id}"><span class="row-copy"><span class="row-name">${esc(r.name)}</span><span class="row-meta">${dateLabel(r)} ${r.silent ? icon("speech") : ""}${r.silent && state.favorite ? '<span class="heart">♥</span>' : ""}</span></span>${!open ? `<span class="duration" data-duration="${r.id}">${format(r.duration)}</span>` : ""}</button>${open && r.silent && page !== "deleted" ? `<button class="more" data-action="menu" aria-label="녹음 메뉴">${icon("more")}</button>` : ""}</div>${open ? player(r, page === "deleted") : ""}</article>`;
+      }
+      function title() {
+        return page === "home"
+          ? "음성 메모"
+          : page === "deleted"
+            ? "최근 삭제된 항목"
+            : page === "favorites"
+              ? "즐겨찾기"
+              : "모든 녹음 항목";
+      }
+      function folder(label, kind, symbol) {
+        return `<button class="folder" data-page="${kind}">${icon(symbol)}<span class="folder-body">${label}<span class="count">${listRecords(kind).length}</span>${icon("chev")}</span></button>`;
+      }
+      function render() {
+        const y = $("content").scrollTop;
+        const home = page === "home";
+        $("app").style.background = home ? "#f1f2f7" : "white";
+        $("header").dataset.titleAlignment = page === "all" ? "leading" : "center";
+        $("header").innerHTML =
+          `${home ? "<span></span>" : `<button class="round back" data-page="home" aria-label="폴더로 돌아가기">${icon("back")}</button>`}<span class="small-title">${title()}</span><div class="top-right">${home ? `<button class="round" disabled aria-label="폴더 추가">${icon("folderplus")}</button><button class="pill" disabled style="color:#c9c9ce">편집</button>` : `<button class="pill" disabled>선택</button><button class="round" disabled aria-label="검색">${icon("search")}</button>`}</div>`;
+        $("content").innerHTML =
+          `<h1 class="${page === "deleted" ? "long" : ""}">${title()}</h1>${home ? `<div class="folders">${folder("모든 녹음 항목", "all", "wave")}${state.favorite ? folder("즐겨찾기", "favorites", "heart") : ""}${folder("최근 삭제된 항목", "deleted", "trash")}</div>` : `<div class="rows">${listRecords().map(row).join("") || '<div class="empty">녹음 없음</div>'}</div>`}`;
+        $("footer").hidden = home || page === "deleted";
+        $("content").scrollTop = y;
+        updatePlayer();
+      }
+      function closeMenu() {
+        $("menu-layer").hidden = true;
+        $("menu-layer").innerHTML = "";
+      }
+      function openMenu() {
+        if (!record(selected)?.transcript) return;
+        $("menu-layer").innerHTML =
+          `<button class="dismiss-area" data-action="close-menu" aria-label="메뉴 닫기"></button><div class="menu" role="dialog" aria-label="녹음 메뉴">${[
+            ["share", "공유", ""],
+            ["edit", "이름 변경", ""],
+            ["wave", "녹음 편집", ""],
+            ["speech", "전사문 보기", "transcript"],
+            [
+              "heart",
+              state.favorite ? "즐겨찾기 해제" : "즐겨찾기",
+              "favorite",
+            ],
+            ["folder", "이동", ""],
+          ]
+            .map(
+              ([i, t, a]) =>
+                `<button ${a ? `data-action="${a}"` : "disabled"}>${icon(i)}${t}</button>`,
+            )
+            .join("")}</div>`;
+        $("menu-layer").hidden = false;
+      }
+      function restorePrompt() {
+        $("menu-layer").innerHTML =
+          `<button class="dismiss-area" data-action="close-menu" aria-label="닫기"></button><div class="restore-box"><button data-action="confirm-restore">1개의 녹음 항목 복구</button></div>`;
+        $("menu-layer").hidden = false;
+        positionRestorePrompt();
+      }
+      function positionRestorePrompt() {
+        const box = document.querySelector(".restore-box"),
+          bar = document.querySelector(".expanded .controls");
+        if (!box || !bar) return;
+        const bounds = bar.getBoundingClientRect();
+        box.style.position = "fixed";
+        box.style.right = "18px";
+        box.style.top =
+          Math.max(
+            12,
+            Math.min(
+              window.innerHeight - box.offsetHeight - 12,
+              bounds.top - 3,
+            ),
+          ) + "px";
+      }
+      window.addEventListener("resize", positionRestorePrompt);
+      function restore() {
+        state.restored = true;
+        persist();
+        closeMenu();
+        pause();
+        selected = null;
+        page = "all";
+        $("content").scrollTop = 0;
+        render();
+      }
+      // 장면별 침묵(초): 문구 앞에서 기다립니다. 실제 음원 없는 전사문 연출용 시간표입니다.
+      const SCENE_PAUSES = [];
+      const TOKENS = [];
+      let speechEnd = 0,
+        characterOffset = 0;
+      for (const text of TRANSCRIPT.match(/\S+\s*/g) || []) {
+        const dots = (text.match(/\./g) || []).length;
+        const spoken = text.replace(/[\s.,!?]/g, "");
+        const scene = SCENE_PAUSES.filter(
+          (p) =>
+            p.offset >= characterOffset &&
+            p.offset < characterOffset + text.length,
+        ).reduce((sum, p) => sum + p.seconds, 0);
+        // 말줄임표는 발화 전에 침묵으로 처리해 글자 강조도 잠시 멈춥니다.
+        speechEnd += scene || (dots >= 3 ? Math.min(6, dots * 0.65) : 0);
+        const duration = spoken.length
+          ? Math.max(0.22, spoken.length * CHARACTER_SECONDS)
+          : 0.15;
+        TOKENS.push({ text, start: speechEnd, end: speechEnd + duration });
+        speechEnd +=
+          duration +
+          (/[.!?]\s*$/.test(text) && dots < 3
+            ? 0.48
+            : /,\s*$/.test(text)
+              ? 0.22
+              : 0.045);
+        characterOffset += text.length;
+      }
+      function openTranscript() {
+        const r = record(selected);
+        if (!r?.transcript) return;
+        closeMenu();
+        origin = page;
+        transcriptOpen = true;
+        active = selected;
+        $("app").inert = true;
+        TOKENS.length = 0;
+        let position = 0;
+        for (const text of r.transcript.match(/\S+\s*/g) || []) {
+          const duration = Math.max(0.24, text.trim().length * 0.17);
+          TOKENS.push({ text, start: position, end: position + duration });
+          position += duration + 0.08;
+        }
+        r.duration = Math.max(r.duration || 0, Math.ceil(position));
+        parent.storyVoiceRead?.();
+        $("transcript-layer").innerHTML =
+          `<section class="sheet" role="dialog" aria-modal="true" aria-label="전사문"><div class="handle"></div><div class="sheet-bar"><button class="round" disabled aria-label="더 보기">${icon("more")}</button><button class="round done" data-action="close-transcript" aria-label="완료">${icon("check")}</button></div><div class="sheet-title"><strong>${esc(r.name)}</strong><small>${dateLabel(r)} · ${format(r.duration)}</small></div><div class="words" id="words">${TOKENS.map((t, i) => `<button type="button" class="word" data-word="${i}" aria-label="${esc(t.text.trim())}, 여기로 이동">${esc(t.text.trimEnd())}</button>${/\s$/.test(t.text) ? " " : ""}`).join("")}</div><div class="transcript-player"><div class="big-clock" id="big-clock">00:00.00</div><input class="seek" data-seek type="range" min="0" max="${r.duration}" step=".1" value="${state.positions[active] || 0}" aria-label="전사문 재생 위치"><div class="times"><span data-elapsed>0:00</span><span data-remaining>−${format(r.duration)}</span></div><div class="transcript-controls"><button class="control skip" data-action="rewind" aria-label="15초 뒤로">${icon("rewind")}</button><button class="control play" data-action="play" data-play-icon aria-label="재생">${icon("play")}</button><button class="control skip" data-action="forward" aria-label="15초 앞으로">${icon("forward")}</button></div><div class="sheet-actions"><button class="round speech-active" disabled aria-label="전사문">${icon("speech")}</button><button class="replace" disabled>대치</button><button class="round" disabled aria-label="옵션">${icon("sliders")}</button></div></div></section>`;
+        $("transcript-layer").hidden = false;
+        activeWord = -1;
+        followUntil = 0;
+        $("words").addEventListener(
+          "pointerdown",
+          () => (followUntil = performance.now() + 4500),
+        );
+        $("words").addEventListener(
+          "wheel",
+          () => (followUntil = performance.now() + 4500),
+          { passive: true },
+        );
+        updatePlayer(true);
+      }
+
+      function scrollToWord(index) {
+        const words = $("words"),
+          word = document.querySelector(`[data-word="${index}"]`);
+        if (!words || !word) return;
+        const a = word.getBoundingClientRect(),
+          b = words.getBoundingClientRect();
+        words.scrollTo({
+          top: Math.max(0, words.scrollTop + a.top - b.top - b.height * 0.3),
+          behavior: "smooth",
+        });
+      }
+      function closeTranscript() {
+        pause();
+        transcriptOpen = false;
+        $("transcript-layer").hidden = true;
+        $("transcript-layer").innerHTML = "";
+        $("app").inert = false;
+        render();
+      }
+      function updatePlayer(force = false) {
+        const id = active || selected;
+        if (!id) return;
+        const pos = active ? currentTime() : state.positions[id] || 0,
+          dur = total(id);
+        document.querySelectorAll("[data-seek]").forEach((el) => {
+          el.value = pos;
+          el.max = dur || 1;
+          el.style.setProperty(
+            "--progress",
+            (dur ? (pos / dur) * 100 : 0) + "%",
+          );
+        });
+        document
+          .querySelectorAll("[data-elapsed]")
+          .forEach((el) => (el.textContent = format(pos)));
+        document
+          .querySelectorAll("[data-remaining]")
+          .forEach((el) => (el.textContent = "−" + format(dur || NaN)));
+        document.querySelectorAll("[data-play-icon]").forEach((el) => {
+          const mode = playing ? "pause" : "play";
+          if (el.dataset.playState !== mode) {
+            el.innerHTML = icon(mode);
+            el.dataset.playState = mode;
+            el.setAttribute("aria-label", playing ? "일시정지" : "재생");
+          }
+        });
+        if (transcriptOpen) {
+          const hundredths = Math.floor((pos % 1) * 100);
+          $("big-clock").textContent =
+            format(pos).padStart(5, "0") +
+            "." +
+            String(hundredths).padStart(2, "0");
+          const idx = TOKENS.findIndex((t) => pos >= t.start && pos < t.end);
+          if (idx !== activeWord || force) {
+            document
+              .querySelectorAll(".word.active")
+              .forEach((el) => el.classList.remove("active"));
+            const el = document.querySelector(`[data-word="${idx}"]`);
+            if (el) {
+              el.classList.add("active");
+              const words = $("words");
+              if (performance.now() > followUntil) {
+                const a = el.getBoundingClientRect(),
+                  b = words.getBoundingClientRect();
+                if (a.top < b.top + 20 || a.bottom > b.bottom - 30)
+                  words.scrollTo({
+                    top: words.scrollTop + a.top - b.top - b.height * 0.3,
+                    behavior: "smooth",
+                  });
+              }
+            }
+            activeWord = idx;
+          }
+        }
+      }
+      function tick() {
+        if (playing) {
+          if (record(active).silent && currentTime() >= total(active)) {
+            state.positions[active] = total(active);
+            playing = false;
+            persist();
+          }
+          updatePlayer();
+        }
+        requestAnimationFrame(tick);
+      }
+      document.addEventListener("click", (e) => {
+        const b = e.target.closest("button");
+        if (!b || b.disabled) return;
+        if (b.dataset.word !== undefined && transcriptOpen) {
+          const token = TOKENS[Number(b.dataset.word)];
+          if (token) {
+            followUntil = performance.now() + 900;
+            seek(token.start);
+            scrollToWord(Number(b.dataset.word));
+          }
+          return;
+        }
+        if (b.dataset.page) {
+          pause();
+          page = b.dataset.page;
+          selected = null;
+          active = null;
+          $("content").scrollTop = 0;
+          render();
+          return;
+        }
+        if (b.dataset.id) {
+          select(b.dataset.id);
+          return;
+        }
+        switch (b.dataset.action) {
+          case "play":
+            play();
+            break;
+          case "rewind":
+            seek(currentTime() - 15);
+            break;
+          case "forward":
+            seek(currentTime() + 15);
+            break;
+          case "menu":
+            openMenu();
+            break;
+          case "close-menu":
+            closeMenu();
+            break;
+          case "restore":
+            restorePrompt();
+            break;
+          case "confirm-restore":
+            restore();
+            break;
+          case "favorite":
+            state.favorite = !state.favorite;
+            persist();
+            closeMenu();
+            render();
+            break;
+          case "transcript":
+            openTranscript();
+            break;
+          case "close-transcript":
+            closeTranscript();
+            break;
+        }
+      });
+      document.addEventListener("input", (e) => {
+        if (e.target.matches("[data-seek]")) seek(Number(e.target.value));
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          if (!$("menu-layer").hidden) closeMenu();
+          else if (transcriptOpen) closeTranscript();
+        }
+      });
+      for (const r of RECORDINGS.filter((r) => !r.silent && r.file)) {
+        const a = new Audio();
+        a.preload = "metadata";
+        a.src = r.file.startsWith("sound/")
+          ? r.file
+          : "sound/" + r.file + (/\.[a-z0-9]+$/i.test(r.file) ? "" : ".mp3");
+        audios.set(r.id, a);
+        a.addEventListener("loadedmetadata", () => {
+          if (Number.isFinite(a.duration)) {
+            r.duration = a.duration;
+            document
+              .querySelectorAll(`[data-duration="${r.id}"]`)
+              .forEach((el) => (el.textContent = format(r.duration)));
+            if (selected === r.id) updatePlayer();
+          }
+        });
+        a.addEventListener("ended", () => {
+          if (active === r.id) {
+            state.positions[r.id] = a.duration;
+            playing = false;
+            persist();
+            updatePlayer();
+          }
+        });
+        a.addEventListener("error", () => {
+          errors.add(r.id);
+          if (active === r.id) {
+            playing = false;
+            render();
+          }
+        });
+      }
+      window.addEventListener("pagehide", () => {
+        pause();
+        persist();
+      });
+      const entry = parent.consumeVoiceEntry?.();
+      if (entry) {
+        page = entry.page || "deleted";
+        selected = entry.id || null;
+        active = selected;
+      }
+      render();
+      if (entry?.play && selected) {
+        const audio = audios.get(selected);
+        if (audio) {
+          if (audio.readyState >= 1) play(selected);
+          else
+            audio.addEventListener("loadedmetadata", () => play(selected), {
+              once: true,
+            });
+        }
+      }
+      requestAnimationFrame(tick);
+    </script>
+    <script>
+      document.addEventListener(
+        "error",
+        (e) => {
+          if (e.target.tagName === "IMG") e.target.style.visibility = "hidden";
+        },
+        true,
+      );
+      document.addEventListener("click", (e) => {
+        const a = e.target.closest("a[href]");
+        if (a && /home\.html/.test(a.getAttribute("href"))) {
+          e.preventDefault();
+          parent.nativeExit?.();
+        }
+      });
+    </script>
+    <script>
+      window.gameBack = () => {
+        if (transcriptOpen) closeTranscript();
+        else if (!$("menu-layer").hidden) closeMenu();
+        else if (selected) {
+          pause();
+          selected = null;
+          active = null;
+          render();
+        } else if (page !== "home") {
+          page = "home";
+          render();
+        } else parent.nativeExit?.();
+        return true;
+      };
+    </script>
+  <script src="js/large-title-scroll.js"></script>
+  </body>
+</html>
