@@ -1366,6 +1366,12 @@
           gap: 7px;
         }
       }
+      #app a[x-apple-data-detectors],
+      #app .vm-row a {
+        color:inherit !important;
+        text-decoration:none !important;
+        pointer-events:none;
+      }
     </style>
     <style>
       /* 참고 사진의 통화·음성 메시지 화면 */
@@ -2546,6 +2552,33 @@
           timer = null,
           lastTick = 0;
 
+        const VOICEMAILS = [
+  [
+    "윤도운이",
+    "2027. 05. 19.",
+    "야 윤도운. 내 폰 가져와. 넌 무슨 가출을 남의 폰 들고 해. ..."
+  ],
+  [
+    "윤도운이",
+    "2026. 12. 21.",
+    "어 형. 출발했어? 나 차 막혀서 좀 늦을 것 같은데. ..."
+  ],
+  [
+    "윤도운이",
+    "2024. 02. 07.",
+    "올해는 해 보러 같이 못 가서 아쉽네. 나 전역하면 우리 강원도 가자. ..."
+  ],
+  [
+    "윤도운이",
+    "2023. 12. 19.",
+    "형 생일 축하해. 보고 싶다. ..."
+  ],
+  [
+    "070-000-0000",
+    "2023. 02. 18",
+    "바쁘나. 전화 안 받네. 나 엄마보다 형한테 먼저 했는데. ..."
+  ]
+];
         const VMS = [];
         function renderHeader() {
           if (page === "messages")
@@ -2598,7 +2631,7 @@
           return detailPage(true);
         }
         function vmHome() {
-          return `<div class="vm-list"><button class="deleted-label" data-action="deleted">삭제된 음성 메시지 <span>${VMS.length} &rsaquo;</span></button></div>`;
+          return `<div class="vm-list">${VOICEMAILS.map(([name,date,text])=>`<button class="vm-row" disabled aria-disabled="true"><span class="vm-row-top">${avatar(name)}<span class="vm-copy"><span class="vm-name">${esc(name)}</span><span class="vm-date">${esc(date)}</span></span>${phone()}</span><div class="vm-preview"><span class="vm-main-label">메인</span><span class="vm-preview-text">"${esc(text)}"</span></div></button>`).join("")}<button class="deleted-label" data-action="deleted">삭제된 음성 메시지 <span>${VMS.length} &rsaquo;</span></button></div>`;
         }
         function vmList() {
           return `<div class="vm-list">${VMS.map(([name, date, text], i) => `<button class="vm-row" ${i === 0 ? 'data-action="open-voicemail"' : "disabled"}><span class="vm-row-top">${avatar(name)}<span class="vm-copy"><span class="vm-name">${esc(name)}</span><span class="vm-date">${date}</span></span>${phone()}</span><div class="vm-preview"><span class="vm-main-label">메인</span><span class="vm-preview-text">"${esc(text)}"</span></div></button>`).join("")}</div>`;
